@@ -127,6 +127,7 @@ SECTIONS
         src/eventcall_unittornout.o(.text);
         src/eventcall_flamebreath.o(.text);
         src/eventcall_icecrystal.o(.text);
+        asm/eventcallfx.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);

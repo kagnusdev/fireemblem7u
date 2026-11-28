@@ -5241,7 +5241,7 @@ bool IsTutorialDisabled(void);
 // ... func_0807E3B0(...)
 // ... func_0807E3DC(...)
 // ... func_0807E3FC(...)
-// ... func_0807E420(...)
+// ... ForceDisplayDragonSprite(...)
 // ... func_0807E440(...)
 // ... func_0807E47C(...)
 // ... func_0807E49C(...)
