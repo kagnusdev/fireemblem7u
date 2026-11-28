@@ -312,7 +312,7 @@ FaceInfoTable:
 
     .section ".data_1_5", "a"
 
-    .incbin "baserom.gba", 0xCA789C, 0xCC1B1C - 0xCA789C
+    .incbin "baserom.gba", 0xCA78DC, 0xCC1B1C - 0xCA78DC
 
     .global gUnk_08CC1B1C
 gUnk_08CC1B1C:
@@ -356,7 +356,11 @@ BmBgfxConf_DeadDragonFlame:
 
     .global BmBgfxConf_DragonFlame
 BmBgfxConf_DragonFlame:
-    .incbin "baserom.gba", 0xCF09B8, 0xCF0CD0 - 0xCF09B8
+    .incbin "baserom.gba", 0xCF09B8, 0xCF0B8C - 0xCF09B8
+
+    .global BmBgfxConf_IceCrystal
+BmBgfxConf_IceCrystal:
+    .incbin "baserom.gba", 0xCF0B8C, 0xCF0CD0 - 0xCF0B8C
 
 
     .section ".data_2", "a"
