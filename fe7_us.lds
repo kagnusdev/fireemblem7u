@@ -82,7 +82,7 @@ SECTIONS
         src/bmfx-chapterintrofx.o(.text);
         asm/bmfx_080200D8.o(.text);
         src/bmfx-swingsword.o(.text);
-        asm/bmfx-minefx.o(.text);
+        src/bmfx-minefx.o(.text);
         asm/bmfx-niniantransform.o(.text);
         asm/map-menu.o(.text);
         src/faction.o(.text);
@@ -248,6 +248,7 @@ SECTIONS
         . = ALIGN(4); src/bmfx-chapterintrofx.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_1);
         . = ALIGN(4); src/bmfx-swingsword.o(.data);
+        . = ALIGN(4); src/bmfx-minefx.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_1_1);
         . = ALIGN(4); src/banim-mainutils.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_2);

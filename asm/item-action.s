@@ -1404,7 +1404,7 @@ func_0802CEC8: @ 0x0802CEC8
     ldrb r1, [r4, #0x13]
     ldrb r2, [r4, #0x14]
     adds r0, r5, #0
-    bl func_080212F8
+    bl StartMineAnim
     pop {r4, r5}
     pop {r0}
     bx r0

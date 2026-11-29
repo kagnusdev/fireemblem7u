@@ -417,7 +417,19 @@ Pal_DragonFlameImpact:
 
     .global Tsa_DragonFlameImpact
 Tsa_DragonFlameImpact:
-    .incbin "baserom.gba", 0x1C25C8, 0x1C3590 - 0x1C25C8
+    .incbin "baserom.gba", 0x1C25C8, 0x1C3368 - 0x1C25C8
+
+    .global Img_MineFx
+Img_MineFx:
+    .incbin "baserom.gba", 0x1C3368, 0x1C34DC - 0x1C3368
+
+    .global SpritAnim_MineFx
+SpritAnim_MineFx:
+    .incbin "baserom.gba", 0x1C34DC, 0x1C3570 - 0x1C34DC
+
+    .global Pal_MineFx
+Pal_MineFx:
+    .incbin "baserom.gba", 0x1C3570, 0x1C3590 - 0x1C3570
 
     .global Img_OneYearLater
 Img_OneYearLater:

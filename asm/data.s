@@ -184,8 +184,8 @@ gUnk_B93B04:
 
     .section ".data_1_1_1", "a"
 
-gUnk_08B93D44:
-    .incbin "baserom.gba", 0xB93D44, 0xB94578 - 0xB93D44
+gUnk_08B93D5C:
+    .incbin "baserom.gba", 0xB93D5C, 0xB94578 - 0xB93D5C
 
     .global ProcScr_UpdateTraps
 ProcScr_UpdateTraps:
