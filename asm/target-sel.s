@@ -998,7 +998,7 @@ func_080240C8: @ 0x080240C8
 .L080240EC:
     ldr r0, [r7]
     adds r1, r5, #0
-    bl func_0802664C
+    bl GetUnitSupportUnit
     adds r4, r0, #0
     cmp r4, #0
     beq .L08024160
@@ -1027,7 +1027,7 @@ func_080240C8: @ 0x080240C8
     bne .L08024160
     ldr r0, [r7]
     adds r1, r5, #0
-    bl func_08026778
+    bl CanUnitSupportNow
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08024160

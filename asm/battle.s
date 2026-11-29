@@ -1085,7 +1085,7 @@ func_08028A24: @ 0x08028A24
     mov r4, sp
     adds r0, r5, #0
     mov r1, sp
-    bl func_08026A18
+    bl GetUnitSupportBonuses
     adds r1, r5, #0
     adds r1, #0x5a
     ldrb r0, [r4, #1]

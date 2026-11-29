@@ -89,7 +89,7 @@ SECTIONS
         src/gold.o(.text);
         asm/target-sel.o(.text);
         asm/unit-sprite.o(.text);
-        asm/support.o(.text);
+        src/support.o(.text);
         asm/item-use.o(.text);
         asm/battle.o(.text);
         asm/trade-menu.o(.text);
@@ -203,6 +203,8 @@ SECTIONS
         . = ALIGN(4); asm/rodata.o(.rodata_1_2);
         . = ALIGN(4); src/bmfx-swingsword.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_2_1);
+        . = ALIGN(4); src/support.o(.rodata);
+        . = ALIGN(4); asm/rodata.o(.rodata_1_2_2);
         . = ALIGN(4); src/banim-mainutils.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_3);
         . = ALIGN(4); src/banim-efxdrsmmoya.o(.rodata);
@@ -251,6 +253,8 @@ SECTIONS
         . = ALIGN(4); src/bmfx-minefx.o(.data);
         . = ALIGN(4); src/bmfx-niniantransform.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_1_1);
+        . = ALIGN(4); src/support.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_1_2);
         . = ALIGN(4); src/banim-mainutils.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_2);
         . = ALIGN(4); src/banim-efxdrsmmoya.o(.data);

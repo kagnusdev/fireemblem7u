@@ -4851,7 +4851,7 @@ func_0807A1BC: @ 0x0807A1BC
     push {lr}
     movs r0, #1
     movs r1, #0x2d
-    bl func_08026C08
+    bl ArePidsAtMaxSupport
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     pop {r1}
@@ -4863,7 +4863,7 @@ func_0807A1D0: @ 0x0807A1D0
     push {lr}
     movs r0, #1
     movs r1, #0x25
-    bl func_08026C08
+    bl ArePidsAtMaxSupport
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     pop {r1}
@@ -4875,7 +4875,7 @@ func_0807A1E4: @ 0x0807A1E4
     push {lr}
     movs r0, #1
     movs r1, #0x1e
-    bl func_08026C08
+    bl ArePidsAtMaxSupport
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     pop {r1}
@@ -4887,7 +4887,7 @@ func_0807A1F8: @ 0x0807A1F8
     push {lr}
     movs r0, #2
     movs r1, #0x2d
-    bl func_08026C08
+    bl ArePidsAtMaxSupport
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     pop {r1}
@@ -4899,7 +4899,7 @@ func_0807A20C: @ 0x0807A20C
     push {lr}
     movs r0, #2
     movs r1, #0x31
-    bl func_08026C08
+    bl ArePidsAtMaxSupport
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     pop {r1}
@@ -4911,7 +4911,7 @@ func_0807A220: @ 0x0807A220
     push {lr}
     movs r0, #2
     movs r1, #0x1f
-    bl func_08026C08
+    bl ArePidsAtMaxSupport
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     pop {r1}
@@ -6063,7 +6063,7 @@ func_0807AA04: @ 0x0807AA04
     bl GetUnitFromCharId
     adds r1, r0, #0
     adds r0, r4, #0
-    bl func_08026C38
+    bl SwapUnitStats
     pop {r4}
     pop {r0}
     bx r0

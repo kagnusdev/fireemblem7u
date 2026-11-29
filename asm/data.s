@@ -185,7 +185,12 @@ gUnk_B93B04:
     .section ".data_1_1_1", "a"
 
 gUnk_08B93DA4:
-    .incbin "baserom.gba", 0xB93DA4, 0xB94578 - 0xB93DA4
+    .incbin "baserom.gba", 0xB93DA4, 0xB94184 - 0xB93DA4
+
+
+    .section ".data_1_1_2", "a"
+
+    .incbin "baserom.gba", 0xB94194, 0xB94578 - 0xB94194
 
     .global ProcScr_UpdateTraps
 ProcScr_UpdateTraps:
@@ -313,7 +318,11 @@ MoveTable_Ballista:
 
     .global FaceInfoTable
 FaceInfoTable:
-    .incbin "baserom.gba", 0xC96584, 0xCA0448 - 0xC96584
+    .incbin "baserom.gba", 0xC96584, 0xC9A1C0 - 0xC96584
+
+    .global AffinityBonuses
+AffinityBonuses:
+    .incbin "baserom.gba", 0xC9A1C0, 0xCA0448 - 0xC9A1C0
 
     .global gLynModeTransferList
 gLynModeTransferList:

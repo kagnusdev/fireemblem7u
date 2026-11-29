@@ -1196,7 +1196,7 @@ func_0807FDF0: @ 0x0807FDF0
 .L08080088:
     ldr r4, .L080800B0 @ =0x02003496
     ldr r0, [r5, #0xc]
-    bl func_08026B24
+    bl GetUnitAffinityIcon
     adds r1, r0, #0
     movs r2, #0xa0
     lsls r2, r2, #7
@@ -1421,7 +1421,7 @@ func_08080270: @ 0x08080270
     str r0, [sp, #8]
     ldr r4, .L08080358 @ =0x0200310C
     ldr r0, [r4, #0xc]
-    bl func_080266B8
+    bl GetUnitTotalSupportLevel
     movs r1, #0
     str r1, [sp, #0xc]
     cmp r0, #5
@@ -1446,14 +1446,14 @@ func_08080270: @ 0x08080270
     ldr r1, .L08080358 @ =0x0200310C
     ldr r0, [r1, #0xc]
     mov r1, sb
-    bl func_08026694
+    bl GetUnitSupportLevel
     adds r7, r0, #0
     cmp r7, #0
     beq .L08080340
     ldr r1, .L08080358 @ =0x0200310C
     ldr r0, [r1, #0xc]
     mov r1, sb
-    bl func_08026638
+    bl GetUnitSupportPid
     adds r4, r0, #0
     lsls r4, r4, #0x18
     lsrs r4, r4, #0x18
@@ -1463,7 +1463,7 @@ func_08080270: @ 0x08080270
     mov r8, r1
     adds r5, r6, r1
     adds r0, r4, #0
-    bl func_08026B38
+    bl GetAffinityIconByPid
     adds r1, r0, #0
     adds r0, r5, #0
     movs r2, #0xa0
@@ -1497,7 +1497,7 @@ func_08080270: @ 0x08080270
     adds r4, #0x12
     adds r4, r6, r4
     adds r0, r7, #0
-    bl func_08026B50
+    bl GetSupportLevelSpecialChar
     adds r2, r0, #0
     adds r0, r4, #0
     adds r1, r5, #0
@@ -4020,7 +4020,7 @@ func_08081738: @ 0x08081738
     adds r4, r0, #0
     ldr r0, .L0808175C @ =0x0200310C
     ldr r0, [r0, #0xc]
-    bl func_080266B8
+    bl GetUnitTotalSupportLevel
     cmp r0, #0
     bne .L08081766
     adds r0, r4, #0
@@ -19999,7 +19999,7 @@ func_0808955C: @ 0x0808955C
 .L080895F0:
     adds r0, r7, #0
     adds r1, r4, #0
-    bl func_08026778
+    bl CanUnitSupportNow
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08089600
@@ -23436,7 +23436,7 @@ func_0808AD00: @ 0x0808AD00
     bl PutNumberOrBlank
     ldr r0, [r4]
     ldr r0, [r0]
-    bl func_08026B24
+    bl GetUnitAffinityIcon
     adds r1, r0, #0
     movs r0, #1
     rsbs r0, r0, #0
@@ -23813,7 +23813,7 @@ func_0808AD00: @ 0x0808AD00
     ldr r0, [r7]
     ldr r0, [r0]
     adds r1, r6, #0
-    bl func_08026778
+    bl CanUnitSupportNow
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808B562
@@ -23824,7 +23824,7 @@ func_0808AD00: @ 0x0808AD00
     ldr r0, [r7]
     ldr r0, [r0]
     adds r1, r6, #0
-    bl func_0802664C
+    bl GetUnitSupportUnit
     ldr r0, [r0, #0xc]
     movs r1, #8
     ands r0, r1
@@ -23835,7 +23835,7 @@ func_0808AD00: @ 0x0808AD00
     ldr r0, [r7]
     ldr r0, [r0]
     adds r1, r6, #0
-    bl func_08026638
+    bl GetUnitSupportPid
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     bl GetCharacterData
@@ -23867,7 +23867,7 @@ func_0808AD00: @ 0x0808AD00
     ldr r0, [r7]
     ldr r0, [r0]
     adds r1, r6, #0
-    bl func_08026638
+    bl GetUnitSupportPid
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     bl GetCharacterData
@@ -26095,14 +26095,14 @@ func_0808B5E0: @ 0x0808B5E0
     adds r6, r0, r3
     ldr r0, [r6]
     ldr r0, [r0]
-    bl func_08026B24
+    bl GetUnitAffinityIcon
     adds r4, r0, #0
     lsls r0, r5, #2
     mov r1, sb
     adds r5, r0, r1
     ldr r0, [r5]
     ldr r0, [r0]
-    bl func_08026B24
+    bl GetUnitAffinityIcon
     cmp r4, r0
     bge .L0808C69C
     ldr r1, [r5]
@@ -26160,14 +26160,14 @@ func_0808B5E0: @ 0x0808B5E0
     adds r6, r0, r1
     ldr r0, [r6]
     ldr r0, [r0]
-    bl func_08026B24
+    bl GetUnitAffinityIcon
     adds r4, r0, #0
     lsls r0, r5, #2
     mov r2, sb
     adds r5, r0, r2
     ldr r0, [r5]
     ldr r0, [r0]
-    bl func_08026B24
+    bl GetUnitAffinityIcon
     cmp r4, r0
     ble .L0808C71E
     ldr r1, [r5]
@@ -55930,7 +55930,7 @@ func_0809B1C4: @ 0x0809B1C4
     adds r4, r0, #0
     adds r0, r5, #0
     adds r1, r6, #0
-    bl func_08026694
+    bl GetUnitSupportLevel
     ldr r2, [r7]
     mov r1, r8
     ldr r3, [r1]
@@ -116280,7 +116280,7 @@ func_080B8324: @ 0x080B8324
 .L080B832E:
     adds r0, r5, #0
     adds r1, r4, #0
-    bl func_08026638
+    bl GetUnitSupportPid
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     b .L080B8352
@@ -116289,7 +116289,7 @@ func_080B8324: @ 0x080B8324
 .L080B833E:
     adds r0, r5, #0
     adds r1, r4, #0
-    bl func_08026694
+    bl GetUnitSupportLevel
     cmp r0, #3
     beq .L080B832E
     adds r4, #1

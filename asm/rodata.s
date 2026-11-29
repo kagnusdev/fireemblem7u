@@ -455,7 +455,12 @@ Tsa_OneYearLater:
 
     .section ".rodata_1_2_1", "a"
 
-    .incbin "baserom.gba", 0x1C3CB8, 0x1D581C - 0x1C3CB8
+    .incbin "baserom.gba", 0x1C3CB8, 0x1C3CC0 - 0x1C3CB8
+
+
+    .section ".rodata_1_2_2", "a"
+
+    .incbin "baserom.gba", 0x1C3CE4, 0x1D581C - 0x1C3CE4
 
     .global gUiItemHoverModel
 gUiItemHoverModel:
