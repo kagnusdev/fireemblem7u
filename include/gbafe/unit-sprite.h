@@ -31,7 +31,7 @@ void UnitSpriteHoverUpdate(void);
 s8 IsUnitSpriteHoverEnabledAt(int x, int y);
 // ??? sub_8026540
 // ??? sub_8026628
-void sub_80266DC(int layer, int x, int y, int jid);
+void func_08026250(int layer, int x, int y, int jid);
 // ??? sub_8026794
 // ??? sub_802682C
 // ??? sub_8026908

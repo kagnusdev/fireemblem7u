@@ -128,6 +128,7 @@ SECTIONS
         src/eventcall_flamebreath.o(.text);
         src/eventcall_icecrystal.o(.text);
         asm/eventcallfx.o(.text);
+        src/eventcall_firedragonsprite.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -204,6 +205,8 @@ SECTIONS
         . = ALIGN(4); src/banim-efxdrsmmoya.o(.rodata);
         . = ALIGN(4); src/eventcall_flamebreath.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_4);
+        . = ALIGN(4); src/eventcall_firedragonsprite.o(.rodata);
+        . = ALIGN(4); asm/rodata.o(.rodata_1_5);
         . = ALIGN(4); src/m4a.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_2);
         . = ALIGN(4); *libc.a:vfprintf.o(.rodata);
@@ -256,6 +259,8 @@ SECTIONS
         . = ALIGN(4); src/eventcall_flamebreath.o(.data);
         . = ALIGN(4); src/eventcall_icecrystal.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_5);
+        . = ALIGN(4); src/eventcall_firedragonsprite.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_6);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
         /* libc */

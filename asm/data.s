@@ -312,7 +312,12 @@ FaceInfoTable:
 
     .section ".data_1_5", "a"
 
-    .incbin "baserom.gba", 0xCA78DC, 0xCC1B1C - 0xCA78DC
+    .incbin "baserom.gba", 0xCA78DC, 0xCBFC74 - 0xCA78DC
+
+
+    .section ".data_1_6", "a"
+
+    .incbin "baserom.gba", 0xCBFCCC, 0xCC1B1C - 0xCBFCCC
 
     .global gUnk_08CC1B1C
 gUnk_08CC1B1C:

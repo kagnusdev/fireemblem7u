@@ -353,7 +353,35 @@ Pal_DragonGateDragon:
 
     .global Tsa_DragonGateDragon
 Tsa_DragonGateDragon:
-    .incbin "baserom.gba", 0x1BD958, 0x1C3B6C - 0x1BD958
+    .incbin "baserom.gba", 0x1BD958, 0x1BEFE4 - 0x1BD958
+
+    .global Img_EventDragonsSpritefx1
+Img_EventDragonsSpritefx1:
+    .incbin "baserom.gba", 0x1BEFE4, 0x1C07B4 - 0x1BEFE4
+
+    .global gUnk_081C07B4
+gUnk_081C07B4:
+    .incbin "baserom.gba", 0x1C07B4, 0x1C0DE0 - 0x1C07B4
+
+    .global Img_EventDragonsSpritefx2
+Img_EventDragonsSpritefx2:
+    .incbin "baserom.gba", 0x1C0DE0, 0x1C1ED0 - 0x1C0DE0
+
+    .global gUnk_081C1ED0
+gUnk_081C1ED0:
+    .incbin "baserom.gba", 0x1C1ED0, 0x1C2340 - 0x1C1ED0
+
+    .global Img_DragonFlameImpact
+Img_DragonFlameImpact:
+    .incbin "baserom.gba", 0x1C2340, 0x1C23C8 - 0x1C2340
+
+    .global Pal_DragonFlameImpact
+Pal_DragonFlameImpact:
+    .incbin "baserom.gba", 0x1C23C8, 0x1C25C8 - 0x1C23C8
+
+    .global Tsa_DragonFlameImpact
+Tsa_DragonFlameImpact:
+    .incbin "baserom.gba", 0x1C25C8, 0x1C3B6C - 0x1C25C8
 
 
     .section ".rodata_1_2", "a"
@@ -604,7 +632,12 @@ gUnk_083FBFD0:
 
     .section ".rodata_1_4", "a"
 
-    .incbin "baserom.gba", 0x3FC924, 0x3FDA1C - 0x3FC924
+    .incbin "baserom.gba", 0x3FC924, 0x3FC994 - 0x3FC924
+
+
+    .section ".rodata_1_5", "a"
+
+    .incbin "baserom.gba", 0x3FC99C, 0x3FDA1C - 0x3FC99C
 
     .global Img_LimitViewSquares
 Img_LimitViewSquares:

@@ -634,18 +634,18 @@ void StartEventDragonsSpriteDeamon(int kind, ProcPtr parent);
 void EndEventDragonsSpritefx(void);
 void PutFireDragonSpritefx(int index, int ap_idx, int x, int y, int action, int speed);
 void RemoveFireDragonSpritefx(int idx);
-void sub_807F590(int idx);
+void func_0807E7D4(int idx);
 void EventCall_PutFireDragonSprite(ProcPtr proc);
 void Move2ndFireDragon(void);
 void Move3rdFireDragon(void);
 void ReputFireDragonSprite(ProcPtr proc);
 void FireDragonSpriteRetreated(void);
-void sub_807F6B0(void);
-void sub_807F6D0(ProcPtr proc);
-void sub_807F718(void);
-void sub_807F738(void);
-void sub_807F758(ProcPtr proc);
-void sub_807F78C(ProcPtr proc);
+void func_0807E8F4(void);
+void func_0807E914(ProcPtr proc);
+void func_0807E95C(void);
+void func_0807E97C(void);
+void func_0807E99C(ProcPtr proc);
+void func_0807E9D0(ProcPtr proc);
 void StartEventDragonsSpriteMovefx(ProcPtr proc);
 void DragonFlameImpact_Init(struct ProcDragonFlameImpact * proc);
 void DragonFlameImpact_Loop(struct ProcDragonFlameImpact * proc);
@@ -665,9 +665,9 @@ struct ProcEventCutscene
     s16 unk_4C;
 };
 
-void sub_807F9EC(struct ProcEventCutscene * proc);
-void sub_807FA64(struct ProcEventCutscene * proc);
-// sub_807FAE8
+void func_0807EC30(struct ProcEventCutscene * proc);
+void func_0807ECA8(struct ProcEventCutscene * proc);
+// func_0807ED2C
 // ForceCenteredDragon
 // sub_807FB34
 // IsStartButtonHeld
@@ -740,7 +740,7 @@ extern struct ProcCmd ProcScr_IceCrystalfx[];
 // ??? gUnk_08D87684
 extern struct ProcCmd ProcScr_EventDragonsSpritefx[];
 // ??? ProcScr_DragonFlameImpact
-// ??? ProcScr_08D87F68
+// ??? ProcScr_08CBFCB4
 extern EventScr EventScr_DeathQuoteOnEnd[];
 // ??? ProcScr_NilsEpilogueIntro
 // ??? ProcScr_NilsEpilogueOutro
