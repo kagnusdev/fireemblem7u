@@ -389,7 +389,11 @@ Pal_DragonGateDragon:
 
     .global Tsa_DragonGateDragon
 Tsa_DragonGateDragon:
-    .incbin "baserom.gba", 0x1BD958, 0x1BEFE4 - 0x1BD958
+    .incbin "baserom.gba", 0x1BD958, 0x1BDAEC - 0x1BD958
+
+    .global Img_NinianReturnToHuman
+Img_NinianReturnToHuman:
+    .incbin "baserom.gba", 0x1BDAEC, 0x1BEFE4 - 0x1BDAEC
 
     .global Img_EventDragonsSpritefx1
 Img_EventDragonsSpritefx1:

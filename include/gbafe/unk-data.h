@@ -1763,7 +1763,7 @@ extern struct ProcCmd ProcScr_EventWrapAnim[];
 // ??? gUnk_08C02FA8
 // ??? ProcScr_SwingSwordfx
 extern struct ProcCmd ProcScr_MineFx[];
-extern struct ProcCmd ProcScr_NinianTransformToHunman[];
+extern struct ProcCmd ProcScr_NinianTransformToHuman[];
 // ??? EventScr_CompleteTraining
 // ??? gUnk_08C03098
 // ??? gUnk_08C030C8

@@ -2256,7 +2256,7 @@ func_0807D908: @ 0x0807D908
     movs r2, #0x11
     ldrsb r2, [r4, r2]
     adds r0, r5, #0
-    bl func_080214F4
+    bl NinianStartTransformToHuman
     adds r0, r4, #0
     bl ClearUnit
     bl RefreshUnitSprites

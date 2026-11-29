@@ -1506,7 +1506,7 @@ void BuildBestMoveScript(int x, int y, u8 * output);
 // ... func_080213A8(...)
 // ... func_08021480(...)
 // ... func_080214DC(...)
-// ... func_080214F4(...)
+// ... NinianStartTransformToHuman(...)
 // ... func_08021540(...)
 // ... func_08021544(...)
 // ... func_0802155C(...)
