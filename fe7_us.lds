@@ -129,6 +129,7 @@ SECTIONS
         src/eventcall_icecrystal.o(.text);
         asm/eventcallfx.o(.text);
         src/eventcall_firedragonsprite.o(.text);
+        src/eventcall_0807ED78.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -206,6 +207,7 @@ SECTIONS
         . = ALIGN(4); src/eventcall_flamebreath.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_4);
         . = ALIGN(4); src/eventcall_firedragonsprite.o(.rodata);
+        . = ALIGN(4); src/eventcall_0807ED78.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_5);
         . = ALIGN(4); src/m4a.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_2);
@@ -404,6 +406,9 @@ SECTIONS
         . = ALIGN(4); src/map.o(ewram_data);
 
         . = 0x033E00; gWorkingMoveScr = .;
+
+        . = 0x03A3F0; gBattleActor = .;
+        . = 0x03A470; gBattleTarget = .;
 
         . = 0x03DCEC; src/ui.o(ewram_data);
         . = 0x03E010; gBanimValid = .;

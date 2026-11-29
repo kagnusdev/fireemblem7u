@@ -307,7 +307,11 @@ MoveTable_Ballista:
 
     .global FaceInfoTable
 FaceInfoTable:
-    .incbin "baserom.gba", 0xC96584, 0xCA756C - 0xC96584
+    .incbin "baserom.gba", 0xC96584, 0xCA0448 - 0xC96584
+
+    .global gLynModeTransferList
+gLynModeTransferList:
+    .incbin "baserom.gba", 0xCA0448, 0xCA756C - 0xCA0448
 
 
     .section ".data_1_5", "a"
@@ -317,7 +321,18 @@ FaceInfoTable:
 
     .section ".data_1_6", "a"
 
-    .incbin "baserom.gba", 0xCBFCCC, 0xCC1B1C - 0xCBFCCC
+    .incbin "baserom.gba", 0xCBFCCC, 0xCC1198 - 0xCBFCCC
+
+    .global ProcScr_NilsEpilogueIntro
+ProcScr_NilsEpilogueIntro:
+    .incbin "baserom.gba", 0xCC1198, 0xCC1208 - 0xCC1198
+
+    .global ProcScr_NilsEpilogueOutro
+ProcScr_NilsEpilogueOutro:
+    .incbin "baserom.gba", 0xCC1208, 0xCC1280 - 0xCC1208
+
+gUnk_08CC1280:
+    .incbin "baserom.gba", 0xCC1280, 0xCC1B1C - 0xCC1280
 
     .global gUnk_08CC1B1C
 gUnk_08CC1B1C:

@@ -2314,8 +2314,8 @@ func_080170A0: @ 0x080170A0
     bx r1
     func_end func_080170A0
 
-    thumb_func_start func_08017120
-func_08017120: @ 0x08017120
+    thumb_func_start GetPartyTotalGoldValue
+GetPartyTotalGoldValue: @ 0x08017120
     push {r4, lr}
     bl func_0801704C
     adds r4, r0, #0
@@ -2334,7 +2334,7 @@ func_08017120: @ 0x08017120
     bx r1
     .align 2, 0
 .L08017144: .4byte 0x0098967F
-    func_end func_08017120
+    func_end GetPartyTotalGoldValue
 
     thumb_func_start BreakItemSealForPid
 BreakItemSealForPid: @ 0x08017148

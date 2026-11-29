@@ -18,7 +18,31 @@ Img_FactionMiniCard:
 
     .global Pal_FactionMiniCard
 Pal_FactionMiniCard:
-    .incbin "baserom.gba", 0x0CCCE4, 0x193DA0 - 0x0CCCE4
+    .incbin "baserom.gba", 0x0CCCE4, 0x18C004 - 0x0CCCE4
+
+    .global Img_DragonsGate
+Img_DragonsGate:
+    .incbin "baserom.gba", 0x18C004, 0x18F2D4 - 0x18C004
+
+    .global Tsa_DragonsGate
+Tsa_DragonsGate:
+    .incbin "baserom.gba", 0x18F2D4, 0x18F7B0 - 0x18F2D4
+
+    .global Pal_DragonsGate
+Pal_DragonsGate:
+    .incbin "baserom.gba", 0x18F7B0, 0x18F8B0 - 0x18F7B0
+
+    .global Img_NilsInDragonsGate
+Img_NilsInDragonsGate:
+    .incbin "baserom.gba", 0x18F8B0, 0x18FC08 - 0x18F8B0
+
+    .global Tsa_NilsInDragonsGate
+Tsa_NilsInDragonsGate:
+    .incbin "baserom.gba", 0x18FC08, 0x1900E4 - 0x18FC08
+
+    .global Pal_NilsInDragonsGate
+Pal_NilsInDragonsGate:
+    .incbin "baserom.gba", 0x1900E4, 0x193DA0 - 0x1900E4
 
     .global gUnk_08193DA0
 gUnk_08193DA0:
@@ -381,7 +405,19 @@ Pal_DragonFlameImpact:
 
     .global Tsa_DragonFlameImpact
 Tsa_DragonFlameImpact:
-    .incbin "baserom.gba", 0x1C25C8, 0x1C3B6C - 0x1C25C8
+    .incbin "baserom.gba", 0x1C25C8, 0x1C3590 - 0x1C25C8
+
+    .global Img_OneYearLater
+Img_OneYearLater:
+    .incbin "baserom.gba", 0x1C3590, 0x1C39A4 - 0x1C3590
+
+    .global Pal_OneYearLater
+Pal_OneYearLater:
+    .incbin "baserom.gba", 0x1C39A4, 0x1C39C4 - 0x1C39A4
+
+    .global Tsa_OneYearLater
+Tsa_OneYearLater:
+    .incbin "baserom.gba", 0x1C39C4, 0x1C3B6C - 0x1C39C4
 
 
     .section ".rodata_1_2", "a"
@@ -637,7 +673,7 @@ gUnk_083FBFD0:
 
     .section ".rodata_1_5", "a"
 
-    .incbin "baserom.gba", 0x3FC99C, 0x3FDA1C - 0x3FC99C
+    .incbin "baserom.gba", 0x3FC9FC, 0x3FDA1C - 0x3FC9FC
 
     .global Img_LimitViewSquares
 Img_LimitViewSquares:

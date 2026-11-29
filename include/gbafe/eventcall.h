@@ -672,13 +672,13 @@ void func_0807ECA8(struct ProcEventCutscene * proc);
 // sub_807FB34
 // IsStartButtonHeld
 // IsSelectButtonHeld
-// sub_807FB68
+// func_0807EDA0
 // IsBButtonHeld
-// sub_807FB80
-// sub_807FB98
-// sub_807FBB0
-// sub_807FBCC
-// sub_807FBE8
+// func_0807EDB8
+// func_0807EDD0
+// func_0807EDE8
+// func_0807EE04
+// func_0807EE20
 bool GetLynModeDeathFlag(void);
 void SetLynModeDeathFlag(void);
 // IsDorcasRecruited
@@ -692,15 +692,15 @@ void SetLynModeDeathFlag(void);
 // IsNinoRecruited
 // IsRathRecruited
 // IsHectorInCombat
-// sub_807FD58
+// func_0807EF90
 void TransferLynModeUnits(void);
 void SetPostLynModeChapter(void);
 // LoadOneYearLaterCg
-// sub_807FF4C
-// sub_807FF5C
-// sub_807FF6C
-// sub_807FF7C
-// sub_807FF8C
+// func_0807F184
+// func_0807F194
+// func_0807F1A4
+// func_0807F1B4
+// func_0807F1C4
 // NilsEpilogueIntro_Init
 // NilsEpilogueIntro_CopyBg3ToBg1
 // NilsEpilogueIntro_LoadCg
@@ -715,7 +715,7 @@ void SetPostLynModeChapter(void);
 // NilsEpilogueOutro_FadeNilsToWhite
 // NilsEpilogueOutro_FadeDragonsGateToBlack
 // StartNilsEpilogueOutro
-// sub_8080480
+// func_0807F6C8
 
 extern struct ProcCmd ProcScr_EventHorizontalQuakefx[];
 extern struct ProcCmd ProcScr_EventVerticalQuakefx[];

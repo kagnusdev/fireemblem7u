@@ -949,7 +949,7 @@ func_0802E6B0: @ 0x0802E6B0
     adds r0, r4, #0
     bl RegisterChapterStats
     bl ComputeChapterRankings
-    bl func_0809F618
+    bl SaveEndgameRankings
     movs r0, #0x20
     ldrb r1, [r4, #0x14]
     orrs r0, r1
