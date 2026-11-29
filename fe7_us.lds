@@ -81,7 +81,7 @@ SECTIONS
         asm/bmfx.o(.text);
         src/bmfx-chapterintrofx.o(.text);
         asm/bmfx_080200D8.o(.text);
-        asm/bmfx-swingsword.o(.text);
+        src/bmfx-swingsword.o(.text);
         asm/bmfx-minefx.o(.text);
         asm/bmfx-niniantransform.o(.text);
         asm/map-menu.o(.text);
@@ -201,6 +201,8 @@ SECTIONS
         . = ALIGN(4); asm/rodata.o(.rodata_1);
         . = ALIGN(4); src/unit.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_2);
+        . = ALIGN(4); src/bmfx-swingsword.o(.rodata);
+        . = ALIGN(4); asm/rodata.o(.rodata_1_2_1);
         . = ALIGN(4); src/banim-mainutils.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_3);
         . = ALIGN(4); src/banim-efxdrsmmoya.o(.rodata);
@@ -245,6 +247,8 @@ SECTIONS
         . = ALIGN(4); asm/data.o(.data_1);
         . = ALIGN(4); src/bmfx-chapterintrofx.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_1);
+        . = ALIGN(4); src/bmfx-swingsword.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_1_1);
         . = ALIGN(4); src/banim-mainutils.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_2);
         . = ALIGN(4); src/banim-efxdrsmmoya.o(.data);

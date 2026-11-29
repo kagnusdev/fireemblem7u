@@ -88,6 +88,7 @@ void SetBlackPal(int palid);
 // ??? sub_8014470
 // ??? sub_8014488
 // ??? sub_80144A0
+extern void StartMidFadeToBlack(void);
 void StartMidFadeFromBlack(void);
 // ??? StartSlowFadeFromBlack
 // ??? StartFastFadeFromBlack

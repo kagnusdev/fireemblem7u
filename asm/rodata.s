@@ -349,7 +349,19 @@ Pal_QuintessenceFx:
 
     .global Tsa_QuintessenceFx
 Tsa_QuintessenceFx:
-    .incbin "baserom.gba", 0x1B98E8, 0x1BB310 - 0x1B98E8
+    .incbin "baserom.gba", 0x1B98E8, 0x1BAC1C - 0x1B98E8
+
+    .global Img_SwingSword
+Img_SwingSword:
+    .incbin "baserom.gba", 0x1BAC1C, 0x1BAFD4 - 0x1BAC1C
+
+    .global Pal_SwingSword
+Pal_SwingSword:
+    .incbin "baserom.gba", 0x1BAFD4, 0x1BB1D4 - 0x1BAFD4
+
+    .global Tsa_SwingSword
+Tsa_SwingSword:
+    .incbin "baserom.gba", 0x1BB1D4, 0x1BB310 - 0x1BB1D4
 
     .global Img_DragonGateLight
 Img_DragonGateLight:
@@ -422,7 +434,12 @@ Tsa_OneYearLater:
 
     .section ".rodata_1_2", "a"
 
-    .incbin "baserom.gba", 0x1C3B74, 0x1D581C - 0x1C3B74
+    .incbin "baserom.gba", 0x1C3B74, 0x1C3C68 - 0x1C3B74
+
+
+    .section ".rodata_1_2_1", "a"
+
+    .incbin "baserom.gba", 0x1C3CB8, 0x1D581C - 0x1C3CB8
 
     .global gUiItemHoverModel
 gUiItemHoverModel:

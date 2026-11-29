@@ -179,7 +179,13 @@ ProcScr_BmMain_08B93ADC:
     .incbin "baserom.gba", 0xB93ADC, 0xB93B04 - 0xB93ADC
 
 gUnk_B93B04:
-    .incbin "baserom.gba", 0xB93B04, 0xB94578 - 0xB93B04
+    .incbin "baserom.gba", 0xB93B04, 0xB93D0C - 0xB93B04
+
+
+    .section ".data_1_1_1", "a"
+
+gUnk_08B93D44:
+    .incbin "baserom.gba", 0xB93D44, 0xB94578 - 0xB93D44
 
     .global ProcScr_UpdateTraps
 ProcScr_UpdateTraps:

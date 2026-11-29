@@ -2231,7 +2231,7 @@ func_0807D8EC: @ 0x0807D8EC
     cmp r0, #0
     bne .L0807D904
     adds r0, r2, #0
-    bl func_08021234
+    bl StartSwingSwordfx
 .L0807D904:
     pop {r0}
     bx r0

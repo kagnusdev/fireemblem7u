@@ -424,7 +424,6 @@ void GC_RestoreChapterId(struct GameCtrlProc * proc)
 
 // clang-format off
 
-extern void StartMidFadeToBlack(void);
 extern void func_08013FBC(void);
 
 struct ProcCmd CONST_DATA ProcScr_GameControl[] =
