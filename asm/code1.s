@@ -868,7 +868,7 @@ func_0802E5F8: @ 0x0802E5F8
     str r0, [r4]
     bl ArenaResume
     ldr r0, [r4]
-    bl func_0802A6E0
+    bl BattleGenerateArena
     bl BeginBattleAnimations
     ldr r2, .L0802E66C @ =gDispIo
     movs r0, #2
@@ -2395,7 +2395,7 @@ ArenaContinueBattle: @ 0x0802F0F8
     cmp r0, #0
     bne .L0802F13C
 .L0802F138:
-    bl func_080A02B8
+    bl PidStatsRecordBattleRes
 .L0802F13C:
     pop {r4, r5}
     pop {r0}
@@ -2788,7 +2788,7 @@ func_0802F460: @ 0x0802F460
     adds r4, r0, #0
     cmp r4, #0
     bne .L0802F476
-    bl func_0802A254
+    bl InitObstacleBattleUnit
 .L0802F476:
     ldrb r0, [r5, #0x12]
     cmp r0, #8
@@ -2853,7 +2853,7 @@ func_0802F4C4: @ 0x0802F4C4
     movs r0, #0x40
     strh r0, [r1]
     adds r0, r5, #0
-    bl func_0802A5D0
+    bl BattleApplyMiscAction
     bl BeginBattleAnimations
     movs r0, #0
     pop {r4, r5}
@@ -3026,7 +3026,7 @@ func_0802F5E8: @ 0x0802F5E8
     adds r4, #0x48
     strh r6, [r4]
     adds r0, r7, #0
-    bl func_0802A5D0
+    bl BattleApplyMiscAction
     bl EndAllMus
     bl func_0806F0DC
     movs r0, #0
@@ -11101,7 +11101,7 @@ func_0803351C: @ 0x0803351C
     str r0, [sp, #0xc]
     add r1, sp, #4
     mov r0, sp
-    bl func_0802903C
+    bl BattleGetFollowUpOrder
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     mov r8, r0
@@ -13124,7 +13124,7 @@ HandlePostActionTraps: @ 0x08034520
     strb r0, [r1, #0x11]
     movs r0, #3
     bl WriteSuspendSave
-    bl GetBattleAnimKind
+    bl GetBattleAnimType
     cmp r0, #1
     bne .L0803455E
     bl RefreshUnitSprites
@@ -13318,8 +13318,8 @@ func_08034698: @ 0x08034698
     bx r1
     func_end func_08034698
 
-    thumb_func_start func_080346C8
-func_080346C8: @ 0x080346C8
+    thumb_func_start GetBallistaItemAt
+GetBallistaItemAt: @ 0x080346C8
     push {lr}
     bl GetTrapAt
     adds r2, r0, #0
@@ -13363,7 +13363,7 @@ func_080346C8: @ 0x080346C8
 .L0803470A:
     pop {r1}
     bx r1
-    func_end func_080346C8
+    func_end GetBallistaItemAt
 
     thumb_func_start func_08034710
 func_08034710: @ 0x08034710

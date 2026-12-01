@@ -1320,7 +1320,7 @@ func_08035294: @ 0x08035294
     beq .L080352FC
     ldr r0, [r6]
     ldrb r1, [r4, #7]
-    bl UnitEquipItemSlot
+    bl EquipUnitItemSlot
     movs r0, #0
     b .L080352FE
     .align 2, 0
@@ -8717,7 +8717,7 @@ func_08038A7C: @ 0x08038A7C
     adds r0, r4, #0
     adds r1, r7, #0
     str r2, [sp, #0x14]
-    bl func_080346C8
+    bl GetBallistaItemAt
     lsls r0, r0, #0x10
     lsrs r5, r0, #0x10
     ldr r2, [sp, #0x14]
@@ -11080,7 +11080,7 @@ func_08039C58: @ 0x08039C58
     ldr r0, .L08039CA0 @ =gActiveUnit
     ldr r0, [r0]
     adds r1, r5, #0
-    bl UnitEquipItemSlot
+    bl EquipUnitItemSlot
 .L08039C98:
     pop {r4, r5, r6, r7}
     pop {r0}

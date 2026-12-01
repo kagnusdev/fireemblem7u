@@ -1512,7 +1512,7 @@ StartEquipInfoWindow: @ 0x0801DEFC
     ldr r0, [r4, #0x2c]
     movs r1, #1
     rsbs r1, r1, #0
-    bl BattleGenerateDisplayStats
+    bl BattleGenerateUiStats
     ldr r3, .L0801DFB8 @ =0x0203A470
     ldr r2, .L0801DFBC @ =0x0203A3F0
     adds r0, r2, #0
@@ -1721,7 +1721,7 @@ func_0801DFC0: @ 0x0801DFC0
     lsls r1, r5, #0x18
     asrs r1, r1, #0x18
     mov r0, sb
-    bl BattleGenerateDisplayStats
+    bl BattleGenerateUiStats
     cmp r5, #8
     bne .L0801E15E
     ldr r3, .L0801E2AC @ =0x0203A470

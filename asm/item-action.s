@@ -43,7 +43,7 @@ DoItemHealStaffAction: @ 0x0802C324
     bl GetUnitCurrentHp
     strb r0, [r5, #0x13]
     adds r0, r6, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5, r6}
     pop {r0}
@@ -71,7 +71,7 @@ DoItemRestoreStaffAction: @ 0x0802C3AC
     movs r1, #0
     bl SetUnitStatus
     adds r0, r5, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5}
     pop {r0}
@@ -102,7 +102,7 @@ func_0802C3E8: @ 0x0802C3E8
     orrs r1, r2
     strb r1, [r0]
     adds r0, r5, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5}
     pop {r0}
@@ -432,7 +432,7 @@ DoItemRescueStaffAction: @ 0x0802C654
     adds r0, #0x74
     strb r1, [r0]
     adds r0, r6, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     add sp, #8
     pop {r4, r5, r6}
@@ -500,7 +500,7 @@ func_0802C708: @ 0x0802C708
     adds r0, #0x74
     strb r1, [r0]
     adds r0, r5, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     ldr r0, .L0802C768 @ =0x08B945C8
     adds r1, r5, #0
@@ -589,7 +589,7 @@ DoItemAttackStaffAction: @ 0x0802C76C
     strb r1, [r0]
 .L0802C808:
     adds r0, r6, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5, r6}
     pop {r0}
@@ -642,7 +642,7 @@ DoItemFortifyStaffAction: @ 0x0802C81C
     blt .L0802C864
 .L0802C880:
     adds r0, r7, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5, r6, r7}
     pop {r0}
@@ -671,7 +671,7 @@ func_0802C894: @ 0x0802C894
     adds r0, #0x74
     strb r2, [r0]
     adds r0, r5, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5}
     pop {r0}
@@ -710,7 +710,7 @@ func_0802C8D4: @ 0x0802C8D4
     adds r5, r5, r1
     strh r0, [r5]
     adds r0, r6, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5, r6}
     pop {r0}
@@ -756,7 +756,7 @@ func_0802C92C: @ 0x0802C92C
     blt .L0802C954
 .L0802C980:
     adds r0, r7, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5, r6, r7}
     pop {r0}
@@ -796,7 +796,7 @@ func_0802C994: @ 0x0802C994
     movs r0, #0x6b
     strh r0, [r4]
     adds r0, r6, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5, r6}
     pop {r0}
@@ -839,7 +839,7 @@ func_0802C9F8: @ 0x0802C9F8
     bl GetUnitCurrentHp
     strb r0, [r5, #0x13]
     adds r0, r6, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5, r6}
     pop {r0}
@@ -869,7 +869,7 @@ func_0802CA64: @ 0x0802CA64
     orrs r1, r2
     strb r1, [r0]
     adds r0, r5, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5}
     pop {r0}
@@ -902,7 +902,7 @@ func_0802CAA0: @ 0x0802CAA0
     ldrb r0, [r4, #0xf]
     strb r0, [r4, #0x14]
     adds r0, r5, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5}
     pop {r0}
@@ -928,7 +928,7 @@ func_0802CAE4: @ 0x0802CAE4
     movs r1, #0
     bl SetUnitStatus
     adds r0, r5, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5}
     pop {r0}
@@ -1396,7 +1396,7 @@ func_0802CEC8: @ 0x0802CEC8
     movs r3, #0
     bl func_0802BACC
     adds r0, r5, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     ldr r0, .L0802CF08 @ =0x0203A470
     adds r0, #0x6f
     movs r1, #0xff
@@ -1426,7 +1426,7 @@ func_0802CF0C: @ 0x0802CF0C
     ldrb r1, [r4, #0x14]
     bl func_0802C1E8
     adds r0, r5, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     ldrb r1, [r4, #0x13]
     ldrb r2, [r4, #0x14]
     adds r0, r5, #0
@@ -1458,7 +1458,7 @@ func_0802CF4C: @ 0x0802CF4C
     movs r3, #8
     bl func_0802BACC
     adds r0, r5, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5}
     pop {r0}
@@ -1526,7 +1526,7 @@ func_0802CF80: @ 0x0802CF80
     lsls r0, r0, #2
     strh r0, [r1]
     adds r0, r6, #0
-    bl func_0802A5EC
+    bl BattleApplyItemEffect
     bl BeginBattleAnimations
     pop {r4, r5, r6}
     pop {r0}

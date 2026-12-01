@@ -9,9 +9,9 @@ extern s8 MoveTable_Flying[];
 extern s8 MoveTable_Ballista[];
 extern char const *StatusNameStringLut[];
 extern int gUnk_08B92E88[];
-extern int TacticianAffins[12][4];
+extern int TacticianAffins[12];
 extern u8 gArenaLevelBackup;
-extern struct unk_type_0203A50C gUnk_0203A50C;
+extern struct unk_type_0203A510 gUnk_0203A510;
 
 // ??? gUnk_080C0C50
 // ??? gUnk_080C0C6C

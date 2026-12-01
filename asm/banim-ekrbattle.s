@@ -1,13 +1,13 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_0804B194
-func_0804B194: @ 0x0804B194
+    thumb_func_start SetBanimLinkArenaFlag
+SetBanimLinkArenaFlag: @ 0x0804B194
     ldr r1, .L0804B19C @ =0x0203DFFC
     str r0, [r1]
     bx lr
     .align 2, 0
 .L0804B19C: .4byte 0x0203DFFC
-    func_end func_0804B194
+    func_end SetBanimLinkArenaFlag
 
     thumb_func_start func_0804B1A0
 func_0804B1A0: @ 0x0804B1A0

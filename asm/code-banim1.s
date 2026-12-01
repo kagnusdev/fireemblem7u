@@ -1,17 +1,17 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_08050994
-func_08050994: @ 0x08050994
+    thumb_func_start SetupBanim
+SetupBanim: @ 0x08050994
     push {lr}
     bl func_08051D50
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     pop {r1}
     bx r1
-    func_end func_08050994
+    func_end SetupBanim
 
-    thumb_func_start func_080509A4
-func_080509A4: @ 0x080509A4
+    thumb_func_start BeginAnimsOnBattleAnimations
+BeginAnimsOnBattleAnimations: @ 0x080509A4
     push {lr}
     bl func_080554F0
     cmp r0, #1
@@ -52,7 +52,7 @@ func_080509A4: @ 0x080509A4
 .L080509FC: .4byte 0x02000000
 .L08050A00: .4byte 0x02000010
 .L08050A04: .4byte func_08050A38
-    func_end func_080509A4
+    func_end BeginAnimsOnBattleAnimations
 
     thumb_func_start func_08050A08
 func_08050A08: @ 0x08050A08
@@ -2527,13 +2527,13 @@ func_08051D50: @ 0x08051D50
     cmp r0, #0
     bne .L08051D9C
     movs r0, #0
-    bl func_0804B194
+    bl SetBanimLinkArenaFlag
     b .L08051DA2
     .align 2, 0
 .L08051D98: .4byte gBmSt
 .L08051D9C:
     movs r0, #1
-    bl func_0804B194
+    bl SetBanimLinkArenaFlag
 .L08051DA2:
     ldr r1, .L08051DBC @ =0x0203A3D8
     movs r0, #0x10
@@ -3675,7 +3675,7 @@ func_08051D50: @ 0x08051D50
     ldr r5, .L080526C0 @ =0x0203E00A
     movs r0, #0
     strh r0, [r5]
-    bl GetBattleAnimKind
+    bl GetBattleAnimType
     cmp r0, #3
     bne .L080526E6
     ldr r0, .L080526C4 @ =gBanimValid
@@ -3713,17 +3713,17 @@ func_08051D50: @ 0x08051D50
     strh r0, [r1]
 .L080526F4:
     movs r4, #0
-    bl GetBattleAnimKind
+    bl GetBattleAnimType
     cmp r0, #0
     bne .L08052700
     movs r4, #1
 .L08052700:
-    bl GetBattleAnimKind
+    bl GetBattleAnimType
     cmp r0, #3
     bne .L0805270A
     movs r4, #1
 .L0805270A:
-    bl GetBattleAnimKind
+    bl GetBattleAnimType
     cmp r0, #1
     bne .L08052740
     ldr r0, .L08052830 @ =0x0203E02C

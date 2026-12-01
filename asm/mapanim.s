@@ -100,7 +100,7 @@ func_0806E398: @ 0x0806E398
     cmp r0, #0
     bne .L0806E3BE
     ldr r0, [r7]
-    bl func_0802A814
+    bl DidBattleUnitBreakWeapon
     lsls r2, r0, #0x18
     asrs r1, r2, #0x18
     adds r0, r1, #0
@@ -178,7 +178,7 @@ func_0806E428: @ 0x0806E428
     cmp r0, #0
     bne .L0806E452
     ldr r0, [r7]
-    bl func_08029BE8
+    bl HasBattleUnitGainedWeaponLevel
     lsls r1, r0, #0x18
     asrs r0, r1, #0x18
     cmp r0, #0
@@ -2040,8 +2040,8 @@ func_0806F190: @ 0x0806F190
 .L0806F238: .4byte 0x08C9D5DC
     func_end func_0806F190
 
-    thumb_func_start func_0806F23C
-func_0806F23C: @ 0x0806F23C
+    thumb_func_start StartBattleManim
+StartBattleManim: @ 0x0806F23C
     push {r7, lr}
     mov r7, sp
     ldr r0, .L0806F25C @ =0x0203A3D8
@@ -2098,7 +2098,7 @@ func_0806F23C: @ 0x0806F23C
 .L0806F2AC: .4byte 0x0203A470
 .L0806F2B0: .4byte 0x0203A4F0
 .L0806F2B4: .4byte 0x08C9D634
-    func_end func_0806F23C
+    func_end StartBattleManim
 
     thumb_func_start func_0806F2B8
 func_0806F2B8: @ 0x0806F2B8
@@ -6398,7 +6398,7 @@ func_080713EC: @ 0x080713EC
     bl TmFill
     movs r0, #3
     bl EnableBgSync
-    bl func_0806F23C
+    bl StartBattleManim
     add sp, #4
     pop {r7}
     pop {r0}

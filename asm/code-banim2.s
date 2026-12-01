@@ -9626,7 +9626,7 @@ func_0806B40C: @ 0x0806B40C
     bne .L0806B4D6
     ldr r4, .L0806B53C @ =0x0203E094
     ldr r0, [r4]
-    bl func_08029BE8
+    bl HasBattleUnitGainedWeaponLevel
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     cmp r0, #1
@@ -9637,7 +9637,7 @@ func_0806B40C: @ 0x0806B40C
     str r0, [r5, #0x44]
 .L0806B4C0:
     ldr r0, [r4]
-    bl func_0802A814
+    bl DidBattleUnitBreakWeapon
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     cmp r0, #1
@@ -9654,7 +9654,7 @@ func_0806B40C: @ 0x0806B40C
     bne .L0806B50E
     ldr r4, .L0806B540 @ =0x0203E098
     ldr r0, [r4]
-    bl func_08029BE8
+    bl HasBattleUnitGainedWeaponLevel
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     cmp r0, #1
@@ -9665,7 +9665,7 @@ func_0806B40C: @ 0x0806B40C
     str r0, [r5, #0x4c]
 .L0806B4F8:
     ldr r0, [r4]
-    bl func_0802A814
+    bl DidBattleUnitBreakWeapon
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     cmp r0, #1

@@ -2742,7 +2742,7 @@ func_080793F8: @ 0x080793F8
     bl func_08079320
     cmp r0, #0
     beq .L0807945C
-    bl func_0802A804
+    bl BattleIsTriangleAttack
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0807945C
@@ -2825,7 +2825,7 @@ func_08079464: @ 0x08079464
     adds r4, r0, #0
     cmp r4, #0
     beq .L08079508
-    bl func_0802A804
+    bl BattleIsTriangleAttack
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08079508
@@ -3831,7 +3831,7 @@ func_08079B5C: @ 0x08079B5C
     cmp r3, #0x28
     bne .L08079BA0
     adds r0, r2, #0
-    bl func_0802A994
+    bl UnitLevelUp
     movs r0, #0x90
     bl SetFlag
     b .L08079BA6

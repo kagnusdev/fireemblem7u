@@ -91,7 +91,7 @@ SECTIONS
         asm/unit-sprite.o(.text);
         src/support.o(.text);
         asm/item-use.o(.text);
-        asm/battle.o(.text);
+        src/battle.o(.text);
         asm/trade-menu.o(.text);
         asm/trap.o(.text);
         asm/item-action.o(.text);
@@ -204,6 +204,7 @@ SECTIONS
         . = ALIGN(4); src/bmfx-swingsword.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_2_1);
         . = ALIGN(4); src/support.o(.rodata);
+        . = ALIGN(4); src/battle.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_2_2);
         . = ALIGN(4); src/banim-mainutils.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_3);
@@ -255,6 +256,8 @@ SECTIONS
         . = ALIGN(4); asm/data.o(.data_1_1_1);
         . = ALIGN(4); src/support.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_1_2);
+        . = ALIGN(4); src/battle.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_1_3);
         . = ALIGN(4); src/banim-mainutils.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_2);
         . = ALIGN(4); src/banim-efxdrsmmoya.o(.data);
@@ -301,6 +304,7 @@ SECTIONS
         . = ALIGN(4); *(bss.SoundMainRam);
 
         /* COMMON */
+        . = 0x002850; gArenaLevelBackup = .;
         . = 0x002860; gOamLoPutIt = .;
         . = 0x002870; gDispIo = .;
         . = 0x0028E0; IntrFuncTable = .;
@@ -417,8 +421,10 @@ SECTIONS
 
         . = 0x033E00; gWorkingMoveScr = .;
 
-        . = 0x03A3F0; gBattleActor = .;
-        . = 0x03A470; gBattleTarget = .;
+        . = 0x03A3D8;
+        . = ALIGN(4); src/battle.o(ewram_data);
+
+        . = 0x03A7F4; gArenaSt = .;
 
         . = 0x03DCEC; src/ui.o(ewram_data);
         . = 0x03E010; gBanimValid = .;

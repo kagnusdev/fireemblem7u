@@ -445,7 +445,11 @@ Pal_OneYearLater:
 
     .global Tsa_OneYearLater
 Tsa_OneYearLater:
-    .incbin "baserom.gba", 0x1C39C4, 0x1C3B6C - 0x1C39C4
+    .incbin "baserom.gba", 0x1C39C4, 0x1C3AC0 - 0x1C39C4
+
+    .global TacticianAffins
+TacticianAffins:
+    .incbin "baserom.gba", 0x1C3AC0, 0x1C3B6C - 0x1C3AC0
 
 
     .section ".rodata_1_2", "a"
@@ -460,7 +464,7 @@ Tsa_OneYearLater:
 
     .section ".rodata_1_2_2", "a"
 
-    .incbin "baserom.gba", 0x1C3CE4, 0x1D581C - 0x1C3CE4
+    .incbin "baserom.gba", 0x1C3CEC, 0x1D581C - 0x1C3CEC
 
     .global gUiItemHoverModel
 gUiItemHoverModel:

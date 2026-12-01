@@ -1097,8 +1097,8 @@ GetUnitEquippedWeaponSlot: @ 0x08016794
     bx r1
     func_end GetUnitEquippedWeaponSlot
 
-    thumb_func_start CanItemReachDistance
-CanItemReachDistance: @ 0x080167C8
+    thumb_func_start IsItemCoveringRange
+IsItemCoveringRange: @ 0x080167C8
     adds r3, r1, #0
     movs r1, #0xff
     ands r0, r1
@@ -1123,10 +1123,10 @@ CanItemReachDistance: @ 0x080167C8
     movs r0, #0
 .L080167F2:
     bx lr
-    func_end CanItemReachDistance
+    func_end IsItemCoveringRange
 
-    thumb_func_start UnitEquipItemSlot
-UnitEquipItemSlot: @ 0x080167F4
+    thumb_func_start EquipUnitItemSlot
+EquipUnitItemSlot: @ 0x080167F4
     push {r4, r5, lr}
     adds r3, r0, #0
     lsls r4, r1, #1
@@ -1151,7 +1151,7 @@ UnitEquipItemSlot: @ 0x080167F4
     pop {r4, r5}
     pop {r0}
     bx r0
-    func_end UnitEquipItemSlot
+    func_end EquipUnitItemSlot
 
     thumb_func_start IsItemEffectiveAgainst
 IsItemEffectiveAgainst: @ 0x08016820
@@ -2598,8 +2598,8 @@ GetItemMight: @ 0x080172E0
 .L080172F4: .4byte 0x08BE222C
     func_end GetItemMight
 
-    thumb_func_start func_080172F8
-func_080172F8: @ 0x080172F8
+    thumb_func_start GetItemHit
+GetItemHit: @ 0x080172F8
     movs r1, #0xff
     ands r0, r1
     lsls r1, r0, #3
@@ -2611,10 +2611,10 @@ func_080172F8: @ 0x080172F8
     bx lr
     .align 2, 0
 .L0801730C: .4byte 0x08BE222C
-    func_end func_080172F8
+    func_end GetItemHit
 
-    thumb_func_start func_08017310
-func_08017310: @ 0x08017310
+    thumb_func_start GetItemWeight
+GetItemWeight: @ 0x08017310
     movs r1, #0xff
     ands r0, r1
     lsls r1, r0, #3
@@ -2626,10 +2626,10 @@ func_08017310: @ 0x08017310
     bx lr
     .align 2, 0
 .L08017324: .4byte 0x08BE222C
-    func_end func_08017310
+    func_end GetItemWeight
 
-    thumb_func_start func_08017328
-func_08017328: @ 0x08017328
+    thumb_func_start GetItemCrit
+GetItemCrit: @ 0x08017328
     movs r1, #0xff
     ands r0, r1
     lsls r1, r0, #3
@@ -2641,7 +2641,7 @@ func_08017328: @ 0x08017328
     bx lr
     .align 2, 0
 .L0801733C: .4byte 0x08BE222C
-    func_end func_08017328
+    func_end GetItemCrit
 
     thumb_func_start func_08017340
 func_08017340: @ 0x08017340
@@ -2855,8 +2855,8 @@ GetItemMaxValue: @ 0x0801746C
 .L08017490: .4byte 0x08BE222C
     func_end GetItemMaxValue
 
-    thumb_func_start func_08017494
-func_08017494: @ 0x08017494
+    thumb_func_start GetItemAwardedExp
+GetItemAwardedExp: @ 0x08017494
     movs r1, #0xff
     ands r0, r1
     lsls r1, r0, #3
@@ -2869,7 +2869,7 @@ func_08017494: @ 0x08017494
     bx lr
     .align 2, 0
 .L080174A8: .4byte 0x08BE222C
-    func_end func_08017494
+    func_end GetItemAwardedExp
 
     thumb_func_start GetIInfo
 GetIInfo: @ 0x080174AC

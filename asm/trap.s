@@ -1239,8 +1239,8 @@ DecayTraps: @ 0x0802C24C
     bx r0
     func_end DecayTraps
 
-    thumb_func_start func_0802C29C
-func_0802C29C: @ 0x0802C29C
+    thumb_func_start DisableAllLightRunes
+DisableAllLightRunes: @ 0x0802C29C
     push {r4, lr}
     ldr r4, .L0802C2A4 @ =0x0203A518
     b .L0802C2CA
@@ -1273,10 +1273,10 @@ func_0802C29C: @ 0x0802C29C
     bx r0
     .align 2, 0
 .L0802C2D8: .4byte gBmMapTerrain
-    func_end func_0802C29C
+    func_end DisableAllLightRunes
 
-    thumb_func_start func_0802C2DC
-func_0802C2DC: @ 0x0802C2DC
+    thumb_func_start EnableAllLightRunes
+EnableAllLightRunes: @ 0x0802C2DC
     push {r4, r5, lr}
     ldr r2, .L0802C310 @ =0x0203A518
     ldrb r0, [r2, #2]
@@ -1308,7 +1308,7 @@ func_0802C2DC: @ 0x0802C2DC
     .align 2, 0
 .L0802C310: .4byte 0x0203A518
 .L0802C314: .4byte gBmMapTerrain
-    func_end func_0802C2DC
+    func_end EnableAllLightRunes
 
     thumb_func_start GetTrap
 GetTrap: @ 0x0802C318

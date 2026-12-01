@@ -2133,7 +2133,7 @@ GenerateUnitCompleteAttackRange: @ 0x0801A4D4
     bne .L0801AC22
     mov r0, r8
     adds r1, r6, #0
-    bl func_080346C8
+    bl GetBallistaItemAt
     adds r7, r0, #0
     cmp r7, #0
     beq .L0801AC22

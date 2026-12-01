@@ -893,7 +893,7 @@ func_08021BF4: @ 0x08021BF4
     ldrb r1, [r1]
     lsls r1, r1, #0x18
     asrs r1, r1, #0x18
-    bl UnitEquipItemSlot
+    bl EquipUnitItemSlot
     ldr r1, .L08021C30 @ =gActionSt
     movs r0, #0
     strb r0, [r1, #0x12]
@@ -1102,7 +1102,7 @@ func_08021D68: @ 0x08021D68
     strb r0, [r1, #0x14]
     ldrb r0, [r4, #3]
     strb r0, [r1, #0x15]
-    bl func_0802A254
+    bl InitObstacleBattleUnit
 .L08021D9E:
     ldr r1, .L08021DBC @ =gActionSt
     ldrb r0, [r1, #0x12]
@@ -2283,7 +2283,7 @@ func_080226B0: @ 0x080226B0
     ldr r0, [r0]
     ldr r1, .L080226D8 @ =gActionSt
     ldrb r1, [r1, #0x12]
-    bl UnitEquipItemSlot
+    bl EquipUnitItemSlot
     adds r0, r4, #0
     bl func_08022404
     lsls r0, r0, #0x18
@@ -2436,7 +2436,7 @@ func_080227D0: @ 0x080227D0
     ldrsb r0, [r2, r0]
     movs r1, #0x11
     ldrsb r1, [r2, r1]
-    bl func_080346C8
+    bl GetBallistaItemAt
     movs r1, #0xff
     lsls r1, r1, #8
     ands r1, r0
@@ -2470,7 +2470,7 @@ func_08022808: @ 0x08022808
     ldrb r1, [r1, #0x11]
     lsls r1, r1, #0x18
     asrs r1, r1, #0x18
-    bl func_080346C8
+    bl GetBallistaItemAt
     adds r1, r0, #0
     adds r0, r4, #0
     adds r0, #0x34
@@ -2537,7 +2537,7 @@ func_08022884: @ 0x08022884
     ldrb r1, [r1, #0x11]
     lsls r1, r1, #0x18
     asrs r1, r1, #0x18
-    bl func_080346C8
+    bl GetBallistaItemAt
     adds r5, r0, #0
     bl func_0801DFC0
     ldr r0, [r4]
@@ -2771,7 +2771,7 @@ func_08022A7C: @ 0x08022A7C
     ldrb r1, [r1]
     lsls r1, r1, #0x18
     asrs r1, r1, #0x18
-    bl UnitEquipItemSlot
+    bl EquipUnitItemSlot
     ldr r4, .L08022AB8 @ =gActionSt
     movs r0, #0
     strb r0, [r4, #0x12]
@@ -3853,7 +3853,7 @@ func_08023248: @ 0x08023248
     ldrb r1, [r1, #0x11]
     lsls r1, r1, #0x18
     asrs r1, r1, #0x18
-    bl func_080346C8
+    bl GetBallistaItemAt
     adds r2, r0, #0
     adds r0, r5, #0
     adds r1, r4, #0

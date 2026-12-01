@@ -533,7 +533,7 @@ func_0807FA8C: @ 0x0807FA8C
     lsls r1, r1, #0x18
     asrs r1, r1, #0x18
     adds r0, r4, #0
-    bl BattleGenerateDisplayStats
+    bl BattleGenerateUiStats
     adds r0, r7, #0
     adds r0, #0x18
     movs r1, #0xa2
@@ -6393,7 +6393,7 @@ func_080828B0: @ 0x080828B0
     movs r2, #7
     bl Text_InsertDrawString
     adds r0, r5, #0
-    bl func_08017310
+    bl GetItemWeight
     adds r3, r0, #0
     adds r0, r4, #0
     movs r1, #0x8c
@@ -6408,14 +6408,14 @@ func_080828B0: @ 0x080828B0
     movs r2, #7
     bl Text_InsertDrawNumberOrBlank
     adds r0, r5, #0
-    bl func_080172F8
+    bl GetItemHit
     adds r3, r0, #0
     adds r0, r4, #0
     movs r1, #0x50
     movs r2, #7
     bl Text_InsertDrawNumberOrBlank
     adds r0, r5, #0
-    bl func_08017328
+    bl GetItemCrit
     adds r3, r0, #0
     adds r0, r4, #0
     movs r1, #0x8c
@@ -19950,7 +19950,7 @@ func_0808955C: @ 0x0808955C
     movs r1, #1
     rsbs r1, r1, #0
     adds r0, r7, #0
-    bl BattleGenerateDisplayStats
+    bl BattleGenerateUiStats
     ldrb r0, [r4]
     lsls r1, r0, #1
     adds r1, r1, r0
@@ -65494,8 +65494,8 @@ GetTotalTurnCountUpUntilNow: @ 0x0809FCF0
     bx r1
     func_end GetTotalTurnCountUpUntilNow
 
-    thumb_func_start func_0809FD30
-func_0809FD30: @ 0x0809FD30
+    thumb_func_start PidStatsAddBattleAmt
+PidStatsAddBattleAmt: @ 0x0809FD30
     push {r4, r5, lr}
     adds r4, r0, #0
     movs r0, #0xc0
@@ -65546,7 +65546,7 @@ func_0809FD30: @ 0x0809FD30
 .L0809FD90: .4byte 0x00000F9F
 .L0809FD94: .4byte 0x00000FFF
 .L0809FD98: .4byte 0xFFFFC003
-    func_end func_0809FD30
+    func_end PidStatsAddBattleAmt
 
     thumb_func_start func_0809FD9C
 func_0809FD9C: @ 0x0809FD9C
@@ -66251,8 +66251,8 @@ func_080A0248: @ 0x080A0248
 .L080A02B4: .4byte 0xFF0000FF
     func_end func_080A0248
 
-    thumb_func_start func_080A02B8
-func_080A02B8: @ 0x080A02B8
+    thumb_func_start PidStatsRecordBattleRes
+PidStatsRecordBattleRes: @ 0x080A02B8
     push {r4, r5, r6, r7, lr}
     movs r7, #0
     movs r5, #0
@@ -66302,7 +66302,7 @@ func_080A02B8: @ 0x080A02B8
     .align 2, 0
 .L080A0314: .4byte 0x0203A3F0
 .L080A0318: .4byte 0x0203A470
-    func_end func_080A02B8
+    func_end PidStatsRecordBattleRes
 
     thumb_func_start func_080A031C
 func_080A031C: @ 0x080A031C
@@ -104843,7 +104843,7 @@ func_080B2BE4: @ 0x080B2BE4
     ldr r0, .L080B2C5C @ =gActiveUnit
     ldr r1, [r0]
     adds r0, r1, #0
-    bl func_0809FD30
+    bl PidStatsAddBattleAmt
     bl EndAllMus
     ldr r0, .L080B2C58 @ =gActionSt
     ldrb r1, [r0, #0x15]
@@ -104854,7 +104854,7 @@ func_080B2BE4: @ 0x080B2BE4
     ldr r0, .L080B2C5C @ =gActiveUnit
     ldr r1, [r0]
     adds r0, r1, #0
-    bl func_0802A6E0
+    bl BattleGenerateArena
     bl BeginBattleAnimations
     add sp, #4
     pop {r7}

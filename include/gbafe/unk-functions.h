@@ -29,7 +29,7 @@ void PidStatsRecordBattleRes(void);
 void PidStatsAddBattleAmt(struct Unit * unit);
 int GetBallistaItemAt(int xPos, int yPos);
 int GetUnitSupportBonuses(struct Unit * unit, struct SupportBonuses * bonuses);
-bool sub_8028620(struct Unit * unit);
+bool func_08028194(struct Unit * unit);
 void PidStatsAddExpGained(u8 pid, int expGain);
 int GetMapChangeIdAt(int x, int y);
 void StartBattleManim(void);

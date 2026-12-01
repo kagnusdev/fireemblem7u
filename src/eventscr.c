@@ -1531,7 +1531,7 @@ bool TryMoveUnitDisplayed(struct EventProc * proc, struct Unit * unit, int x, in
     if (y == 0xFF)
         y = -1;
 
-    func_0802C29C();
+    DisableAllLightRunes();
 
     vec.x = x;
     vec.y = y;
@@ -1557,7 +1557,7 @@ bool TryMoveUnitDisplayed(struct EventProc * proc, struct Unit * unit, int x, in
         move_speed |= 0x40;
     }
 
-    func_0802C2DC();
+    EnableAllLightRunes();
 
     return DisplayMovement(proc, unit, gWorkingMoveScr, move_speed);
 }

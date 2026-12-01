@@ -19371,7 +19371,7 @@ func_08045AB8: @ 0x08045AB8
     ldr r0, [r7]
     mov r2, r8
     ldrb r1, [r2, #7]
-    bl UnitEquipItemSlot
+    bl EquipUnitItemSlot
     ldr r4, [r5, #0xc]
     movs r0, #0x80
     lsls r0, r0, #2
@@ -19741,7 +19741,7 @@ func_08045E18: @ 0x08045E18
     ldr r0, .L08045E9C @ =0x0300141C
     ldrb r1, [r0, #3]
     adds r0, r6, #0
-    bl UnitEquipItemSlot
+    bl EquipUnitItemSlot
     adds r0, r6, #0
     mov r1, r8
     bl BattleGenerateReal
@@ -21986,20 +21986,20 @@ func_08046F98: @ 0x08046F98
     movs r0, #4
     bl EnableBgSync
     bl RenderMap
-    bl func_08050994
+    bl SetupBanim
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08046FC8
     movs r0, #1
-    bl func_0804B194
-    bl func_080509A4
+    bl SetBanimLinkArenaFlag
+    bl BeginAnimsOnBattleAnimations
     b .L08046FDE
     .align 2, 0
 .L08046FC4: .4byte gBg2Tm
 .L08046FC8:
     bl EndAllMus
     bl RenderMap
-    bl func_0806F23C
+    bl StartBattleManim
     ldr r0, .L08046FE4 @ =0x0203A3D8
     movs r1, #0x80
     ldrh r2, [r0]
