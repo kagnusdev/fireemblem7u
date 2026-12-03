@@ -739,7 +739,11 @@ Tsa_Statscreen_Pag1_083FCE2C:
 
     .global Tsa_Statscreen_Pag1_083FCE68
 Tsa_Statscreen_Pag1_083FCE68:
-    .incbin "baserom.gba", 0x3FCE68, 0x3FD5C4 - 0x3FCE68
+    .incbin "baserom.gba", 0x3FCE68, 0x3FD4C4 - 0x3FCE68
+
+    .global Pals_StatScreen_Title
+Pals_StatScreen_Title:
+    .incbin "baserom.gba", 0x3FD4C4, 0x3FD5C4 - 0x3FD4C4
 
     .global Tsa_Statscreen_083FD5C4
 Tsa_Statscreen_083FD5C4:

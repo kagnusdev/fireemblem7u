@@ -4425,8 +4425,8 @@ func_0806DADC: @ 0x0806DADC
     bx r0
     func_end func_0806DADC
 
-    thumb_func_start func_0806DAFC
-func_0806DAFC: @ 0x0806DAFC
+    thumb_func_start SetMuScreenPosition
+SetMuScreenPosition: @ 0x0806DAFC
     push {r7, lr}
     sub sp, #0xc
     mov r7, sp
@@ -4465,7 +4465,7 @@ func_0806DAFC: @ 0x0806DAFC
     pop {r7}
     pop {r0}
     bx r0
-    func_end func_0806DAFC
+    func_end SetMuScreenPosition
 
     thumb_func_start func_0806DB48
 func_0806DB48: @ 0x0806DB48

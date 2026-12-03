@@ -18123,7 +18123,7 @@ func_08045124: @ 0x08045124
     ldrsb r2, [r4, r2]
     subs r2, #1
     lsls r2, r2, #4
-    bl func_0806DAFC
+    bl SetMuScreenPosition
     ldr r0, [r5]
     bl DisableMuCamera
     ldr r0, [r5]
@@ -23280,7 +23280,7 @@ func_0804798C: @ 0x0804798C
     lsls r1, r1, #4
     ldr r2, [r4, #0x38]
     lsls r2, r2, #4
-    bl func_0806DAFC
+    bl SetMuScreenPosition
     ldr r1, [r4, #0x2c]
     ldr r0, [r4, #0x34]
     strb r0, [r1, #0x10]

@@ -17218,7 +17218,7 @@ func_08076798: @ 0x08076798
     ldrb r2, [r3]
     adds r3, r2, #0
     lsls r2, r3, #4
-    bl func_0806DAFC
+    bl SetMuScreenPosition
     ldr r0, [r7, #4]
     ldr r1, .L08076828 @ =0x0203E0FC
     adds r2, r1, #0

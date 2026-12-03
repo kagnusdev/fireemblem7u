@@ -131,6 +131,7 @@ SECTIONS
         src/eventcall_firedragonsprite.o(.text);
         src/eventcall_0807ED78.o(.text);
         src/statscreenfx.o(.text);
+        src/statscreen-util.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -216,6 +217,7 @@ SECTIONS
         . = ALIGN(4); src/eventcall_0807ED78.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_5);
         . = ALIGN(4); src/statscreenfx.o(.rodata);
+        . = ALIGN(4); src/statscreen-util.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_6);
         . = ALIGN(4); src/m4a.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_2);
@@ -280,6 +282,7 @@ SECTIONS
         . = ALIGN(4); src/eventcall_firedragonsprite.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_6);
         . = ALIGN(4); src/statscreenfx.o(.data);
+        . = ALIGN(4); src/statscreen-util.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_7);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
