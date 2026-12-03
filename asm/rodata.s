@@ -464,7 +464,11 @@ TacticianAffins:
 
     .section ".rodata_1_2_2", "a"
 
-    .incbin "baserom.gba", 0x1C3CEC, 0x1D581C - 0x1C3CEC
+    .incbin "baserom.gba", 0x1C3CEC, 0x1C8184 - 0x1C3CEC
+
+    .global Pal_LinkArenaMuralBackground
+Pal_LinkArenaMuralBackground:
+    .incbin "baserom.gba", 0x1C8184, 0x1D581C - 0x1C8184
 
     .global gUiItemHoverModel
 gUiItemHoverModel:
@@ -715,7 +719,31 @@ gUnk_083FBFD0:
 
     .section ".rodata_1_5", "a"
 
-    .incbin "baserom.gba", 0x3FC9FC, 0x3FDA1C - 0x3FC9FC
+    .incbin "baserom.gba", 0x3FC9FC, 0x3FCA4C - 0x3FC9FC
+
+    .global Tsa_StatScreenPage0
+Tsa_StatScreenPage0:
+    .incbin "baserom.gba", 0x3FCA4C, 0x3FCAC0 - 0x3FCA4C
+
+    .global Tsa_Statscreen_Pag1_083FCAC0
+Tsa_Statscreen_Pag1_083FCAC0:
+    .incbin "baserom.gba", 0x3FCAC0, 0x3FCB30 - 0x3FCAC0
+
+    .global Tsa_StatScreen_083FCB30
+Tsa_StatScreen_083FCB30:
+    .incbin "baserom.gba", 0x3FCB30, 0x3FCE2C - 0x3FCB30
+
+    .global Tsa_Statscreen_Pag1_083FCE2C
+Tsa_Statscreen_Pag1_083FCE2C:
+    .incbin "baserom.gba", 0x3FCE2C, 0x3FCE68 - 0x3FCE2C
+
+    .global Tsa_Statscreen_Pag1_083FCE68
+Tsa_Statscreen_Pag1_083FCE68:
+    .incbin "baserom.gba", 0x3FCE68, 0x3FD5C4 - 0x3FCE68
+
+    .global Tsa_Statscreen_083FD5C4
+Tsa_Statscreen_083FD5C4:
+    .incbin "baserom.gba", 0x3FD5C4, 0x3FDA1C - 0x3FD5C4
 
     .global Img_LimitViewSquares
 Img_LimitViewSquares:
@@ -755,7 +783,28 @@ Img_ChapterIntroFog:
 
     .global Pal_ChapterIntroFog
 Pal_ChapterIntroFog:
-    .incbin "baserom.gba", 0x401404, 0x425478 - 0x401404
+    .incbin "baserom.gba", 0x401404, 0x4049A0 - 0x401404
+
+    .global gStatScreenPersonalInfoLabelsInfo
+gStatScreenPersonalInfoLabelsInfo:
+    .incbin "baserom.gba", 0x4049A0, 0x404A60 - 0x4049A0
+
+    .global gStatScreenEquipmentLabelsInfo
+gStatScreenEquipmentLabelsInfo:
+    .incbin "baserom.gba", 0x404A60, 0x404B60 - 0x404A60
+
+
+    .section ".rodata_1_6", "a"
+
+    .incbin "baserom.gba", 0x404B70, 0x418E44 - 0x404B70
+
+    .global Img_MuralBackground
+Img_MuralBackground:
+    .incbin "baserom.gba", 0x418E44, 0x41E2D8 - 0x418E44
+
+    .global Pal_MuralBackground
+Pal_MuralBackground:
+    .incbin "baserom.gba", 0x41E2D8, 0x425478 - 0x41E2D8
 
     .global Img_CandleFlame
 Img_CandleFlame:

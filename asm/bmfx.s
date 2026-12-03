@@ -501,7 +501,7 @@ func_0801D708: @ 0x0801D708
 func_0801D77C: @ 0x0801D77C
     push {r4, r5, r6, lr}
     adds r6, r0, #0
-    bl func_0807FA14
+    bl GetLastStatScreenUnitId
     bl GetUnit
     cmp r0, #0
     beq .L0801D7A6

@@ -13839,7 +13839,7 @@ func_08042EB8: @ 0x08042EB8
     subs r1, r1, r5
     str r1, [sp, #8]
     movs r1, #0xe
-    bl func_0807F848
+    bl PutDrawUiGauge
     movs r0, #1
     bl EnableBgSync
 .L08042F10:
@@ -13894,7 +13894,7 @@ func_08042F28: @ 0x08042F28
     subs r1, r1, r5
     str r1, [sp, #8]
     movs r1, #0xe
-    bl func_0807F848
+    bl PutDrawUiGauge
     movs r0, #1
     bl EnableBgSync
 .L08042F80:
@@ -14092,7 +14092,7 @@ func_080430C4: @ 0x080430C4
     str r5, [sp, #4]
     str r1, [sp, #8]
     movs r1, #0xd
-    bl func_0807F848
+    bl PutDrawUiGauge
     movs r0, #1
     bl EnableBgSync
     add sp, #0xc

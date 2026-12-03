@@ -130,6 +130,7 @@ SECTIONS
         asm/eventcallfx.o(.text);
         src/eventcall_firedragonsprite.o(.text);
         src/eventcall_0807ED78.o(.text);
+        src/statscreenfx.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -214,6 +215,8 @@ SECTIONS
         . = ALIGN(4); src/eventcall_firedragonsprite.o(.rodata);
         . = ALIGN(4); src/eventcall_0807ED78.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_5);
+        . = ALIGN(4); src/statscreenfx.o(.rodata);
+        . = ALIGN(4); asm/rodata.o(.rodata_1_6);
         . = ALIGN(4); src/m4a.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_2);
         . = ALIGN(4); *libc.a:vfprintf.o(.rodata);
@@ -276,6 +279,8 @@ SECTIONS
         . = ALIGN(4); asm/data.o(.data_1_5);
         . = ALIGN(4); src/eventcall_firedragonsprite.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_6);
+        . = ALIGN(4); src/statscreenfx.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_7);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
         /* libc */
@@ -356,6 +361,11 @@ SECTIONS
     {
         . = 0x001F70;
         . = ALIGN(4); src/bmfx-chapterintrofx.o(ewram_overlay_0);
+
+        . = 0x00310C; gStatScreenSt = .;
+		. = 0x00323C; gUiTmScratchA = .;
+		. = 0x00373C; gUiTmScratchB = .;
+		. = 0x003C3C; gUiTmScratchC = .;
     }
 
     ewram_overlay_banim __ewram_start (NOLOAD) : ALIGN(4)
@@ -444,6 +454,8 @@ SECTIONS
         . = 0x03E0B0; gBanimForceUnitChgDebug = .;
 
         . = 0x03E0E8; gBanimUniquePaletteDisabled = .;
+
+        . = 0x03E670; gStatScreenInfo = .;
 
         . = 0x03EEA8;
         . = ALIGN(4); end = .;

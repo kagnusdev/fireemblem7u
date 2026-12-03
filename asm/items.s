@@ -905,8 +905,8 @@ func_080165DC: @ 0x080165DC
     bx r0
     func_end func_080165DC
 
-    thumb_func_start func_08016668
-func_08016668: @ 0x08016668
+    thumb_func_start DrawItemStatScreenLine
+DrawItemStatScreenLine: @ 0x08016668
     push {r4, r5, r6, r7, lr}
     mov r7, sb
     mov r6, r8
@@ -1002,7 +1002,7 @@ func_08016668: @ 0x08016668
     pop {r4, r5, r6, r7}
     pop {r0}
     bx r0
-    func_end func_08016668
+    func_end DrawItemStatScreenLine
 
     thumb_func_start GetItemAfterUse
 GetItemAfterUse: @ 0x08016730
@@ -1233,8 +1233,8 @@ IsItemEffectiveAgainst: @ 0x08016820
     bx r1
     func_end IsItemEffectiveAgainst
 
-    thumb_func_start GetItemRangeString
-GetItemRangeString: @ 0x080168AC
+    thumb_func_start GetItemDisplayRangeString
+GetItemDisplayRangeString: @ 0x080168AC
     push {r4, r5, lr}
     sub sp, #0x28
     mov r2, sp
@@ -1325,7 +1325,7 @@ GetItemRangeString: @ 0x080168AC
     pop {r4, r5}
     pop {r1}
     bx r1
-    func_end GetItemRangeString
+    func_end GetItemDisplayRangeString
 
     thumb_func_start GetWeaponLevelFromExp
 GetWeaponLevelFromExp: @ 0x08016948
@@ -1461,8 +1461,8 @@ GetItemKindString: @ 0x08016A08
 .L08016A34: .4byte 0x081C3B40
     func_end GetItemKindString
 
-    thumb_func_start func_08016A38
-func_08016A38: @ 0x08016A38
+    thumb_func_start GetWeaponExpProgressState
+GetWeaponExpProgressState: @ 0x08016A38
     push {r4, r5, r6, lr}
     adds r5, r0, #0
     adds r4, r1, #0
@@ -1523,10 +1523,10 @@ func_08016A38: @ 0x08016A38
     pop {r4, r5, r6}
     pop {r0}
     bx r0
-    func_end func_08016A38
+    func_end GetWeaponExpProgressState
 
-    thumb_func_start IsItemDisplayUseable
-IsItemDisplayUseable: @ 0x08016AB0
+    thumb_func_start IsItemDisplayUsable
+IsItemDisplayUsable: @ 0x08016AB0
     push {r4, r5, lr}
     adds r3, r0, #0
     adds r2, r1, #0
@@ -1593,7 +1593,7 @@ IsItemDisplayUseable: @ 0x08016AB0
     pop {r4, r5}
     pop {r1}
     bx r1
-    func_end IsItemDisplayUseable
+    func_end IsItemDisplayUsable
 
     thumb_func_start func_08016B2C
 func_08016B2C: @ 0x08016B2C

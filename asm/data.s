@@ -368,7 +368,12 @@ gUnk_08CC1B84:
 
     .global gUnk_08CC1BF0
 gUnk_08CC1BF0:
-    .incbin "baserom.gba", 0xCC1BF0, 0xCE7768 - 0xCC1BF0
+    .incbin "baserom.gba", 0xCC1BF0, 0xCC1C5C - 0xCC1BF0
+
+
+    .section ".data_1_7", "a"
+
+    .incbin "baserom.gba", 0xCC1D94, 0xCE7768 - 0xCC1D94
 
     .global ProcScr_StartWorldMapEvent
 ProcScr_StartWorldMapEvent:
