@@ -472,7 +472,11 @@ Pal_LinkArenaMuralBackground:
 
     .global gUiItemHoverModel
 gUiItemHoverModel:
-    .incbin "baserom.gba", 0x1D581C, 0x1D7B80 - 0x1D581C
+    .incbin "baserom.gba", 0x1D581C, 0x1D60F0 - 0x1D581C
+
+    .global Pal_UiWindowFrame1
+Pal_UiWindowFrame1:
+    .incbin "baserom.gba", 0x1D60F0, 0x1D7B80 - 0x1D60F0
 
     .global gUnk_081D7B80
 gUnk_081D7B80:
@@ -719,6 +723,8 @@ gUnk_083FBFD0:
 
     .section ".rodata_1_5", "a"
 
+    .global Tsa_StatScreen_083FC9FC
+Tsa_StatScreen_083FC9FC:
     .incbin "baserom.gba", 0x3FC9FC, 0x3FCA4C - 0x3FC9FC
 
     .global Tsa_StatScreenPage0
@@ -731,7 +737,27 @@ Tsa_Statscreen_Pag1_083FCAC0:
 
     .global Tsa_StatScreen_083FCB30
 Tsa_StatScreen_083FCB30:
-    .incbin "baserom.gba", 0x3FCB30, 0x3FCE2C - 0x3FCB30
+    .incbin "baserom.gba", 0x3FCB30, 0x3FCBAC - 0x3FCB30
+
+    .global Pal_StatScreenFaceDefault
+Pal_StatScreenFaceDefault:
+    .incbin "baserom.gba", 0x3FCBAC, 0x3FCBCC - 0x3FCBAC
+
+    .global Pal_StatScreenFaceGeneric
+Pal_StatScreenFaceGeneric:
+    .incbin "baserom.gba", 0x3FCBCC, 0x3FCBEC - 0x3FCBCC
+
+    .global Img_StatScreen_083FCBEC
+Img_StatScreen_083FCBEC:
+    .incbin "baserom.gba", 0x3FCBEC, 0x3FCC90 - 0x3FCBEC
+
+    .global Img_StatScreen_083FCC90
+Img_StatScreen_083FCC90:
+    .incbin "baserom.gba", 0x3FCC90, 0x3FCE0C - 0x3FCC90
+
+    .global Pal_StatScreen_083FCE0C
+Pal_StatScreen_083FCE0C:
+    .incbin "baserom.gba", 0x3FCE0C, 0x3FCE2C - 0x3FCE0C
 
     .global Tsa_Statscreen_Pag1_083FCE2C
 Tsa_Statscreen_Pag1_083FCE2C:
@@ -739,7 +765,11 @@ Tsa_Statscreen_Pag1_083FCE2C:
 
     .global Tsa_Statscreen_Pag1_083FCE68
 Tsa_Statscreen_Pag1_083FCE68:
-    .incbin "baserom.gba", 0x3FCE68, 0x3FD4C4 - 0x3FCE68
+    .incbin "baserom.gba", 0x3FCE68, 0x3FCE8C - 0x3FCE68
+
+    .global Img_StatScreen_083FCE8C
+Img_StatScreen_083FCE8C:
+    .incbin "baserom.gba", 0x3FCE8C, 0x3FD4C4 - 0x3FCE8C
 
     .global Pals_StatScreen_Title
 Pals_StatScreen_Title:
@@ -747,7 +777,11 @@ Pals_StatScreen_Title:
 
     .global Tsa_Statscreen_083FD5C4
 Tsa_Statscreen_083FD5C4:
-    .incbin "baserom.gba", 0x3FD5C4, 0x3FDA1C - 0x3FD5C4
+    .incbin "baserom.gba", 0x3FD5C4, 0x3FD62C - 0x3FD5C4
+
+    .global Tsa_StatScreen_083FD62C
+Tsa_StatScreen_083FD62C:
+    .incbin "baserom.gba", 0x3FD62C, 0x3FDA1C - 0x3FD62C
 
     .global Img_LimitViewSquares
 Img_LimitViewSquares:
@@ -800,7 +834,7 @@ gStatScreenEquipmentLabelsInfo:
 
     .section ".rodata_1_6", "a"
 
-    .incbin "baserom.gba", 0x404B70, 0x418E44 - 0x404B70
+    .incbin "baserom.gba", 0x404BA0, 0x418E44 - 0x404BA0
 
     .global Img_MuralBackground
 Img_MuralBackground:

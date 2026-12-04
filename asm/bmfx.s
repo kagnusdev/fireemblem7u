@@ -855,7 +855,7 @@ func_0801DA14: @ 0x0801DA14
     movs r1, #1
     rsbs r1, r1, #0
     movs r0, #0
-    bl func_08082528
+    bl LoadHelpBoxGfx
     movs r0, #2
     bl SetTalkChoiceResult
     adds r0, r4, #0
@@ -909,7 +909,7 @@ func_0801DA94: @ 0x0801DA94
     movs r1, #1
     rsbs r1, r1, #0
     movs r0, #0
-    bl func_08082528
+    bl LoadHelpBoxGfx
     movs r0, #2
     bl SetTalkChoiceResult
     adds r0, r4, #0

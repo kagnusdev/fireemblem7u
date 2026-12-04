@@ -14734,7 +14734,7 @@ func_0804362C: @ 0x0804362C
     bgt .L0804367E
     ldr r0, .L08043688 @ =0x06015000
     movs r1, #6
-    bl func_08082528
+    bl LoadHelpBoxGfx
     ldr r2, .L0804368C @ =0x00001193
     movs r0, #0x38
     movs r1, #0x38
@@ -14783,7 +14783,7 @@ func_080436A0: @ 0x080436A0
     bne .L080436EC
     ldr r0, .L080436E4 @ =0x06015000
     movs r1, #6
-    bl func_08082528
+    bl LoadHelpBoxGfx
     ldr r2, .L080436E8 @ =0x00001194
     movs r0, #0x38
     movs r1, #0x38
@@ -14910,7 +14910,7 @@ func_08043798: @ 0x08043798
     bl func_0803D500
     ldr r0, .L08043800 @ =0x06016800
     movs r1, #0xd
-    bl func_08082528
+    bl LoadHelpBoxGfx
     ldr r2, .L08043804 @ =0x00001195
     movs r0, #0x40
     movs r1, #0x48
@@ -15960,7 +15960,7 @@ func_08043F50: @ 0x08043F50
     bl EnableBgSync
     ldr r0, .L08044084 @ =0x06016800
     movs r1, #0xd
-    bl func_08082528
+    bl LoadHelpBoxGfx
     ldr r2, .L08044088 @ =0x00001192
     movs r0, #0x40
     movs r1, #0x48
@@ -21860,7 +21860,7 @@ func_08046EB8: @ 0x08046EB8
     adds r5, r0, #0
     ldr r0, .L08046EFC @ =0x06015000
     movs r1, #6
-    bl func_08082528
+    bl LoadHelpBoxGfx
     movs r2, #0xf5
     lsls r2, r2, #2
     movs r0, #0x40

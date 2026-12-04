@@ -951,7 +951,7 @@ func_0804A924: @ 0x0804A924
     movs r1, #1
     rsbs r1, r1, #0
     movs r0, #0
-    bl func_08082528
+    bl LoadHelpBoxGfx
     ldr r2, [r4, #0x30]
     adds r0, r4, #0
     adds r0, #0x61
@@ -1087,7 +1087,7 @@ MenuFrozenHelpBox: @ 0x0804AA34
     movs r1, #1
     rsbs r1, r1, #0
     movs r0, #0
-    bl func_08082528
+    bl LoadHelpBoxGfx
     bl GetUiHandPrevX
     adds r4, r0, #0
     bl GetUiHandPrevY

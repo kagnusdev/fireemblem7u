@@ -249,8 +249,8 @@ DisableMuCamera: @ 0x0806BBEC
     bx r0
     func_end DisableMuCamera
 
-    thumb_func_start func_0806BC0C
-func_0806BC0C: @ 0x0806BC0C
+    thumb_func_start StartUiMu
+StartUiMu: @ 0x0806BC0C
     push {r7, lr}
     sub sp, #0x10
     mov r7, sp
@@ -314,7 +314,7 @@ func_0806BC0C: @ 0x0806BC0C
     pop {r7}
     pop {r1}
     bx r1
-    func_end func_0806BC0C
+    func_end StartUiMu
 
     thumb_func_start func_0806BC88
 func_0806BC88: @ 0x0806BC88

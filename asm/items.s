@@ -2468,8 +2468,8 @@ GetItemNameWithArticle: @ 0x080171E4
 .L08017228: .4byte 0x08BE222C
     func_end GetItemNameWithArticle
 
-    thumb_func_start func_0801722C
-func_0801722C: @ 0x0801722C
+    thumb_func_start GetItemDescMsg
+GetItemDescMsg: @ 0x0801722C
     movs r1, #0xff
     ands r0, r1
     lsls r1, r0, #3
@@ -2481,7 +2481,7 @@ func_0801722C: @ 0x0801722C
     bx lr
     .align 2, 0
 .L08017240: .4byte 0x08BE222C
-    func_end func_0801722C
+    func_end GetItemDescMsg
 
     thumb_func_start func_08017244
 func_08017244: @ 0x08017244

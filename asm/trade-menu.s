@@ -1166,7 +1166,7 @@ func_0802B46C: @ 0x0802B46C
     movs r1, #1
     rsbs r1, r1, #0
     movs r0, #0
-    bl func_08082528
+    bl LoadHelpBoxGfx
     ldr r0, .L0802B508 @ =0x08B942B8
     ldrb r2, [r4]
     lsls r1, r2, #2

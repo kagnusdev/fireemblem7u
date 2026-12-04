@@ -5169,7 +5169,7 @@ func_0803069C: @ 0x0803069C
     movs r1, #1
     rsbs r1, r1, #0
     movs r0, #0
-    bl func_08082528
+    bl LoadHelpBoxGfx
     bl ResetText
     bl EndPlayerPhaseSideWindows
     bl HideMoveRangeGraphics
@@ -12679,7 +12679,7 @@ func_080341C8: @ 0x080341C8
     movs r1, #1
     rsbs r1, r1, #0
     movs r0, #0
-    bl func_08082528
+    bl LoadHelpBoxGfx
     adds r0, r4, #0
     adds r0, #0x32
     ldrb r0, [r0]

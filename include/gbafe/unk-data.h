@@ -1371,21 +1371,21 @@ extern u16 gUnk_083FBFD0[];
 // ??? gUnk_08403428
 // ??? gUnk_08403434
 
-extern const u8 Tsa_StatScreen_0840349C[];
+extern const u8 Tsa_StatScreen_083FC9FC[];
 extern const u8 Tsa_StatScreenPage0[];
 extern const u8 Tsa_Statscreen_Pag1_083FCAC0[];
 extern const u8 Tsa_StatScreen_083FCB30[];
 extern const u16 Pal_StatScreenFaceDefault[];
 extern const u16 Pal_StatScreenFaceGeneric[];
-extern const u8 Img_StatScreen_0840368C[];
-extern const u8 Img_StatScreen_08403730[];
-extern const u16 Pal_StatScreen_084038AC[];
+extern const u8 Img_StatScreen_083FCBEC[];
+extern const u8 Img_StatScreen_083FCC90[];
+extern const u16 Pal_StatScreen_083FCE0C[];
 extern const u8 Tsa_Statscreen_Pag1_083FCE2C[];
 extern const u8 Tsa_Statscreen_Pag1_083FCE68[];
-extern const u8 Img_StatScreen_0840392C[];
+extern const u8 Img_StatScreen_083FCE8C[];
 extern u16 const Pals_StatScreen_Title[][0x20];
 extern const u8 Tsa_Statscreen_083FD5C4[];
-extern const u8 Tsa_StatScreen_0840417C[];
+extern const u8 Tsa_StatScreen_083FD62C[];
 // ??? gUnk_084041FC
 // ??? gUnk_0840431C
 extern const u8 Img_LimitViewSquares[];
