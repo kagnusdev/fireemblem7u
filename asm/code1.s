@@ -5051,7 +5051,7 @@ func_080305A4: @ 0x080305A4
     movs r0, #0xb0
     movs r1, #0x8c
     adds r2, r4, #0
-    bl func_08081FBC
+    bl StartHelpPromptSprite
     ldr r0, .L080305C4 @ =0x08405170
     ldr r1, .L080305C8 @ =0x06017000
     bl Decompress
@@ -5152,7 +5152,7 @@ func_08030674: @ 0x08030674
     thumb_func_start func_08030688
 func_08030688: @ 0x08030688
     push {lr}
-    bl func_08082014
+    bl EndHelpPromptSprite
     ldr r0, .L08030698 @ =0x08B96448
     bl Proc_EndEach
     pop {r0}
@@ -12695,7 +12695,7 @@ func_080341C8: @ 0x080341C8
     adds r1, r6, #0
     adds r2, r5, #0
     movs r3, #0
-    bl func_08081CB8
+    bl StartMovingHelpBoxExt
     b .L08034238
     .align 2, 0
 .L08034228: .4byte 0x08CC2568
@@ -12704,7 +12704,7 @@ func_080341C8: @ 0x080341C8
     adds r1, r6, #0
     adds r2, r5, #0
     movs r3, #0
-    bl func_08081CB8
+    bl StartMovingHelpBoxExt
 .L08034238:
     movs r0, #0
     pop {r4, r5, r6}

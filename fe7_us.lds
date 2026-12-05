@@ -133,6 +133,7 @@ SECTIONS
         src/statscreenfx.o(.text);
         src/statscreen-util.o(.text);
         src/statscreen.o(.text);
+        src/statscreen-helpbox.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -286,6 +287,7 @@ SECTIONS
         . = ALIGN(4); src/statscreenfx.o(.data);
         . = ALIGN(4); src/statscreen-util.o(.data);
         . = ALIGN(4); src/statscreen.o(.data);
+        . = ALIGN(4); src/statscreen-helpbox.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_7);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
@@ -463,6 +465,7 @@ SECTIONS
 
         . = 0x03E670;
         . = ALIGN(4); src/statscreen.o(ewram_data);
+        . = ALIGN(4); src/statscreen-helpbox.o(ewram_data);
 
         . = 0x03EEA8;
         . = ALIGN(4); end = .;

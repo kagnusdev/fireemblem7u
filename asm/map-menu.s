@@ -3779,7 +3779,7 @@ func_080231B8: @ 0x080231B8
     lsls r1, r1, #3
     ldr r2, .L080231E0 @ =gBmSt
     ldrh r2, [r2, #0x2c]
-    bl func_0808198C
+    bl StartItemHelpBox
     movs r0, #0
     b .L08023204
     .align 2, 0
@@ -3799,7 +3799,7 @@ func_080231B8: @ 0x080231B8
     adds r3, #0x1e
     adds r3, r3, r2
     ldrh r2, [r3]
-    bl func_0808198C
+    bl StartItemHelpBox
 .L08023204:
     pop {r4}
     pop {r1}
@@ -3829,7 +3829,7 @@ func_08023210: @ 0x08023210
     adds r0, r0, r2
     ldrh r2, [r0]
     adds r0, r3, #0
-    bl func_0808198C
+    bl StartItemHelpBox
     pop {r4}
     pop {r1}
     bx r1
@@ -3857,7 +3857,7 @@ func_08023248: @ 0x08023248
     adds r2, r0, #0
     adds r0, r5, #0
     adds r1, r4, #0
-    bl func_0808198C
+    bl StartItemHelpBox
     pop {r4, r5}
     pop {r1}
     bx r1
@@ -4618,7 +4618,7 @@ func_080237C8: @ 0x080237C8
     movs r4, #0x2c
     ldrsh r1, [r3, r4]
     lsls r1, r1, #3
-    bl func_0808198C
+    bl StartItemHelpBox
     pop {r4}
     pop {r1}
     bx r1

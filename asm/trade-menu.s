@@ -1182,7 +1182,7 @@ func_0802B46C: @ 0x0802B46C
     ldrsh r1, [r1, r2]
     lsls r1, r1, #3
     adds r2, r6, #0
-    bl func_0808198C
+    bl StartItemHelpBox
     ldr r0, .L0802B50C @ =gpKeySt
     ldr r1, [r0]
     ldr r0, .L0802B510 @ =0x0000FEFD
@@ -1239,7 +1239,7 @@ func_0802B514: @ 0x0802B514
     movs r3, #2
     ldrsh r1, [r1, r3]
     lsls r1, r1, #3
-    bl func_0808198C
+    bl StartItemHelpBox
 .L0802B566:
     ldr r0, .L0802B5E4 @ =gpKeySt
     ldr r1, [r0]
@@ -1330,7 +1330,7 @@ func_0802B5E8: @ 0x0802B5E8
     movs r0, #1
     strb r0, [r1]
 .L0802B614:
-    bl func_08081B44
+    bl CloseHelpBox
     ldr r6, .L0802B674 @ =0x08B942B8
     adds r2, r4, #0
     adds r2, #0x42

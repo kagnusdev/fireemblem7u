@@ -14667,7 +14667,7 @@ func_080435D4: @ 0x080435D4
     ldr r0, .L08043600 @ =0x08B98B38
     bl Proc_EndEach
     bl func_0803C4F8
-    bl func_08081B44
+    bl CloseHelpBox
     bl func_0803C414
     pop {r0}
     bx r0
@@ -14738,7 +14738,7 @@ func_0804362C: @ 0x0804362C
     ldr r2, .L0804368C @ =0x00001193
     movs r0, #0x38
     movs r1, #0x38
-    bl func_08081A94
+    bl StartHelpBoxExt_Unk
     adds r0, r5, #0
     movs r1, #0xa
     bl Proc_Goto
@@ -14787,7 +14787,7 @@ func_080436A0: @ 0x080436A0
     ldr r2, .L080436E8 @ =0x00001194
     movs r0, #0x38
     movs r1, #0x38
-    bl func_08081A94
+    bl StartHelpBoxExt_Unk
     adds r0, r4, #0
     movs r1, #0xa
     bl Proc_Goto
@@ -14905,7 +14905,7 @@ func_08043798: @ 0x08043798
     lsls r0, r0, #0x10
     cmp r0, #0
     beq .L0804381E
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0
     bl func_0803D500
     ldr r0, .L08043800 @ =0x06016800
@@ -14914,7 +14914,7 @@ func_08043798: @ 0x08043798
     ldr r2, .L08043804 @ =0x00001195
     movs r0, #0x40
     movs r1, #0x48
-    bl func_08081A94
+    bl StartHelpBoxExt_Unk
     mov r0, sp
     bl func_0809F000
     adds r3, r4, #4
@@ -15964,7 +15964,7 @@ func_08043F50: @ 0x08043F50
     ldr r2, .L08044088 @ =0x00001192
     movs r0, #0x40
     movs r1, #0x48
-    bl func_08081A94
+    bl StartHelpBoxExt_Unk
     adds r0, r5, #0
     movs r1, #3
     bl Proc_Goto
@@ -21865,7 +21865,7 @@ func_08046EB8: @ 0x08046EB8
     lsls r2, r2, #2
     movs r0, #0x40
     movs r1, #0x38
-    bl func_08081A94
+    bl StartHelpBoxExt_Unk
     movs r4, #0
     ldr r6, .L08046F00 @ =0x0203DCA6
 .L08046ED4:
@@ -21902,7 +21902,7 @@ func_08046F04: @ 0x08046F04
     ldr r1, [r4, #0x5c]
     cmp r1, #4
     ble .L08046F1A
-    bl func_08081B44
+    bl CloseHelpBox
     adds r0, r4, #0
     bl Proc_Break
     b .L08046F72

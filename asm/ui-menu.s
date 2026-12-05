@@ -939,7 +939,7 @@ func_0804A908: @ 0x0804A908
     ldr r1, [r1, #0x30]
     ldrh r2, [r1, #6]
     adds r1, r3, #0
-    bl func_0808190C
+    bl StartHelpBox
     pop {r1}
     bx r1
     func_end func_0804A908
@@ -995,7 +995,7 @@ func_0804A954: @ 0x0804A954
     ands r0, r1
     cmp r0, #0
     beq .L0804A9A4
-    bl func_08081B44
+    bl CloseHelpBox
     ldr r1, .L0804A9A0 @ =0x08B9A888
     adds r0, r5, #0
     bl func_08004758
@@ -1064,7 +1064,7 @@ func_0804A9E4: @ 0x0804A9E4
     ands r0, r1
     cmp r0, #0
     beq .L0804AA22
-    bl func_08081B44
+    bl CloseHelpBox
     ldr r1, .L0804AA30 @ =0x08B9A888
     adds r0, r5, #0
     bl func_08004758
@@ -1094,7 +1094,7 @@ MenuFrozenHelpBox: @ 0x0804AA34
     adds r1, r0, #0
     adds r0, r4, #0
     adds r2, r5, #0
-    bl func_0808190C
+    bl StartHelpBox
     pop {r4, r5}
     pop {r1}
     bx r1

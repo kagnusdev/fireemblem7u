@@ -373,7 +373,7 @@ gUnk_08CC1BF0:
 
     .section ".data_1_7", "a"
 
-    .incbin "baserom.gba", 0xCC2014, 0xCC2140 - 0xCC2014
+    .incbin "baserom.gba", 0xCC20B4, 0xCC2140 - 0xCC20B4
 
     .global HelpInfo_StatScreenPersonalInfo_Pow
 HelpInfo_StatScreenPersonalInfo_Pow:

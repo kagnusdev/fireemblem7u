@@ -1,1222 +1,5 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_0808176C
-func_0808176C: @ 0x0808176C
-    push {r4, r5, r6, r7, lr}
-    sub sp, #4
-    adds r6, r0, #0
-    adds r5, r1, #0
-    movs r0, #0x38
-    ldrsh r1, [r6, r0]
-    movs r3, #0x3c
-    ldrsh r2, [r6, r3]
-    adds r4, r6, #0
-    adds r4, #0x48
-    movs r3, #0
-    ldrsh r0, [r4, r3]
-    mov ip, r0
-    adds r7, r6, #0
-    adds r7, #0x4a
-    movs r3, #0
-    ldrsh r0, [r7, r3]
-    str r0, [sp]
-    adds r0, r5, #0
-    mov r3, ip
-    bl Interpolate
-    strh r0, [r6, #0x30]
-    movs r0, #0x3a
-    ldrsh r1, [r6, r0]
-    movs r3, #0x3e
-    ldrsh r2, [r6, r3]
-    movs r3, #0
-    ldrsh r0, [r4, r3]
-    mov ip, r0
-    movs r3, #0
-    ldrsh r0, [r7, r3]
-    str r0, [sp]
-    adds r0, r5, #0
-    mov r3, ip
-    bl Interpolate
-    strh r0, [r6, #0x32]
-    adds r0, r6, #0
-    adds r0, #0x40
-    movs r2, #0
-    ldrsh r1, [r0, r2]
-    adds r0, #4
-    movs r3, #0
-    ldrsh r2, [r0, r3]
-    movs r3, #0
-    ldrsh r0, [r4, r3]
-    mov ip, r0
-    movs r3, #0
-    ldrsh r0, [r7, r3]
-    str r0, [sp]
-    adds r0, r5, #0
-    mov r3, ip
-    bl Interpolate
-    strh r0, [r6, #0x34]
-    adds r0, r6, #0
-    adds r0, #0x42
-    movs r2, #0
-    ldrsh r1, [r0, r2]
-    adds r0, #4
-    movs r3, #0
-    ldrsh r2, [r0, r3]
-    movs r0, #0
-    ldrsh r3, [r4, r0]
-    movs r4, #0
-    ldrsh r0, [r7, r4]
-    str r0, [sp]
-    adds r0, r5, #0
-    bl Interpolate
-    strh r0, [r6, #0x36]
-    movs r1, #0x30
-    ldrsh r0, [r6, r1]
-    movs r2, #0x32
-    ldrsh r1, [r6, r2]
-    movs r3, #0x34
-    ldrsh r2, [r6, r3]
-    movs r4, #0x36
-    ldrsh r3, [r6, r4]
-    adds r4, r6, #0
-    adds r4, #0x52
-    ldrb r4, [r4]
-    str r4, [sp]
-    bl func_0808263C
-    add sp, #4
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    func_end func_0808176C
-
-    thumb_func_start func_08081820
-func_08081820: @ 0x08081820
-    push {r4, lr}
-    adds r4, r0, #0
-    ldr r0, .L0808185C @ =0x08CC209C
-    bl Proc_Find
-    cmp r0, #0
-    beq .L08081836
-    adds r1, r0, #0
-    adds r1, #0x28
-    movs r0, #1
-    strb r0, [r1]
-.L08081836:
-    adds r0, r4, #0
-    adds r0, #0x52
-    ldrb r0, [r0]
-    cmp r0, #0
-    bne .L08081854
-    ldr r0, .L08081860 @ =gPlaySt
-    adds r0, #0x41
-    ldrb r0, [r0]
-    lsls r0, r0, #0x1e
-    cmp r0, #0
-    blt .L08081854
-    movs r0, #0xe4
-    lsls r0, r0, #2
-    bl m4aSongNumStart
-.L08081854:
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808185C: .4byte 0x08CC209C
-.L08081860: .4byte gPlaySt
-    func_end func_08081820
-
-    thumb_func_start func_08081864
-func_08081864: @ 0x08081864
-    push {r4, r5, lr}
-    adds r4, r0, #0
-    movs r1, #5
-    bl func_0808176C
-    adds r2, r4, #0
-    adds r2, #0x48
-    adds r4, #0x4a
-    ldrh r3, [r2]
-    movs r0, #0
-    ldrsh r1, [r2, r0]
-    movs r5, #0
-    ldrsh r0, [r4, r5]
-    cmp r1, r0
-    bge .L08081886
-    adds r0, r3, #1
-    strh r0, [r2]
-.L08081886:
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    func_end func_08081864
-
-    thumb_func_start func_0808188C
-func_0808188C: @ 0x0808188C
-    push {r4, lr}
-    adds r4, r0, #0
-    ldr r0, .L080818D8 @ =0x08CC209C
-    bl Proc_Find
-    cmp r0, #0
-    beq .L080818A2
-    adds r1, r0, #0
-    adds r1, #0x28
-    movs r0, #0
-    strb r0, [r1]
-.L080818A2:
-    adds r0, r4, #0
-    adds r0, #0x52
-    ldrb r0, [r0]
-    cmp r0, #0
-    bne .L080818D0
-    ldr r0, .L080818DC @ =gPlaySt
-    adds r0, #0x41
-    ldrb r0, [r0]
-    lsls r0, r0, #0x1e
-    cmp r0, #0
-    blt .L080818BE
-    ldr r0, .L080818E0 @ =0x00000391
-    bl m4aSongNumStart
-.L080818BE:
-    adds r0, r4, #0
-    bl func_08081DF0
-    ldr r0, [r4, #0x2c]
-    ldrb r1, [r0, #0x10]
-    ldrb r2, [r0, #0x11]
-    adds r0, r4, #0
-    bl func_08081DCC
-.L080818D0:
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080818D8: .4byte 0x08CC209C
-.L080818DC: .4byte gPlaySt
-.L080818E0: .4byte 0x00000391
-    func_end func_0808188C
-
-    thumb_func_start func_080818E4
-func_080818E4: @ 0x080818E4
-    push {r4, lr}
-    adds r4, r0, #0
-    movs r1, #0
-    bl func_0808176C
-    adds r1, r4, #0
-    adds r1, #0x48
-    ldrh r0, [r1]
-    subs r0, #3
-    strh r0, [r1]
-    lsls r0, r0, #0x10
-    cmp r0, #0
-    bge .L08081904
-    adds r0, r4, #0
-    bl Proc_Break
-.L08081904:
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_080818E4
-
-    thumb_func_start func_0808190C
-func_0808190C: @ 0x0808190C
-    push {r4, lr}
-    adds r4, r0, #0
-    ldr r0, .L08081938 @ =0x0203E674
-    movs r3, #0
-    str r3, [r0]
-    str r3, [r0, #4]
-    str r3, [r0, #8]
-    str r3, [r0, #0xc]
-    strb r4, [r0, #0x10]
-    strb r1, [r0, #0x11]
-    strh r2, [r0, #0x12]
-    str r3, [r0, #0x14]
-    str r3, [r0, #0x18]
-    ldr r1, .L0808193C @ =0x0203E694
-    strh r3, [r1]
-    strh r3, [r1, #2]
-    movs r1, #0
-    bl func_080819C8
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081938: .4byte 0x0203E674
-.L0808193C: .4byte 0x0203E694
-    func_end func_0808190C
-
-    thumb_func_start func_08081940
-func_08081940: @ 0x08081940
-    push {r4, r5, lr}
-    adds r4, r0, #0
-    adds r3, r1, #0
-    adds r5, r2, #0
-    cmp r4, #0
-    bge .L0808195C
-    cmp r3, #0
-    bge .L0808195C
-    bl GetUiHandPrevX
-    adds r4, r0, #0
-    bl GetUiHandPrevY
-    adds r3, r0, #0
-.L0808195C:
-    ldr r0, .L08081984 @ =0x0203E674
-    movs r1, #0
-    str r1, [r0]
-    str r1, [r0, #4]
-    str r1, [r0, #8]
-    str r1, [r0, #0xc]
-    strb r4, [r0, #0x10]
-    strb r3, [r0, #0x11]
-    strh r5, [r0, #0x12]
-    str r1, [r0, #0x14]
-    str r1, [r0, #0x18]
-    ldr r2, .L08081988 @ =0x0203E694
-    strh r1, [r2]
-    strh r1, [r2, #2]
-    movs r1, #1
-    bl func_080819C8
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081984: .4byte 0x0203E674
-.L08081988: .4byte 0x0203E694
-    func_end func_08081940
-
-    thumb_func_start func_0808198C
-func_0808198C: @ 0x0808198C
-    push {r4, lr}
-    adds r4, r0, #0
-    ldr r0, .L080819BC @ =0x0203E674
-    movs r3, #0
-    str r3, [r0]
-    str r3, [r0, #4]
-    str r3, [r0, #8]
-    str r3, [r0, #0xc]
-    strb r4, [r0, #0x10]
-    strb r1, [r0, #0x11]
-    strh r2, [r0, #0x12]
-    str r3, [r0, #0x14]
-    ldr r1, .L080819C0 @ =func_08081E50
-    str r1, [r0, #0x18]
-    ldr r1, .L080819C4 @ =0x0203E694
-    strh r3, [r1]
-    strh r3, [r1, #2]
-    movs r1, #0
-    bl func_080819C8
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080819BC: .4byte 0x0203E674
-.L080819C0: .4byte func_08081E50
-.L080819C4: .4byte 0x0203E694
-    func_end func_0808198C
-
-    thumb_func_start func_080819C8
-func_080819C8: @ 0x080819C8
-    push {r4, r5, r6, r7, lr}
-    sub sp, #8
-    adds r5, r0, #0
-    adds r7, r1, #0
-    ldr r6, .L08081A00 @ =0x08CC2014
-    adds r0, r6, #0
-    bl Proc_Find
-    adds r4, r0, #0
-    cmp r4, #0
-    bne .L08081A04
-    adds r0, r6, #0
-    movs r1, #3
-    bl Proc_Start
-    adds r4, r0, #0
-    adds r0, #0x52
-    strb r7, [r0]
-    ldrb r1, [r5, #0x10]
-    ldrb r2, [r5, #0x11]
-    adds r0, r4, #0
-    bl func_08081DCC
-    adds r0, r4, #0
-    bl func_08081DF0
-    b .L08081A1C
-    .align 2, 0
-.L08081A00: .4byte 0x08CC2014
-.L08081A04:
-    ldrh r0, [r4, #0x30]
-    strh r0, [r4, #0x38]
-    ldrh r0, [r4, #0x32]
-    strh r0, [r4, #0x3a]
-    ldrh r1, [r4, #0x34]
-    adds r0, r4, #0
-    adds r0, #0x40
-    strh r1, [r0]
-    ldrh r0, [r4, #0x36]
-    adds r1, r4, #0
-    adds r1, #0x42
-    strh r0, [r1]
-.L08081A1C:
-    str r5, [r4, #0x2c]
-    adds r0, r4, #0
-    adds r0, #0x48
-    movs r1, #0
-    strh r1, [r0]
-    adds r2, r4, #0
-    adds r2, #0x4a
-    movs r0, #0xc
-    strh r0, [r2]
-    adds r7, r4, #0
-    adds r7, #0x4e
-    strh r1, [r7]
-    ldrh r0, [r5, #0x12]
-    adds r6, r4, #0
-    adds r6, #0x4c
-    strh r0, [r6]
-    ldr r0, [r4, #0x2c]
-    ldr r1, [r0, #0x18]
-    cmp r1, #0
-    beq .L08081A4A
-    adds r0, r4, #0
-    bl _call_via_r1
-.L08081A4A:
-    movs r0, #1
-    bl SetTextFontGlyphs
-    ldrh r0, [r6]
-    bl DecodeMsg
-    add r2, sp, #4
-    mov r1, sp
-    bl GetStringTextBox
-    movs r0, #0
-    bl SetTextFontGlyphs
-    ldr r1, [sp]
-    ldr r2, [sp, #4]
-    adds r0, r4, #0
-    bl func_08081CDC
-    ldrb r1, [r5, #0x10]
-    ldrb r2, [r5, #0x11]
-    adds r0, r4, #0
-    bl func_08081D40
-    bl func_08082D98
-    ldrh r0, [r7]
-    ldrh r1, [r6]
-    bl func_08082D7C
-    ldr r0, .L08081A90 @ =0x0203E690
-    str r5, [r0]
-    add sp, #8
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081A90: .4byte 0x0203E690
-    func_end func_080819C8
-
-    thumb_func_start func_08081A94
-func_08081A94: @ 0x08081A94
-    push {r4, r5, r6, r7, lr}
-    mov r7, sb
-    mov r6, r8
-    push {r6, r7}
-    sub sp, #8
-    adds r7, r0, #0
-    adds r6, r1, #0
-    mov sb, r2
-    ldr r0, .L08081B40 @ =0x08CC2014
-    movs r1, #3
-    bl Proc_Start
-    adds r5, r0, #0
-    adds r1, r5, #0
-    adds r1, #0x52
-    movs r0, #1
-    strb r0, [r1]
-    cmp r7, #0
-    bge .L08081ACA
-    cmp r6, #0
-    bge .L08081ACA
-    bl GetUiHandPrevX
-    adds r7, r0, #0
-    bl GetUiHandPrevY
-    adds r6, r0, #0
-.L08081ACA:
-    adds r0, r5, #0
-    adds r0, #0x48
-    movs r1, #0
-    strh r1, [r0]
-    adds r2, r5, #0
-    adds r2, #0x4a
-    movs r0, #0xc
-    strh r0, [r2]
-    movs r0, #0x4e
-    adds r0, r0, r5
-    mov r8, r0
-    strh r1, [r0]
-    adds r4, r5, #0
-    adds r4, #0x4c
-    mov r1, sb
-    strh r1, [r4]
-    movs r0, #1
-    bl SetTextFontGlyphs
-    ldrh r0, [r4]
-    bl DecodeMsg
-    add r2, sp, #4
-    mov r1, sp
-    bl GetStringTextBox
-    movs r0, #0
-    bl SetTextFontGlyphs
-    adds r0, r5, #0
-    bl func_08081DF0
-    ldr r1, [sp]
-    ldr r2, [sp, #4]
-    adds r0, r5, #0
-    bl func_08081CDC
-    adds r1, r7, #0
-    adds r1, #8
-    strh r1, [r5, #0x38]
-    adds r0, r6, #0
-    adds r0, #8
-    strh r0, [r5, #0x3a]
-    strh r1, [r5, #0x3c]
-    strh r0, [r5, #0x3e]
-    bl func_08082D98
-    mov r1, r8
-    ldrh r0, [r1]
-    ldrh r1, [r4]
-    bl func_08082D7C
-    add sp, #8
-    pop {r3, r4}
-    mov r8, r3
-    mov sb, r4
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081B40: .4byte 0x08CC2014
-    func_end func_08081A94
-
-    thumb_func_start func_08081B44
-func_08081B44: @ 0x08081B44
-    push {r4, lr}
-    ldr r0, .L08081B64 @ =0x08CC2014
-    bl Proc_Find
-    adds r4, r0, #0
-    cmp r4, #0
-    beq .L08081B5E
-    bl func_08082D98
-    adds r0, r4, #0
-    movs r1, #0x63
-    bl Proc_Goto
-.L08081B5E:
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081B64: .4byte 0x08CC2014
-    func_end func_08081B44
-
-    thumb_func_start func_08081B68
-func_08081B68: @ 0x08081B68
-    push {r4, lr}
-    ldr r0, .L08081B88 @ =0x08CC2014
-    bl Proc_Find
-    adds r4, r0, #0
-    cmp r4, #0
-    beq .L08081B80
-    bl func_08082D98
-    adds r0, r4, #0
-    bl Proc_End
-.L08081B80:
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081B88: .4byte 0x08CC2014
-    func_end func_08081B68
-
-    thumb_func_start func_08081B8C
-func_08081B8C: @ 0x08081B8C
-    push {r4, lr}
-    adds r4, r0, #0
-    adds r0, #0x50
-    movs r1, #0
-    strh r1, [r0]
-    ldr r0, [r4, #0x2c]
-    ldr r1, [r0, #0x14]
-    cmp r1, #0
-    beq .L08081BA4
-    adds r0, r4, #0
-    bl _call_via_r1
-.L08081BA4:
-    ldr r0, [r4, #0x2c]
-    movs r1, #0
-    bl func_080819C8
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_08081B8C
-
-    thumb_func_start func_08081BB4
-func_08081BB4: @ 0x08081BB4
-    push {r4, r5, r6, lr}
-    adds r5, r0, #0
-    movs r4, #0
-    ldr r1, .L08081C4C @ =0x0203E694
-    movs r2, #0
-    ldrsh r0, [r1, r2]
-    lsls r0, r0, #3
-    ldr r2, [r5, #0x2c]
-    ldrb r3, [r2, #0x10]
-    adds r0, r3, r0
-    movs r3, #2
-    ldrsh r1, [r1, r3]
-    lsls r1, r1, #3
-    ldrb r2, [r2, #0x11]
-    adds r1, r2, r1
-    bl PutUiHand
-    ldr r6, .L08081C50 @ =gpKeySt
-    ldr r1, [r6]
-    movs r0, #0x40
-    ldrh r1, [r1, #6]
-    ands r0, r1
-    cmp r0, #0
-    beq .L08081BEE
-    adds r0, r5, #0
-    bl HelpBoxTryRelocateUp
-    lsls r0, r0, #0x18
-    lsrs r4, r0, #0x18
-.L08081BEE:
-    ldr r1, [r6]
-    movs r0, #0x80
-    ldrh r1, [r1, #6]
-    ands r0, r1
-    cmp r0, #0
-    beq .L08081C06
-    adds r0, r5, #0
-    bl HelpBoxTryRelocateDown
-    orrs r4, r0
-    lsls r0, r4, #0x18
-    lsrs r4, r0, #0x18
-.L08081C06:
-    ldr r1, [r6]
-    movs r0, #0x20
-    ldrh r1, [r1, #6]
-    ands r0, r1
-    cmp r0, #0
-    beq .L08081C1E
-    adds r0, r5, #0
-    bl HelpBoxTryRelocateLeft
-    orrs r4, r0
-    lsls r0, r4, #0x18
-    lsrs r4, r0, #0x18
-.L08081C1E:
-    ldr r1, [r6]
-    movs r0, #0x10
-    ldrh r1, [r1, #6]
-    ands r0, r1
-    cmp r0, #0
-    beq .L08081C36
-    adds r0, r5, #0
-    bl func_08081F14
-    orrs r4, r0
-    lsls r0, r4, #0x18
-    lsrs r4, r0, #0x18
-.L08081C36:
-    ldr r1, [r6]
-    movs r0, #0x81
-    lsls r0, r0, #1
-    ldrh r1, [r1, #8]
-    ands r0, r1
-    cmp r0, #0
-    beq .L08081C54
-    adds r0, r5, #0
-    bl Proc_Break
-    b .L08081C72
-    .align 2, 0
-.L08081C4C: .4byte 0x0203E694
-.L08081C50: .4byte gpKeySt
-.L08081C54:
-    cmp r4, #0
-    beq .L08081C72
-    ldr r0, .L08081C78 @ =gPlaySt
-    adds r0, #0x41
-    ldrb r0, [r0]
-    lsls r0, r0, #0x1e
-    cmp r0, #0
-    blt .L08081C6A
-    ldr r0, .L08081C7C @ =0x00000387
-    bl m4aSongNumStart
-.L08081C6A:
-    adds r0, r5, #0
-    movs r1, #0
-    bl Proc_Goto
-.L08081C72:
-    pop {r4, r5, r6}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081C78: .4byte gPlaySt
-.L08081C7C: .4byte 0x00000387
-    func_end func_08081BB4
-
-    thumb_func_start func_08081C80
-func_08081C80: @ 0x08081C80
-    push {r4, lr}
-    adds r4, r0, #0
-    bl func_08081B44
-    adds r0, r4, #0
-    bl Proc_End
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_08081C80
-
-    thumb_func_start StartMovingHelpBox
-StartMovingHelpBox: @ 0x08081C94
-    push {r4, lr}
-    adds r4, r0, #0
-    ldr r0, .L08081CB0 @ =0x08CC204C
-    bl Proc_StartBlocking
-    ldr r2, .L08081CB4 @ =0x0203E694
-    movs r1, #0
-    strh r1, [r2]
-    strh r1, [r2, #2]
-    str r4, [r0, #0x2c]
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081CB0: .4byte 0x08CC204C
-.L08081CB4: .4byte 0x0203E694
-    func_end StartMovingHelpBox
-
-    thumb_func_start func_08081CB8
-func_08081CB8: @ 0x08081CB8
-    push {r4, r5, r6, lr}
-    adds r6, r0, #0
-    adds r4, r2, #0
-    adds r5, r3, #0
-    ldr r0, .L08081CD4 @ =0x08CC204C
-    bl Proc_StartBlocking
-    ldr r1, .L08081CD8 @ =0x0203E694
-    strh r4, [r1]
-    strh r5, [r1, #2]
-    str r6, [r0, #0x2c]
-    pop {r4, r5, r6}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081CD4: .4byte 0x08CC204C
-.L08081CD8: .4byte 0x0203E694
-    func_end func_08081CB8
-
-    thumb_func_start func_08081CDC
-func_08081CDC: @ 0x08081CDC
-    push {r4, r5, r6, lr}
-    adds r6, r0, #0
-    adds r4, r1, #0
-    adds r5, r2, #0
-    adds r4, #0x1f
-    movs r0, #0xe0
-    ands r4, r0
-    adds r0, r6, #0
-    adds r0, #0x4e
-    ldrh r0, [r0]
-    bl func_08081E00
-    cmp r0, #2
-    beq .L08081D0E
-    cmp r0, #2
-    bgt .L08081D02
-    cmp r0, #1
-    beq .L08081D08
-    b .L08081D2A
-.L08081D02:
-    cmp r0, #3
-    beq .L08081D16
-    b .L08081D2A
-.L08081D08:
-    movs r4, #0xa0
-    adds r5, #0x20
-    b .L08081D2A
-.L08081D0E:
-    cmp r4, #0x5f
-    bgt .L08081D28
-    movs r4, #0x60
-    b .L08081D28
-.L08081D16:
-    ldr r0, .L08081D3C @ =gPlaySt
-    adds r0, #0x2b
-    movs r1, #1
-    ldrb r0, [r0]
-    ands r1, r0
-    movs r4, #0x40
-    cmp r1, #0
-    beq .L08081D28
-    movs r4, #0xc0
-.L08081D28:
-    adds r5, #0x10
-.L08081D2A:
-    adds r0, r6, #0
-    adds r0, #0x44
-    strh r4, [r0]
-    adds r0, #2
-    strh r5, [r0]
-    pop {r4, r5, r6}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081D3C: .4byte gPlaySt
-    func_end func_08081CDC
-
-    thumb_func_start func_08081D40
-func_08081D40: @ 0x08081D40
-    push {r4, r5, r6, r7, lr}
-    mov r7, r8
-    push {r7}
-    adds r5, r0, #0
-    adds r4, r1, #0
-    adds r7, r2, #0
-    adds r0, #0x44
-    movs r1, #0
-    ldrsh r0, [r0, r1]
-    adds r6, r0, #0
-    adds r6, #0x10
-    adds r0, r5, #0
-    adds r0, #0x46
-    movs r2, #0
-    ldrsh r0, [r0, r2]
-    adds r0, #0x10
-    mov r8, r0
-    ldr r1, .L08081DC8 @ =0x0203E694
-    movs r2, #0
-    ldrsh r0, [r1, r2]
-    lsls r0, r0, #3
-    adds r4, r4, r0
-    movs r2, #2
-    ldrsh r0, [r1, r2]
-    lsls r0, r0, #3
-    adds r7, r7, r0
-    adds r0, r6, #0
-    movs r1, #6
-    bl __divsi3
-    adds r0, #0x10
-    subs r4, r4, r0
-    strh r4, [r5, #0x3c]
-    lsls r4, r4, #0x10
-    cmp r4, #0
-    bge .L08081D8C
-    movs r0, #0
-    strh r0, [r5, #0x3c]
-.L08081D8C:
-    movs r1, #0x3c
-    ldrsh r0, [r5, r1]
-    adds r0, r0, r6
-    cmp r0, #0xf0
-    ble .L08081D9C
-    movs r0, #0xf0
-    subs r0, r0, r6
-    strh r0, [r5, #0x3c]
-.L08081D9C:
-    adds r0, r7, #0
-    adds r0, #0x10
-    strh r0, [r5, #0x3e]
-    movs r2, #0x3e
-    ldrsh r0, [r5, r2]
-    add r0, r8
-    cmp r0, #0xa0
-    ble .L08081DB2
-    mov r1, r8
-    subs r0, r7, r1
-    strh r0, [r5, #0x3e]
-.L08081DB2:
-    ldrh r0, [r5, #0x3c]
-    adds r0, #8
-    strh r0, [r5, #0x3c]
-    ldrh r0, [r5, #0x3e]
-    adds r0, #8
-    strh r0, [r5, #0x3e]
-    pop {r3}
-    mov r8, r3
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081DC8: .4byte 0x0203E694
-    func_end func_08081D40
-
-    thumb_func_start func_08081DCC
-func_08081DCC: @ 0x08081DCC
-    push {r4, r5, lr}
-    ldr r4, .L08081DEC @ =0x0203E694
-    movs r5, #0
-    ldrsh r3, [r4, r5]
-    lsls r3, r3, #3
-    adds r1, r1, r3
-    movs r5, #2
-    ldrsh r3, [r4, r5]
-    lsls r3, r3, #3
-    adds r2, r2, r3
-    strh r1, [r0, #0x38]
-    strh r2, [r0, #0x3a]
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081DEC: .4byte 0x0203E694
-    func_end func_08081DCC
-
-    thumb_func_start func_08081DF0
-func_08081DF0: @ 0x08081DF0
-    adds r2, r0, #0
-    adds r2, #0x40
-    movs r1, #0x20
-    strh r1, [r2]
-    adds r0, #0x42
-    movs r1, #0x10
-    strh r1, [r0]
-    bx lr
-    func_end func_08081DF0
-
-    thumb_func_start func_08081E00
-func_08081E00: @ 0x08081E00
-    push {r4, lr}
-    adds r4, r0, #0
-    ldr r0, .L08081E10 @ =0x0000FFFF
-    cmp r4, r0
-    bne .L08081E14
-    movs r0, #3
-    b .L08081E4A
-    .align 2, 0
-.L08081E10: .4byte 0x0000FFFF
-.L08081E14:
-    adds r0, r4, #0
-    bl GetItemAttributes
-    movs r1, #0x80
-    lsls r1, r1, #3
-    ands r1, r0
-    cmp r1, #0
-    bne .L08081E44
-    adds r0, r4, #0
-    bl GetItemAttributes
-    movs r1, #1
-    ands r1, r0
-    cmp r1, #0
-    beq .L08081E36
-    movs r0, #1
-    b .L08081E4A
-.L08081E36:
-    adds r0, r4, #0
-    bl GetItemAttributes
-    movs r1, #4
-    ands r1, r0
-    cmp r1, #0
-    bne .L08081E48
-.L08081E44:
-    movs r0, #0
-    b .L08081E4A
-.L08081E48:
-    movs r0, #2
-.L08081E4A:
-    pop {r4}
-    pop {r1}
-    bx r1
-    func_end func_08081E00
-
-    thumb_func_start func_08081E50
-func_08081E50: @ 0x08081E50
-    push {r4, r5, lr}
-    adds r4, r0, #0
-    ldr r0, [r4, #0x2c]
-    ldrh r5, [r0, #0x12]
-    adds r0, r4, #0
-    adds r0, #0x4e
-    strh r5, [r0]
-    ldrh r0, [r0]
-    bl func_08081E00
-    cmp r0, #3
-    bne .L08081E70
-    adds r1, r4, #0
-    adds r1, #0x4c
-    movs r0, #0
-    b .L08081E7A
-.L08081E70:
-    adds r0, r5, #0
-    bl GetItemDescMsg
-    adds r1, r4, #0
-    adds r1, #0x4c
-.L08081E7A:
-    strh r0, [r1]
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    func_end func_08081E50
-
-    thumb_func_start HelpBoxTryRelocateUp
-HelpBoxTryRelocateUp: @ 0x08081E84
-    push {lr}
-    adds r2, r0, #0
-    ldr r0, [r2, #0x2c]
-    ldr r0, [r0]
-    cmp r0, #0
-    bne .L08081E94
-    movs r0, #0
-    b .L08081EAE
-.L08081E94:
-    str r0, [r2, #0x2c]
-    adds r0, r2, #0
-    adds r0, #0x50
-    movs r1, #0x40
-    strh r1, [r0]
-    ldr r0, [r2, #0x2c]
-    ldr r1, [r0, #0x14]
-    cmp r1, #0
-    beq .L08081EAC
-    adds r0, r2, #0
-    bl _call_via_r1
-.L08081EAC:
-    movs r0, #1
-.L08081EAE:
-    pop {r1}
-    bx r1
-    func_end HelpBoxTryRelocateUp
-
-    thumb_func_start HelpBoxTryRelocateDown
-HelpBoxTryRelocateDown: @ 0x08081EB4
-    push {lr}
-    adds r2, r0, #0
-    ldr r0, [r2, #0x2c]
-    ldr r0, [r0, #4]
-    cmp r0, #0
-    bne .L08081EC4
-    movs r0, #0
-    b .L08081EDE
-.L08081EC4:
-    str r0, [r2, #0x2c]
-    adds r0, r2, #0
-    adds r0, #0x50
-    movs r1, #0x80
-    strh r1, [r0]
-    ldr r0, [r2, #0x2c]
-    ldr r1, [r0, #0x14]
-    cmp r1, #0
-    beq .L08081EDC
-    adds r0, r2, #0
-    bl _call_via_r1
-.L08081EDC:
-    movs r0, #1
-.L08081EDE:
-    pop {r1}
-    bx r1
-    func_end HelpBoxTryRelocateDown
-
-    thumb_func_start HelpBoxTryRelocateLeft
-HelpBoxTryRelocateLeft: @ 0x08081EE4
-    push {lr}
-    adds r2, r0, #0
-    ldr r0, [r2, #0x2c]
-    ldr r0, [r0, #8]
-    cmp r0, #0
-    bne .L08081EF4
-    movs r0, #0
-    b .L08081F0E
-.L08081EF4:
-    str r0, [r2, #0x2c]
-    adds r0, r2, #0
-    adds r0, #0x50
-    movs r1, #0x20
-    strh r1, [r0]
-    ldr r0, [r2, #0x2c]
-    ldr r1, [r0, #0x14]
-    cmp r1, #0
-    beq .L08081F0C
-    adds r0, r2, #0
-    bl _call_via_r1
-.L08081F0C:
-    movs r0, #1
-.L08081F0E:
-    pop {r1}
-    bx r1
-    func_end HelpBoxTryRelocateLeft
-
-    thumb_func_start func_08081F14
-func_08081F14: @ 0x08081F14
-    push {lr}
-    adds r2, r0, #0
-    ldr r0, [r2, #0x2c]
-    ldr r0, [r0, #0xc]
-    cmp r0, #0
-    bne .L08081F24
-    movs r0, #0
-    b .L08081F3E
-.L08081F24:
-    str r0, [r2, #0x2c]
-    adds r0, r2, #0
-    adds r0, #0x50
-    movs r1, #0x10
-    strh r1, [r0]
-    ldr r0, [r2, #0x2c]
-    ldr r1, [r0, #0x14]
-    cmp r1, #0
-    beq .L08081F3C
-    adds r0, r2, #0
-    bl _call_via_r1
-.L08081F3C:
-    movs r0, #1
-.L08081F3E:
-    pop {r1}
-    bx r1
-    func_end func_08081F14
-
-    thumb_func_start func_08081F44
-func_08081F44: @ 0x08081F44
-    push {lr}
-    adds r2, r0, #0
-    ldr r0, .L08081F64 @ =gpKeySt
-    ldr r1, [r0]
-    movs r0, #0x81
-    lsls r0, r0, #1
-    ldrh r1, [r1, #8]
-    ands r0, r1
-    cmp r0, #0
-    beq .L08081F5E
-    adds r0, r2, #0
-    bl Proc_Break
-.L08081F5E:
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081F64: .4byte gpKeySt
-    func_end func_08081F44
-
-    thumb_func_start func_08081F68
-func_08081F68: @ 0x08081F68
-    push {r4, r5, r6, lr}
-    adds r5, r0, #0
-    adds r6, r1, #0
-    movs r1, #1
-    rsbs r1, r1, #0
-    movs r0, #0
-    bl LoadHelpBoxGfx
-    bl GetUiHandPrevX
-    adds r4, r0, #0
-    bl GetUiHandPrevY
-    adds r1, r0, #0
-    adds r0, r4, #0
-    adds r2, r5, #0
-    bl func_0808190C
-    ldr r0, .L08081F9C @ =0x08CC207C
-    adds r1, r6, #0
-    bl Proc_StartBlocking
-    movs r0, #1
-    pop {r4, r5, r6}
-    pop {r1}
-    bx r1
-    .align 2, 0
-.L08081F9C: .4byte 0x08CC207C
-    func_end func_08081F68
-
-    thumb_func_start func_08081FA0
-func_08081FA0: @ 0x08081FA0
-    push {lr}
-    sub sp, #4
-    ldr r1, [r0, #0x2c]
-    ldr r2, [r0, #0x30]
-    ldr r3, .L08081FB8 @ =0x08CC208C
-    movs r0, #0
-    str r0, [sp]
-    bl PutSprite
-    add sp, #4
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08081FB8: .4byte 0x08CC208C
-    func_end func_08081FA0
-
-    thumb_func_start func_08081FBC
-func_08081FBC: @ 0x08081FBC
-    push {r4, r5, r6, r7, lr}
-    adds r6, r0, #0
-    adds r7, r1, #0
-    adds r4, r2, #0
-    ldr r5, .L08081FE4 @ =0x08CC209C
-    adds r0, r5, #0
-    bl Proc_Find
-    cmp r0, #0
-    bne .L08081FD8
-    adds r0, r5, #0
-    adds r1, r4, #0
-    bl Proc_Start
-.L08081FD8:
-    str r6, [r0, #0x2c]
-    str r7, [r0, #0x30]
-    pop {r4, r5, r6, r7}
-    pop {r1}
-    bx r1
-    .align 2, 0
-.L08081FE4: .4byte 0x08CC209C
-    func_end func_08081FBC
-
-    thumb_func_start func_08081FE8
-func_08081FE8: @ 0x08081FE8
-    push {r4, r5, r6, r7, lr}
-    adds r6, r0, #0
-    adds r7, r1, #0
-    adds r4, r2, #0
-    ldr r5, .L08082010 @ =0x08CC209C
-    adds r0, r5, #0
-    bl Proc_Find
-    cmp r0, #0
-    bne .L08082004
-    adds r0, r5, #0
-    adds r1, r4, #0
-    bl Proc_StartBlocking
-.L08082004:
-    str r6, [r0, #0x2c]
-    str r7, [r0, #0x30]
-    pop {r4, r5, r6, r7}
-    pop {r1}
-    bx r1
-    .align 2, 0
-.L08082010: .4byte 0x08CC209C
-    func_end func_08081FE8
-
-    thumb_func_start func_08082014
-func_08082014: @ 0x08082014
-    push {lr}
-    ldr r0, .L08082028 @ =0x08CC209C
-    bl Proc_Find
-    cmp r0, #0
-    beq .L08082024
-    bl Proc_End
-.L08082024:
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08082028: .4byte 0x08CC209C
-    func_end func_08082014
-
-    thumb_func_start func_0808202C
-func_0808202C: @ 0x0808202C
-    push {r4, r5, lr}
-    adds r4, r0, #0
-    adds r5, r1, #0
-    ldr r0, .L08082048 @ =0x08CC209C
-    bl Proc_Find
-    cmp r0, #0
-    beq .L08082040
-    str r4, [r0, #0x2c]
-    str r5, [r0, #0x30]
-.L08082040:
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08082048: .4byte 0x08CC209C
-    func_end func_0808202C
-
-    thumb_func_start GetLastHelpBoxInfo
-GetLastHelpBoxInfo: @ 0x0808204C
-    ldr r0, .L08082054 @ =0x0203E690
-    ldr r0, [r0]
-    bx lr
-    .align 2, 0
-.L08082054: .4byte 0x0203E690
-    func_end GetLastHelpBoxInfo
-
     thumb_func_start PutChapterTitlePalette
 PutChapterTitlePalette: @ 0x08082058
     push {lr}
@@ -2030,8 +813,8 @@ func_080825B4: @ 0x080825B4
 .L08082638: .4byte 0x081946B4
     func_end func_080825B4
 
-    thumb_func_start func_0808263C
-func_0808263C: @ 0x0808263C
+    thumb_func_start PutSpriteTalkBox
+PutSpriteTalkBox: @ 0x0808263C
     push {r4, r5, r6, r7, lr}
     mov r7, sl
     mov r6, sb
@@ -2270,7 +1053,7 @@ func_0808263C: @ 0x0808263C
 .L08082810: .4byte 0x08B90630
 .L08082814: .4byte 0x08B90638
 .L08082818: .4byte 0x000003FF
-    func_end func_0808263C
+    func_end PutSpriteTalkBox
 
     thumb_func_start func_0808281C
 func_0808281C: @ 0x0808281C
@@ -2725,7 +1508,7 @@ func_08082BD8: @ 0x08082BD8
     movs r0, #0
     bl SetTextFontGlyphs
     adds r0, r4, #0
-    bl func_08081E00
+    bl GetHelpBoxItemInfoKind
     adds r1, r0, #0
     cmp r1, #1
     beq .L08082C16
@@ -2784,7 +1567,7 @@ func_08082C4C: @ 0x08082C4C
     ldr r0, .L08082C68 @ =0x0203E6A0
     bl SetTextFont
     adds r0, r4, #0
-    bl func_08081E00
+    bl GetHelpBoxItemInfoKind
     cmp r0, #1
     beq .L08082C6C
     cmp r0, #3
@@ -2926,8 +1709,8 @@ func_08082C8C: @ 0x08082C8C
     bx r0
     func_end func_08082C8C
 
-    thumb_func_start func_08082D7C
-func_08082D7C: @ 0x08082D7C
+    thumb_func_start StartHelpBoxTextInit
+StartHelpBoxTextInit: @ 0x08082D7C
     push {r4, r5, lr}
     adds r4, r0, #0
     adds r5, r1, #0
@@ -2941,10 +1724,10 @@ func_08082D7C: @ 0x08082D7C
     bx r0
     .align 2, 0
 .L08082D94: .4byte 0x08CC29BC
-    func_end func_08082D7C
+    func_end StartHelpBoxTextInit
 
-    thumb_func_start func_08082D98
-func_08082D98: @ 0x08082D98
+    thumb_func_start ClearHelpBoxText
+ClearHelpBoxText: @ 0x08082D98
     push {r4, lr}
     ldr r4, .L08082DD4 @ =0x0203E6A0
     adds r0, r4, #0
@@ -2971,14 +1754,14 @@ func_08082D98: @ 0x08082D98
 .L08082DD4: .4byte 0x0203E6A0
 .L08082DD8: .4byte 0x08CC2994
 .L08082DDC: .4byte 0x08CC29BC
-    func_end func_08082D98
+    func_end ClearHelpBoxText
 
     thumb_func_start func_08082DE0
 func_08082DE0: @ 0x08082DE0
     push {r4, r5, lr}
     adds r4, r0, #0
     movs r1, #5
-    bl func_0808176C
+    bl UpdateHelpBoxDisplay
     adds r2, r4, #0
     adds r2, #0x48
     adds r4, #0x4a
@@ -3026,7 +1809,7 @@ func_08082E38: @ 0x08082E38
     push {r4, lr}
     adds r4, r0, #0
     movs r1, #0
-    bl func_0808176C
+    bl UpdateHelpBoxDisplay
     adds r1, r4, #0
     adds r1, #0x48
     ldrh r0, [r1]
@@ -3142,12 +1925,12 @@ func_08082E80: @ 0x08082E80
     ldrb r2, [r6, #0x11]
     adds r0, r5, #0
     bl func_08083048
-    bl func_08082D98
+    bl ClearHelpBoxText
     adds r0, r5, #0
     adds r0, #0x4e
     ldrh r0, [r0]
     ldrh r1, [r4]
-    bl func_08082D7C
+    bl StartHelpBoxTextInit
     ldr r0, .L08082F4C @ =0x0203E6F0
     str r6, [r0]
     add sp, #8
@@ -3170,7 +1953,7 @@ func_08082F50: @ 0x08082F50
     ldr r0, .L08082F78 @ =0x00000391
     bl m4aSongNumStart
 .L08082F64:
-    bl func_08082D98
+    bl ClearHelpBoxText
     ldr r0, .L08082F7C @ =0x08CC29E4
     bl Proc_BreakEach
     pop {r0}
@@ -4029,7 +2812,7 @@ func_08083570: @ 0x08083570
 func_08083598: @ 0x08083598
     push {r4, r5, lr}
     adds r4, r0, #0
-    bl func_08081DF0
+    bl ResetHelpBoxInitSize
     adds r5, r4, #0
     adds r5, #0x4a
     movs r1, #0
@@ -4396,9 +3179,9 @@ func_0808380C: @ 0x0808380C
     adds r4, r0, #0
     adds r1, r6, #0
     adds r2, r7, #0
-    bl func_08081DCC
+    bl SetHelpBoxInitPosition
     adds r0, r4, #0
-    bl func_08081DF0
+    bl ResetHelpBoxInitSize
     str r5, [r4, #0x2c]
     adds r0, r4, #0
     adds r0, #0x48
@@ -10740,7 +9523,7 @@ func_080869C8: @ 0x080869C8
     movs r0, #0xc0
     movs r1, #0xe
     mov r2, r8
-    bl func_08081FBC
+    bl StartHelpPromptSprite
     ldr r0, .L08086C0C @ =0x08CC3000
     mov r1, r8
     bl Proc_Start
@@ -11375,7 +10158,7 @@ func_08087148: @ 0x08087148
     adds r4, r0, #0
     ldr r0, .L08087170 @ =0x08CC3000
     bl Proc_EndEach
-    bl func_08082014
+    bl EndHelpPromptSprite
     adds r0, r4, #0
     adds r0, #0x29
     ldrb r0, [r0]
@@ -17489,7 +16272,7 @@ func_0808A214: @ 0x0808A214
     ands r0, r1
     cmp r0, #0
     beq .L0808A24C
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0
     strb r0, [r4]
     b .L0808A4F4
@@ -17833,7 +16616,7 @@ func_0808A214: @ 0x0808A214
     adds r1, r1, r2
     ldr r2, [r1]
     movs r1, #0x28
-    bl func_0808190C
+    bl StartHelpBox
 .L0808A4F4:
     add sp, #0xc
     pop {r3, r4, r5}
@@ -17973,7 +16756,7 @@ func_0808A508: @ 0x0808A508
     adds r1, r1, r2
     ldr r2, [r1]
     movs r1, #0x28
-    bl func_0808190C
+    bl StartHelpBox
 .L0808A604:
     pop {r4, r5, r6}
     pop {r0}
@@ -26899,7 +25682,7 @@ func_0808EA80: @ 0x0808EA80
     ands r0, r1
     cmp r0, #0
     beq .L0808EBB4
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0
     strb r0, [r4]
     b .L0808EC76
@@ -26970,7 +25753,7 @@ func_0808EA80: @ 0x0808EA80
     ldr r2, [r0]
     movs r0, #0x2c
     adds r1, r7, #0
-    bl func_0808190C
+    bl StartHelpBox
     b .L0808EC76
 .L0808EB68:
     movs r0, #2
@@ -27085,7 +25868,7 @@ func_0808EA80: @ 0x0808EA80
     ldr r2, [r0]
     mov r0, sl
     adds r1, r7, #0
-    bl func_0808190C
+    bl StartHelpBox
 .L0808EC56:
     movs r3, #0x80
     lsls r3, r3, #3
@@ -29099,7 +27882,7 @@ func_0808FB98: @ 0x0808FB98
     bne .L0808FBFE
     b .L0808FD24
 .L0808FBFE:
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0
     strb r0, [r6]
     b .L0808FDCC
@@ -29121,7 +27904,7 @@ func_0808FB98: @ 0x0808FB98
 .L0808FC24:
     mov r0, r8
     adds r1, r7, #0
-    bl func_0808190C
+    bl StartHelpBox
     movs r0, #1
     strb r0, [r6]
     b .L0808FDCC
@@ -29325,7 +28108,7 @@ func_0808FB98: @ 0x0808FB98
     adds r2, r2, r3
     ldr r5, [r2]
     ldr r2, [r5, #0x30]
-    bl func_0808190C
+    bl StartHelpBox
 .L0808FDCC:
     pop {r3, r4}
     mov r8, r3
@@ -31407,7 +30190,7 @@ func_08090CF8: @ 0x08090CF8
     ands r0, r1
     cmp r0, #0
     beq .L08090D14
-    bl func_08081B44
+    bl CloseHelpBox
     adds r0, r4, #0
     bl Proc_Break
 .L08090D14:
@@ -31435,7 +30218,7 @@ func_08090D20: @ 0x08090D20
 .L08090D3C:
     adds r0, r4, #0
     adds r2, r5, #0
-    bl func_0808190C
+    bl StartHelpBox
     ldr r0, .L08090D54 @ =0x08CC43F4
     adds r1, r6, #0
     bl Proc_StartBlocking
@@ -32828,7 +31611,7 @@ func_08091824: @ 0x08091824
     movs r0, #1
     bl func_080929A4
     bl func_0808E46C
-    bl func_08082014
+    bl EndHelpPromptSprite
     bl func_0809047C
     bl func_080A9C88
     movs r0, #0
@@ -33098,7 +31881,7 @@ func_080919C8: @ 0x080919C8
     movs r0, #0xc9
     movs r1, #0x7b
     adds r2, r6, #0
-    bl func_08081FBC
+    bl StartHelpPromptSprite
     bl func_08091914
     ldr r0, .L08091AD4 @ =func_080918B4
     adds r1, r6, #0
@@ -33936,7 +32719,7 @@ func_0809218C: @ 0x0809218C
     movs r0, #0xc9
     movs r1, #0x7b
     adds r2, r4, #0
-    bl func_08081FBC
+    bl StartHelpPromptSprite
     adds r4, #0x2d
     ldrb r1, [r4]
     movs r0, #1
@@ -34022,7 +32805,7 @@ func_08092220: @ 0x08092220
     lsls r2, r2, #2
     adds r2, r2, r3
     ldr r2, [r2]
-    bl func_0808190C
+    bl StartHelpBox
     b .L08092564
     .align 2, 0
 .L08092268: .4byte gpKeySt
@@ -34250,7 +33033,7 @@ func_08092220: @ 0x08092220
     ands r0, r1
     cmp r0, #0
     beq .L0809245C
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0xff
     strb r0, [r4]
 .L0809245C:
@@ -34394,7 +33177,7 @@ func_08092220: @ 0x08092220
     lsls r2, r4, #2
     adds r2, r2, r3
     ldr r2, [r2]
-    bl func_0808190C
+    bl StartHelpBox
 .L08092564:
     pop {r4, r5, r6, r7}
     pop {r0}
@@ -34554,7 +33337,7 @@ func_080925D0: @ 0x080925D0
     adds r2, r6, #0
     bl func_080A8E14
     bl func_080A8AD8
-    bl func_08082014
+    bl EndHelpPromptSprite
     add sp, #4
     pop {r4, r5, r6, r7}
     pop {r0}
@@ -36969,7 +35752,7 @@ func_08093880: @ 0x08093880
     movs r0, #0x20
     movs r1, #0x8c
     adds r2, r5, #0
-    bl func_08081FBC
+    bl StartHelpPromptSprite
     ldrh r0, [r5, #0x2e]
     bl func_0808DD18
     bl func_080933C4
@@ -37018,7 +35801,7 @@ func_08093A7C: @ 0x08093A7C
     bl EndAllParallelWorkers
     bl func_080A92D4
     bl func_080A9580
-    bl func_08082014
+    bl EndHelpPromptSprite
     bl func_080A8DD0
     bl func_0808E46C
     pop {r0}
@@ -38421,7 +37204,7 @@ func_08094350: @ 0x08094350
     movs r0, #0xc8
     movs r1, #0x90
     mov r2, r8
-    bl func_08081FBC
+    bl StartHelpPromptSprite
     movs r1, #0xe0
     lsls r1, r1, #4
     movs r3, #0xc0
@@ -38509,7 +37292,7 @@ func_08094630: @ 0x08094630
     bne .L08094650
     b .L080948C4
 .L08094650:
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0xff
     b .L08094924
     .align 2, 0
@@ -38858,7 +37641,7 @@ func_08094630: @ 0x08094630
     lsls r1, r3, #4
 .L0809491C:
     adds r1, #0x48
-    bl func_0808198C
+    bl StartItemHelpBox
     ldr r0, [r6, #0x34]
 .L08094924:
     str r0, [r6, #0x3c]
@@ -39984,7 +38767,7 @@ func_08094FE4: @ 0x08094FE4
     movs r0, #0xc4
     movs r1, #0x90
     adds r2, r7, #0
-    bl func_08081FBC
+    bl StartHelpPromptSprite
     ldr r0, [r7, #0x2c]
     ldr r1, [r7, #0x30]
     bl func_08094EF4
@@ -40052,7 +38835,7 @@ func_08095324: @ 0x08095324
     ands r0, r1
     cmp r0, #0
     beq .L08095404
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0xff
     b .L0809544C
     .align 2, 0
@@ -40173,7 +38956,7 @@ func_08095324: @ 0x08095324
     lsls r1, r3, #4
     adds r1, #0x48
     movs r0, #0x10
-    bl func_0808198C
+    bl StartItemHelpBox
     ldr r0, [r4, #0x30]
 .L0809544C:
     str r0, [r4, #0x38]
@@ -42098,7 +40881,7 @@ func_08096370: @ 0x08096370
     movs r0, #0xc8
     movs r1, #0x90
     adds r2, r7, #0
-    bl func_08081FBC
+    bl StartHelpPromptSprite
     ldr r4, .L080965E4 @ =0x02012B68
     adds r0, r4, #0
     movs r1, #4
@@ -42426,7 +41209,7 @@ func_08096668: @ 0x08096668
     adds r0, r0, r2
     ldr r2, [r0]
     movs r0, #0x44
-    bl func_0808190C
+    bl StartHelpBox
     strh r7, [r5, #0x38]
     b .L08096888
     .align 2, 0
@@ -42440,7 +41223,7 @@ func_08096668: @ 0x08096668
     ands r0, r1
     cmp r0, #0
     beq .L080967F4
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0
     strh r0, [r5, #0x38]
     b .L08096888
@@ -42524,7 +41307,7 @@ func_08096668: @ 0x08096668
     adds r0, r0, r2
     ldr r2, [r0]
     movs r0, #0x44
-    bl func_0808190C
+    bl StartHelpBox
 .L08096888:
     pop {r4, r5, r6, r7}
     pop {r0}
@@ -42599,7 +41382,7 @@ func_0809689C: @ 0x0809689C
     subs r0, #0x28
     subs r1, r1, r0
     movs r0, #0x80
-    bl func_0808198C
+    bl StartItemHelpBox
     movs r0, #1
     b .L08096946
     .align 2, 0
@@ -42609,7 +41392,7 @@ func_0809689C: @ 0x0809689C
 .L08096938: .4byte 0x02012466
 .L0809693C: .4byte 0x020117E4
 .L08096940:
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0xff
 .L08096946:
     strh r0, [r4, #0x38]
@@ -43246,7 +42029,7 @@ func_08096DC0: @ 0x08096DC0
     subs r0, #0x28
     subs r1, r1, r0
     movs r0, #0x80
-    bl func_0808198C
+    bl StartItemHelpBox
     movs r0, #1
     strh r0, [r4, #0x38]
     b .L0809713E
@@ -43310,7 +42093,7 @@ func_08096DC0: @ 0x08096DC0
     mov r8, r2
     cmp r0, #0
     beq .L08096EC0
-    bl func_08081B44
+    bl CloseHelpBox
     mov r1, sb
     strh r1, [r4, #0x38]
     b .L0809713E
@@ -43555,7 +42338,7 @@ func_08096DC0: @ 0x08096DC0
     adds r1, #0x10
     movs r0, #0x80
     mov r2, sb
-    bl func_0808198C
+    bl StartItemHelpBox
 .L080970A2:
     adds r0, r4, #0
     adds r0, #0x32
@@ -43590,7 +42373,7 @@ func_08096DC0: @ 0x08096DC0
     subs r1, #0x10
     movs r0, #0x80
     mov r2, sb
-    bl func_0808198C
+    bl StartItemHelpBox
 .L080970EC:
     adds r0, r4, #0
     adds r0, #0x32
@@ -43617,7 +42400,7 @@ func_08096DC0: @ 0x08096DC0
     subs r1, r1, r0
     movs r0, #0x80
     mov r2, sb
-    bl func_0808198C
+    bl StartItemHelpBox
 .L08097120:
     ldrb r7, [r7]
     lsls r0, r7, #1
@@ -43885,7 +42668,7 @@ func_08097324: @ 0x08097324
     ands r0, r1
     cmp r0, #0
     beq .L080973E8
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0
     strh r0, [r4, #0x38]
     b .L0809742A
@@ -43913,7 +42696,7 @@ func_08097324: @ 0x08097324
     lsls r1, r3, #4
     adds r1, #0x48
     movs r0, #0x10
-    bl func_0808198C
+    bl StartItemHelpBox
     movs r0, #1
     strh r0, [r4, #0x38]
     b .L0809742A
@@ -43995,7 +42778,7 @@ func_08097324: @ 0x08097324
     lsls r1, r3, #4
     adds r1, #0x48
     movs r0, #0x10
-    bl func_0808198C
+    bl StartItemHelpBox
 .L0809742A:
     pop {r4, r5}
     pop {r0}
@@ -44514,7 +43297,7 @@ func_080976F0: @ 0x080976F0
     movs r0, #0xc8
     movs r1, #0x90
     adds r2, r7, #0
-    bl func_08081FBC
+    bl StartHelpPromptSprite
     ldr r4, .L08097A40 @ =0x02012B68
     adds r0, r4, #0
     movs r1, #6
@@ -44822,7 +43605,7 @@ func_08097A9C: @ 0x08097A9C
     subs r0, #0x28
     subs r1, r1, r0
     movs r0, #0x80
-    bl func_0808198C
+    bl StartItemHelpBox
     movs r0, #1
     b .L08097B5A
     .align 2, 0
@@ -44833,7 +43616,7 @@ func_08097A9C: @ 0x08097A9C
 .L08097B4C: .4byte 0x02012466
 .L08097B50: .4byte 0x020117E4
 .L08097B54:
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0xff
 .L08097B5A:
     strh r0, [r4, #0x36]
@@ -45306,7 +44089,7 @@ func_08097E68: @ 0x08097E68
     subs r0, #0x28
     subs r1, r1, r0
     movs r0, #0x80
-    bl func_0808198C
+    bl StartItemHelpBox
     movs r0, #1
     strh r0, [r4, #0x36]
     b .L08098266
@@ -45412,7 +44195,7 @@ func_08097E68: @ 0x08097E68
     mov r8, r2
     cmp r0, #0
     beq .L08097FC4
-    bl func_08081B44
+    bl CloseHelpBox
     mov r0, sl
     strh r0, [r4, #0x36]
     b .L08098266
@@ -45676,7 +44459,7 @@ func_08097E68: @ 0x08097E68
     adds r1, #0x10
     movs r0, #0x80
     mov r2, sl
-    bl func_0808198C
+    bl StartItemHelpBox
 .L080981CA:
     adds r0, r4, #0
     adds r0, #0x31
@@ -45711,7 +44494,7 @@ func_08097E68: @ 0x08097E68
     subs r1, #0x10
     movs r0, #0x80
     mov r2, sl
-    bl func_0808198C
+    bl StartItemHelpBox
 .L08098214:
     adds r0, r4, #0
     adds r0, #0x31
@@ -45738,7 +44521,7 @@ func_08097E68: @ 0x08097E68
     subs r1, r1, r0
     movs r0, #0x80
     mov r2, sl
-    bl func_0808198C
+    bl StartItemHelpBox
 .L08098248:
     ldrb r7, [r7]
     lsls r0, r7, #1
@@ -45992,7 +44775,7 @@ func_08098418: @ 0x08098418
     ands r0, r1
     cmp r0, #0
     beq .L08098508
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0
     strh r0, [r5, #0x36]
     b .L0809854A
@@ -46020,7 +44803,7 @@ func_08098418: @ 0x08098418
     lsls r1, r3, #4
     adds r1, #0x48
     movs r0, #0x10
-    bl func_0808198C
+    bl StartItemHelpBox
     movs r0, #1
     strh r0, [r5, #0x36]
     b .L0809854A
@@ -46120,7 +44903,7 @@ func_08098418: @ 0x08098418
     lsls r1, r3, #4
     adds r1, #0x48
     movs r0, #0x10
-    bl func_0808198C
+    bl StartItemHelpBox
 .L0809854A:
     pop {r4, r5}
     pop {r0}
@@ -46760,7 +45543,7 @@ func_08098908: @ 0x08098908
     movs r0, #0xc8
     movs r1, #0x90
     mov r2, sb
-    bl func_08081FBC
+    bl StartHelpPromptSprite
     ldr r4, .L08098B68 @ =0x02012B68
     adds r0, r4, #0
     movs r1, #4
@@ -46989,7 +45772,7 @@ func_08098C78: @ 0x08098C78
     ands r0, r1
     cmp r0, #0
     beq .L08098D74
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #0
     strh r0, [r4, #0x34]
     b .L08098DC6
@@ -47019,7 +45802,7 @@ func_08098C78: @ 0x08098C78
     lsls r1, r3, #4
     adds r1, #0x48
     movs r0, #0x10
-    bl func_0808198C
+    bl StartItemHelpBox
     movs r0, #1
     strh r0, [r4, #0x34]
     b .L08098DC6
@@ -47133,7 +45916,7 @@ func_08098C78: @ 0x08098C78
     lsls r1, r3, #4
     adds r1, #0x48
     movs r0, #0x10
-    bl func_0808198C
+    bl StartItemHelpBox
 .L08098DC6:
     pop {r4, r5, r6}
     pop {r0}
@@ -52771,7 +51554,7 @@ func_0809B700: @ 0x0809B700
     movs r0, #0x10
     movs r1, #0x8c
     adds r2, r7, #0
-    bl func_08081FBC
+    bl StartHelpPromptSprite
     add sp, #4
     pop {r3, r4, r5}
     mov r8, r3
@@ -52884,7 +51667,7 @@ func_0809BA80: @ 0x0809BA80
     ands r0, r1
     cmp r0, #0
     beq .L0809BBB4
-    bl func_08081B44
+    bl CloseHelpBox
     mov r0, sb
     strb r4, [r0]
     b .L0809BDE0
@@ -52928,7 +51711,7 @@ func_0809BA80: @ 0x0809BA80
     ldrh r2, [r0, #2]
     mov r0, r8
     adds r1, r4, #0
-    bl func_0808190C
+    bl StartHelpBox
     movs r0, #1
     mov r1, sb
     strb r0, [r1]
@@ -53167,7 +51950,7 @@ func_0809BA80: @ 0x0809BA80
     ldrh r2, [r0, #2]
     mov r0, sb
     adds r1, r4, #0
-    bl func_0808190C
+    bl StartHelpBox
 .L0809BD3A:
     mov r7, r8
     movs r0, #0
@@ -68655,7 +67438,7 @@ func_080A3404: @ 0x080A3404
     cmp r1, #0
     bne .L080A3428
 .L080A341A:
-    bl func_08081B44
+    bl CloseHelpBox
     adds r1, r4, #0
     adds r1, #0x3e
     movs r0, #0
@@ -68689,7 +67472,7 @@ func_080A3404: @ 0x080A3404
     ldr r2, .L080A3470 @ =0x000003B2
     movs r0, #0x30
     movs r1, #0x30
-    bl func_08081A94
+    bl StartHelpBoxExt_Unk
     movs r0, #1
     strb r0, [r4]
 .L080A3464:
@@ -68811,7 +67594,7 @@ func_080A351C: @ 0x080A351C
     ands r0, r1
     cmp r0, #0
     beq .L080A35B0
-    bl func_08081B44
+    bl CloseHelpBox
     movs r0, #7
     strb r0, [r5]
     b .L080A35B0
@@ -68858,7 +67641,7 @@ func_080A351C: @ 0x080A351C
     adds r1, #0x2c
     ldr r2, .L080A35D0 @ =0x0000FFFF
     movs r0, #0x48
-    bl func_0808198C
+    bl StartItemHelpBox
     strb r6, [r5]
 .L080A35B0:
     adds r1, r5, #0
@@ -71136,7 +69919,7 @@ func_080A47B4: @ 0x080A47B4
     ldr r0, [r4, #0x2c]
     ldr r1, [r4, #0x30]
     ldr r2, [r4, #0x58]
-    bl func_08081A94
+    bl StartHelpBoxExt_Unk
     ldr r0, .L080A47E8 @ =gPlaySt
     adds r0, #0x41
     ldrb r0, [r0]
@@ -71175,7 +69958,7 @@ func_080A47EC: @ 0x080A47EC
     ldr r0, .L080A482C @ =0x00000391
     bl m4aSongNumStart
 .L080A4810:
-    bl func_08081B44
+    bl CloseHelpBox
     adds r0, r4, #0
     bl Proc_Break
 .L080A481A:
@@ -71877,7 +70660,7 @@ func_080A4D74: @ 0x080A4D74
     bne .L080A4D8E
     movs r0, #0xc0
     movs r1, #8
-    bl func_08081FBC
+    bl StartHelpPromptSprite
 .L080A4D8E:
     pop {r0}
     bx r0
@@ -71900,7 +70683,7 @@ func_080A4D94: @ 0x080A4D94
     thumb_func_start func_080A4DA8
 func_080A4DA8: @ 0x080A4DA8
     push {lr}
-    bl func_08082014
+    bl EndHelpPromptSprite
     pop {r0}
     bx r0
     func_end func_080A4DA8
@@ -72236,7 +71019,7 @@ func_080A503C: @ 0x080A503C
     ldr r2, .L080A506C @ =0x00000765
     movs r0, #0x40
     movs r1, #0x30
-    bl func_08081A94
+    bl StartHelpBoxExt_Unk
     ldr r0, .L080A5070 @ =gPlaySt
     adds r0, #0x41
     ldrb r0, [r0]
@@ -72272,7 +71055,7 @@ func_080A5084: @ 0x080A5084
     ldr r2, .L080A50B4 @ =0x00000766
     movs r0, #0x40
     movs r1, #0x30
-    bl func_08081A94
+    bl StartHelpBoxExt_Unk
     ldr r0, .L080A50B8 @ =gPlaySt
     adds r0, #0x41
     ldrb r0, [r0]
@@ -72313,7 +71096,7 @@ func_080A50CC: @ 0x080A50CC
     ands r0, r1
     cmp r0, #0
     beq .L080A5100
-    bl func_08081B44
+    bl CloseHelpBox
     adds r0, r4, #0
     bl Proc_Break
     b .L080A5100
@@ -75173,7 +73956,7 @@ func_080A6664: @ 0x080A6664
     lsls r2, r2, #2
     adds r2, r2, r3
     ldr r2, [r2]
-    bl func_0808190C
+    bl StartHelpBox
     pop {r4, r5}
     pop {r0}
     bx r0
@@ -75187,7 +73970,7 @@ func_080A6664: @ 0x080A6664
 func_080A66B0: @ 0x080A66B0
     push {r4, lr}
     adds r4, r0, #0
-    bl func_08081B44
+    bl CloseHelpBox
     adds r4, #0x30
     movs r0, #0
     strb r0, [r4]
@@ -75546,7 +74329,7 @@ func_080A68DC: @ 0x080A68DC
     movs r0, #0xb4
     movs r1, #0x10
     mov r2, sb
-    bl func_08081FBC
+    bl StartHelpPromptSprite
     pop {r3, r4, r5}
     mov r8, r3
     mov sb, r4
@@ -84387,7 +83170,7 @@ func_080AAC48: @ 0x080AAC48
     ldr r0, [r4, #0x2c]
     ldr r1, [r4, #0x30]
     ldr r2, [r4, #0x58]
-    bl func_08081940
+    bl StartHelpBox_Unk
     pop {r4}
     pop {r0}
     bx r0
@@ -84417,7 +83200,7 @@ func_080AAC74: @ 0x080AAC74
     ldr r0, .L080AACB4 @ =0x00000391
     bl m4aSongNumStart
 .L080AAC9E:
-    bl func_08081B44
+    bl CloseHelpBox
 .L080AACA2:
     pop {r0}
     bx r0
@@ -96260,7 +95043,7 @@ func_080B0808: @ 0x080B0808
     adds r3, r0, r2
     ldrh r2, [r3]
     movs r0, #0x38
-    bl func_0808198C
+    bl StartItemHelpBox
 .L080B092E:
     bl func_080B1F2C
     bl func_080B25A0
@@ -96296,7 +95079,7 @@ func_080B0808: @ 0x080B0808
     ands r1, r2
     adds r2, r1, #0
     strb r2, [r0]
-    bl func_08081B44
+    bl CloseHelpBox
 .L080B0978:
     b .L080B0AA4
     .align 2, 0
@@ -96354,7 +95137,7 @@ func_080B0808: @ 0x080B0808
     adds r3, r0, r2
     ldrh r2, [r3]
     movs r0, #0x38
-    bl func_0808198C
+    bl StartItemHelpBox
     b .L080B0AA4
     .align 2, 0
 .L080B09EC: .4byte gpKeySt
@@ -96843,7 +95626,7 @@ func_080B0C9C: @ 0x080B0C9C
     adds r3, r0, r2
     ldrh r2, [r3]
     movs r0, #0x38
-    bl func_0808198C
+    bl StartItemHelpBox
 .L080B0D88:
     bl func_080B25A0
     lsls r1, r0, #0x18
@@ -96878,7 +95661,7 @@ func_080B0C9C: @ 0x080B0C9C
     ands r1, r2
     adds r2, r1, #0
     strb r2, [r0]
-    bl func_08081B44
+    bl CloseHelpBox
 .L080B0DCE:
     b .L080B0F14
     .align 2, 0
@@ -96937,7 +95720,7 @@ func_080B0C9C: @ 0x080B0C9C
     adds r3, r0, r2
     ldrh r2, [r3]
     movs r0, #0x38
-    bl func_0808198C
+    bl StartItemHelpBox
     b .L080B0F14
     .align 2, 0
 .L080B0E44: .4byte gpKeySt
@@ -97395,7 +96178,7 @@ func_080B10AC: @ 0x080B10AC
     adds r3, r0, r2
     ldrh r2, [r3]
     movs r0, #0x38
-    bl func_0808198C
+    bl StartItemHelpBox
 .L080B11D2:
     bl func_080B1F2C
     bl func_080B25A0
@@ -97431,7 +96214,7 @@ func_080B10AC: @ 0x080B10AC
     ands r1, r2
     adds r2, r1, #0
     strb r2, [r0]
-    bl func_08081B44
+    bl CloseHelpBox
 .L080B121C:
     b .L080B12D8
     .align 2, 0
@@ -97489,7 +96272,7 @@ func_080B10AC: @ 0x080B10AC
     adds r3, r0, r2
     ldrh r2, [r3]
     movs r0, #0x38
-    bl func_0808198C
+    bl StartItemHelpBox
     b .L080B12D8
     .align 2, 0
 .L080B1290: .4byte gpKeySt
