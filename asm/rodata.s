@@ -801,7 +801,15 @@ Pal_LimitViewRed:
 
     .global Pal_LimitViewGreen
 Pal_LimitViewGreen:
-    .incbin "baserom.gba", 0x3FDDDC, 0x3FE578 - 0x3FDDDC
+    .incbin "baserom.gba", 0x3FDDDC, 0x3FE2F8 - 0x3FDDDC
+
+    .global Pal_083FE2F8
+Pal_083FE2F8:
+    .incbin "baserom.gba", 0x3FE2F8, 0x3FE438 - 0x3FE2F8
+
+    .global Pal_083FE438
+Pal_083FE438:
+    .incbin "baserom.gba", 0x3FE438, 0x3FE578 - 0x3FE438
 
     .global Img_ChapterIntroMotif
 Img_ChapterIntroMotif:
@@ -821,7 +829,27 @@ Img_ChapterIntroFog:
 
     .global Pal_ChapterIntroFog
 Pal_ChapterIntroFog:
-    .incbin "baserom.gba", 0x401404, 0x4049A0 - 0x401404
+    .incbin "baserom.gba", 0x401404, 0x4017F4 - 0x401404
+
+    .global Img_ChapterTitleBG
+Img_ChapterTitleBG:
+    .incbin "baserom.gba", 0x4017F4, 0x401C2C - 0x4017F4
+
+    .global Img_ChapterTitle_08401C2C
+Img_ChapterTitle_08401C2C:
+    .incbin "baserom.gba", 0x401C2C, 0x40213C - 0x401C2C
+
+    .global Tsa_ChapterTitle_0840213C
+Tsa_ChapterTitle_0840213C:
+    .incbin "baserom.gba", 0x40213C, 0x402230 - 0x40213C
+
+    .global Pal_08402230
+Pal_08402230:
+    .incbin "baserom.gba", 0x402230, 0x40260C - 0x402230
+
+    .global gUnk_0840260C
+gUnk_0840260C:
+    .incbin "baserom.gba", 0x40260C, 0x4049A0 - 0x40260C
 
     .global gStatScreenPersonalInfoLabelsInfo
 gStatScreenPersonalInfoLabelsInfo:
@@ -834,7 +862,7 @@ gStatScreenEquipmentLabelsInfo:
 
     .section ".rodata_1_6", "a"
 
-    .incbin "baserom.gba", 0x404BA0, 0x418E44 - 0x404BA0
+    .incbin "baserom.gba", 0x404BBC, 0x418E44 - 0x404BBC
 
     .global Img_MuralBackground
 Img_MuralBackground:

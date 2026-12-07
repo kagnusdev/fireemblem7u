@@ -10608,7 +10608,7 @@ func_080412E0: @ 0x080412E0
     bl SetBgOffset
     movs r0, #0xd0
     lsls r0, r0, #1
-    bl func_080823E0
+    bl PutChapterTitleBG
     movs r0, #0
     mov sb, r0
     movs r1, #0xa0
@@ -10654,7 +10654,7 @@ func_080412E0: @ 0x080412E0
     ldr r1, [sp, #0x6c]
     adds r0, r1, r0
     adds r1, r4, #0
-    bl func_08082460
+    bl PutChapterTitleBgTsa
     mov r2, sl
     lsls r0, r2, #0xf
     lsrs r0, r0, #0x14

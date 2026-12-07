@@ -385,7 +385,11 @@ HelpInfo_StatScreenItems_ItemA:
 
     .global HelpInfo_StatScreenWeaponExp_WExpA
 HelpInfo_StatScreenWeaponExp_WExpA:
-    .incbin "baserom.gba", 0xCC24C0, 0xCE7768 - 0xCC24C0
+    .incbin "baserom.gba", 0xCC24C0, 0xCC2784 - 0xCC24C0
+
+    .global gUnk_08CC2784
+gUnk_08CC2784:
+    .incbin "baserom.gba", 0xCC2784, 0xCE7768 - 0xCC2784
 
     .global ProcScr_StartWorldMapEvent
 ProcScr_StartWorldMapEvent:

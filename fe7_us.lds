@@ -134,6 +134,7 @@ SECTIONS
         src/statscreen-util.o(.text);
         src/statscreen.o(.text);
         src/statscreen-helpbox.o(.text);
+        src/chapter-title.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -221,6 +222,7 @@ SECTIONS
         . = ALIGN(4); src/statscreenfx.o(.rodata);
         . = ALIGN(4); src/statscreen-util.o(.rodata);
         . = ALIGN(4); src/statscreen.o(.rodata);
+        . = ALIGN(4); src/chapter-title.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_6);
         . = ALIGN(4); src/m4a.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_2);
@@ -466,6 +468,7 @@ SECTIONS
         . = 0x03E670;
         . = ALIGN(4); src/statscreen.o(ewram_data);
         . = ALIGN(4); src/statscreen-helpbox.o(ewram_data);
+        . = ALIGN(4); src/chapter-title.o(ewram_data);
 
         . = 0x03EEA8;
         . = ALIGN(4); end = .;
