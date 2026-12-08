@@ -1,45 +1,5 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_08086618
-func_08086618: @ 0x08086618
-    push {lr}
-    ldr r1, .L08086638 @ =0x03007FF8
-    movs r0, #1
-    strh r0, [r1]
-    bl SyncDispIo
-    bl SyncBgsAndPal
-    bl ApplyDataMoves
-    bl m4aSoundVSync
-    bl m4aSoundMain
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08086638: .4byte 0x03007FF8
-    func_end func_08086618
-
-    thumb_func_start func_0808663C
-func_0808663C: @ 0x0808663C
-    push {r4, lr}
-    ldr r4, .L08086664 @ =gpKeySt
-    ldr r0, [r4]
-    bl RefreshKeySt
-    ldr r1, [r4]
-    movs r0, #9
-    ldrh r1, [r1, #8]
-    ands r0, r1
-    cmp r0, #0
-    beq .L08086658
-    movs r0, #0xff
-    bl SoftReset
-.L08086658:
-    bl VBlankIntrWait
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08086664: .4byte gpKeySt
-    func_end func_0808663C
-
     thumb_func_start func_08086668
 func_08086668: @ 0x08086668
     push {r4, r5, r6, r7, lr}
@@ -180,7 +140,7 @@ func_080866FC: @ 0x080866FC
     movs r0, #0x7b
     bl m4aSongNumStart
 .L0808679C:
-    ldr r0, .L080867BC @ =func_0808663C
+    ldr r0, .L080867BC @ =OnMain_SioErrorWait
     bl SetMainFunc
     add sp, #8
     pop {r4, r5}
@@ -191,7 +151,7 @@ func_080866FC: @ 0x080866FC
 .L080867B0: .4byte 0x01000008
 .L080867B4: .4byte 0x06008000
 .L080867B8: .4byte gPlaySt
-.L080867BC: .4byte func_0808663C
+.L080867BC: .4byte OnMain_SioErrorWait
     func_end func_080866FC
 
     thumb_func_start func_080867C0
@@ -207,7 +167,7 @@ func_080867C0: @ 0x080867C0
     lsls r1, r1, #0x13
     movs r0, #0
     strh r0, [r1]
-    ldr r0, .L080867F0 @ =func_08086618
+    ldr r0, .L080867F0 @ =OnVBlank_SioError
     bl SetOnVBlank
     ldr r0, .L080867F4 @ =func_080866FC
     bl SetMainFunc
@@ -216,7 +176,7 @@ func_080867C0: @ 0x080867C0
     .align 2, 0
 .L080867E8: .4byte 0x04000004
 .L080867EC: .4byte 0x04000208
-.L080867F0: .4byte func_08086618
+.L080867F0: .4byte OnVBlank_SioError
 .L080867F4: .4byte func_080866FC
     func_end func_080867C0
 
