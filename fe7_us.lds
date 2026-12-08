@@ -138,6 +138,7 @@ SECTIONS
         asm/helpbox.o(.text);
         asm/mapui.o(.text);
         src/sioerror.o(.text);
+        asm/sioerror.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);

@@ -848,7 +848,7 @@ func_0803C79C: @ 0x0803C79C
     adds r1, r1, r0
     movs r0, #0
     strb r0, [r1]
-    bl func_080867C0
+    bl StartSioErrorScreen
 .L0803C7F6:
     ldr r4, .L0803C868 @ =0x08B98AEC
     ldr r0, [r4]
@@ -866,7 +866,7 @@ func_0803C79C: @ 0x0803C79C
     adds r0, #0xb
     adds r0, r0, r1
     strb r2, [r0]
-    bl func_080867C0
+    bl StartSioErrorScreen
 .L0803C81C:
     movs r4, #0
     ldr r5, .L0803C868 @ =0x08B98AEC
@@ -884,7 +884,7 @@ func_0803C79C: @ 0x0803C79C
     adds r0, r0, r4
     movs r1, #0
     strb r1, [r0]
-    bl func_080867C0
+    bl StartSioErrorScreen
 .L0803C83E:
     adds r4, #1
     cmp r4, #3
@@ -902,7 +902,7 @@ func_0803C79C: @ 0x0803C79C
     ldrb r1, [r1, #0x11]
     cmp r1, #0x3c
     bls .L0803C86C
-    bl func_080867C0
+    bl StartSioErrorScreen
     ldr r1, [r4]
     movs r0, #2
     strh r0, [r1, #4]
@@ -10161,7 +10161,7 @@ func_0804105C: @ 0x0804105C
     lsls r0, r0, #2
     cmp r1, r0
     ble .L080410A6
-    bl func_080867C0
+    bl StartSioErrorScreen
 .L080410A6:
     ldr r0, .L080410F8 @ =0x0300479C
     movs r1, #0xd9
