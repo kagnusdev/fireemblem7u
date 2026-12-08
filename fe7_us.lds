@@ -135,6 +135,7 @@ SECTIONS
         src/statscreen.o(.text);
         src/statscreen-helpbox.o(.text);
         src/chapter-title.o(.text);
+        asm/helpbox.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
