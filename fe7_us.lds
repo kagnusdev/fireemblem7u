@@ -140,6 +140,7 @@ SECTIONS
         src/sioerror.o(.text);
         asm/sioerror.o(.text);
         asm/chapter-status.o(.text);
+        asm/cgtext.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
