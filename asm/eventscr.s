@@ -2248,8 +2248,8 @@ func_0800F08C: @ 0x0800F08C
 .L0800F0A8: .4byte 0x08B90D88
     func_end func_0800F08C
 
-    thumb_func_start func_0800F0AC
-func_0800F0AC: @ 0x0800F0AC
+    thumb_func_start GetChapterAllyUnitCount
+GetChapterAllyUnitCount: @ 0x0800F0AC
     push {lr}
     bl func_08079280
     adds r1, r0, #0
@@ -2265,7 +2265,7 @@ func_0800F0AC: @ 0x0800F0AC
     adds r0, r2, #0
     pop {r1}
     bx r1
-    func_end func_0800F0AC
+    func_end GetChapterAllyUnitCount
 
     thumb_func_start func_0800F0C8
 func_0800F0C8: @ 0x0800F0C8

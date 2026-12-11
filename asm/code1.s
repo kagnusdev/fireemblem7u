@@ -1262,8 +1262,8 @@ func_0802E894: @ 0x0802E894
     bx r1
     func_end func_0802E894
 
-    thumb_func_start func_0802E8D0
-func_0802E8D0: @ 0x0802E8D0
+    thumb_func_start InitUnitStack
+InitUnitStack: @ 0x0802E8D0
     ldr r2, .L0802E8E0 @ =0x0203A7E8
     ldr r1, .L0802E8E4 @ =0x0203A7EC
     str r0, [r1]
@@ -1276,10 +1276,10 @@ func_0802E8D0: @ 0x0802E8D0
 .L0802E8E0: .4byte 0x0203A7E8
 .L0802E8E4: .4byte 0x0203A7EC
 .L0802E8E8: .4byte 0x0203A7F0
-    func_end func_0802E8D0
+    func_end InitUnitStack
 
-    thumb_func_start func_0802E8EC
-func_0802E8EC: @ 0x0802E8EC
+    thumb_func_start PushUnit
+PushUnit: @ 0x0802E8EC
     push {r4, r5, r6, lr}
     adds r6, r0, #0
     ldr r4, .L0802E918 @ =0x0203A7EC
@@ -1304,10 +1304,10 @@ func_0802E8EC: @ 0x0802E8EC
     .align 2, 0
 .L0802E918: .4byte 0x0203A7EC
 .L0802E91C: .4byte 0x0203A7F0
-    func_end func_0802E8EC
+    func_end PushUnit
 
-    thumb_func_start func_0802E920
-func_0802E920: @ 0x0802E920
+    thumb_func_start LoadPlayerUnitsFromUnitStack
+LoadPlayerUnitsFromUnitStack: @ 0x0802E920
     push {r4, r5, lr}
     ldr r5, .L0802E954 @ =gBlueUnits
     movs r4, #0x3d
@@ -1336,7 +1336,7 @@ func_0802E920: @ 0x0802E920
 .L0802E954: .4byte gBlueUnits
 .L0802E958: .4byte 0x0203A7E8
 .L0802E95C: .4byte 0x0203A7EC
-    func_end func_0802E920
+    func_end LoadPlayerUnitsFromUnitStack
 
     thumb_func_start func_0802E960
 func_0802E960: @ 0x0802E960
@@ -3206,7 +3206,7 @@ func_0802F754: @ 0x0802F754
     strh r0, [r1]
     ldr r0, [r4, #0x2c]
     bl GetUnitSMSId
-    bl func_08024DEC
+    bl UseUnitSprite
     bl ForceSyncUnitSpriteSheet
     ldr r0, .L0802F804 @ =gPlaySt
     adds r0, #0x41
@@ -5437,7 +5437,7 @@ func_0803089C: @ 0x0803089C
     ands r0, r1
     cmp r0, #0
     bne .L080308DA
-    bl func_0808E1B0
+    bl SortPlayerUnitsForPrepScreen
     bl func_0800F0C8
     ldrb r0, [r5, #0x14]
     orrs r0, r6
@@ -6524,7 +6524,7 @@ func_0803117C: @ 0x0803117C
     cmp r0, #0
     bne .L080311CA
     ldr r0, .L080311D8 @ =gBuf
-    bl func_0802E8D0
+    bl InitUnitStack
     movs r4, #1
 .L0803119E:
     adds r0, r4, #0
@@ -6541,7 +6541,7 @@ func_0803117C: @ 0x0803117C
     cmp r0, #0
     bne .L080311C0
     adds r0, r2, #0
-    bl func_0802E8EC
+    bl PushUnit
 .L080311C0:
     adds r4, #1
     cmp r4, #0x3f

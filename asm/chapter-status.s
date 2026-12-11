@@ -430,7 +430,7 @@ func_080869C8: @ 0x080869C8
     cmp r0, #0
     beq .L08086B44
     bl GetUnitSMSId
-    bl func_08024DEC
+    bl UseUnitSprite
 .L08086B44:
     adds r4, #4
     subs r5, #1

@@ -194,8 +194,8 @@ func_08024D60: @ 0x08024D60
 .L08024DE8: .4byte 0x02033E44
     func_end func_08024D60
 
-    thumb_func_start func_08024DEC
-func_08024DEC: @ 0x08024DEC
+    thumb_func_start UseUnitSprite
+UseUnitSprite: @ 0x08024DEC
     push {r4, r5, r6, r7, lr}
     adds r6, r0, #0
     ldr r0, .L08024E24 @ =0x02033E44
@@ -296,7 +296,7 @@ func_08024DEC: @ 0x08024DEC
 .L08024EAC: .4byte 0x02039F18
 .L08024EB0: .4byte 0x0203A3D0
 .L08024EB4: .4byte 0x02033E44
-    func_end func_08024DEC
+    func_end UseUnitSprite
 
     thumb_func_start func_08024EB8
 func_08024EB8: @ 0x08024EB8
@@ -728,7 +728,7 @@ TornOutUnitSprite: @ 0x0802520C
     str r1, [sp]
     bl GetUnitSMSId
     str r0, [sp, #4]
-    bl func_08024DEC
+    bl UseUnitSprite
     lsls r6, r0, #5
     ldr r1, .L08025274 @ =0x08B93F18
     ldr r2, [sp]
@@ -1446,7 +1446,7 @@ RefreshUnitSprites: @ 0x08025724
     strh r0, [r5, #4]
     adds r0, r6, #0
     bl GetUnitSMSId
-    bl func_08024DEC
+    bl UseUnitSprite
     adds r4, r0, #0
     adds r0, r6, #0
     bl func_080256C8
@@ -1538,7 +1538,7 @@ RefreshUnitSprites: @ 0x08025724
 .L08025856:
     movs r0, #0x54
 .L08025858:
-    bl func_08024DEC
+    bl UseUnitSprite
     adds r0, r0, r6
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
@@ -1573,7 +1573,7 @@ RefreshUnitSprites: @ 0x08025724
     lsls r0, r1, #4
     strh r0, [r5, #4]
     movs r0, #0x57
-    bl func_08024DEC
+    bl UseUnitSprite
     ldr r2, .L080258D0 @ =0xFFFFB080
     adds r0, r0, r2
     strh r0, [r5, #8]
@@ -2611,7 +2611,7 @@ func_080260B4: @ 0x080260B4
     adds r0, r4, #0
     bl GetUnitSMSId
     adds r5, r0, #0
-    bl func_08024DEC
+    bl UseUnitSprite
     adds r6, r0, #0
     mov r1, r8
     adds r1, #0x10
@@ -2726,7 +2726,7 @@ func_0802619C: @ 0x0802619C
     lsrs r7, r3, #0x10
     bl GetClassSMSId
     mov r8, r0
-    bl func_08024DEC
+    bl UseUnitSprite
     adds r4, r0, #0
     adds r4, #0x80
     adds r1, r6, #0
@@ -2816,7 +2816,7 @@ func_08026250: @ 0x08026250
     adds r0, r3, #0
     bl GetClassSMSId
     adds r6, r0, #0
-    bl func_08024DEC
+    bl UseUnitSprite
     adds r7, r0, #0
     adds r7, #0x80
     adds r1, r5, #0
@@ -2994,7 +2994,7 @@ func_080263A0: @ 0x080263A0
     ldr r0, [sp, #0x20]
     bl GetUnitSMSId
     adds r4, r0, #0
-    bl func_08024DEC
+    bl UseUnitSprite
     adds r5, r0, #0
     adds r5, #0x80
     mov r1, r8
@@ -3103,7 +3103,7 @@ func_0802647C: @ 0x0802647C
     ldr r0, [sp, #0x20]
     bl GetUnitSMSId
     adds r5, r0, #0
-    bl func_08024DEC
+    bl UseUnitSprite
     adds r4, r0, #0
     adds r4, #0x80
     adds r1, r7, #0

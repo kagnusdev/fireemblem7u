@@ -1,469 +1,5 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_0808E0DC
-func_0808E0DC: @ 0x0808E0DC
-    push {r4, r5, lr}
-    movs r5, #0
-    b .L0808E0FE
-.L0808E0E2:
-    bl GetLastStatScreenUnitId
-    adds r4, r0, #0
-    adds r0, r5, #0
-    bl GetUnitFromPrepList
-    ldrb r0, [r0, #0xb]
-    lsls r0, r0, #0x18
-    asrs r0, r0, #0x18
-    cmp r4, r0
-    bne .L0808E0FC
-    adds r0, r5, #0
-    b .L0808E108
-.L0808E0FC:
-    adds r5, #1
-.L0808E0FE:
-    bl PrepGetUnitAmount
-    cmp r5, r0
-    blt .L0808E0E2
-    movs r0, #0
-.L0808E108:
-    pop {r4, r5}
-    pop {r1}
-    bx r1
-    func_end func_0808E0DC
-
-    thumb_func_start func_0808E110
-func_0808E110: @ 0x0808E110
-    push {r4, r5, lr}
-    movs r5, #0
-    b .L0808E12E
-.L0808E116:
-    adds r0, r5, #0
-    bl GetUnitFromPrepList
-    ldr r0, [r0]
-    ldrb r4, [r0, #4]
-    bl PrepGetLatestCharId
-    cmp r4, r0
-    bne .L0808E12C
-    adds r0, r5, #0
-    b .L0808E138
-.L0808E12C:
-    adds r5, #1
-.L0808E12E:
-    bl PrepGetUnitAmount
-    cmp r5, r0
-    blt .L0808E116
-    movs r0, #0
-.L0808E138:
-    pop {r4, r5}
-    pop {r1}
-    bx r1
-    func_end func_0808E110
-
-    thumb_func_start func_0808E140
-func_0808E140: @ 0x0808E140
-    push {r4, lr}
-    ldr r0, .L0808E1A8 @ =0x020106DC
-    bl func_0802E8D0
-    movs r4, #1
-.L0808E14A:
-    adds r0, r4, #0
-    bl GetUnit
-    adds r2, r0, #0
-    cmp r2, #0
-    beq .L0808E16C
-    ldr r0, [r2]
-    cmp r0, #0
-    beq .L0808E16C
-    ldr r0, [r2, #0xc]
-    ldr r1, .L0808E1AC @ =0x0001000C
-    ands r0, r1
-    cmp r0, #0
-    bne .L0808E16C
-    adds r0, r2, #0
-    bl func_0802E8EC
-.L0808E16C:
-    adds r4, #1
-    cmp r4, #0x3f
-    ble .L0808E14A
-    movs r4, #1
-.L0808E174:
-    adds r0, r4, #0
-    bl GetUnit
-    adds r2, r0, #0
-    cmp r2, #0
-    beq .L0808E196
-    ldr r0, [r2]
-    cmp r0, #0
-    beq .L0808E196
-    ldr r0, [r2, #0xc]
-    ldr r1, .L0808E1AC @ =0x0001000C
-    ands r0, r1
-    cmp r0, #0
-    beq .L0808E196
-    adds r0, r2, #0
-    bl func_0802E8EC
-.L0808E196:
-    adds r4, #1
-    cmp r4, #0x3f
-    ble .L0808E174
-    bl func_0802E920
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808E1A8: .4byte 0x020106DC
-.L0808E1AC: .4byte 0x0001000C
-    func_end func_0808E140
-
-    thumb_func_start func_0808E1B0
-func_0808E1B0: @ 0x0808E1B0
-    push {r4, r5, r6, r7, lr}
-    bl func_0800F0AC
-    adds r7, r0, #0
-    movs r6, #0
-    ldr r0, .L0808E274 @ =0x020106DC
-    bl func_0802E8D0
-    movs r5, #1
-.L0808E1C2:
-    adds r0, r5, #0
-    bl GetUnit
-    adds r4, r0, #0
-    cmp r4, #0
-    beq .L0808E1FC
-    ldr r0, [r4]
-    cmp r0, #0
-    beq .L0808E1FC
-    ldr r0, [r4, #0xc]
-    ldr r1, .L0808E278 @ =0xFDFFFFFF
-    ands r0, r1
-    str r0, [r4, #0xc]
-    adds r0, r4, #0
-    bl IsUnitInCurrentRoster
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808E1FC
-    ldr r0, [r4]
-    ldrb r0, [r0, #4]
-    bl IsCharacterForceDeployed
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808E1FC
-    adds r0, r4, #0
-    bl func_0802E8EC
-.L0808E1FC:
-    adds r5, #1
-    cmp r5, #0x3f
-    ble .L0808E1C2
-    movs r5, #1
-.L0808E204:
-    adds r0, r5, #0
-    bl GetUnit
-    adds r4, r0, #0
-    cmp r4, #0
-    beq .L0808E236
-    ldr r0, [r4]
-    cmp r0, #0
-    beq .L0808E236
-    adds r0, r4, #0
-    bl IsUnitInCurrentRoster
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808E230
-    ldr r0, [r4]
-    ldrb r0, [r0, #4]
-    bl IsCharacterForceDeployed
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    bne .L0808E236
-.L0808E230:
-    adds r0, r4, #0
-    bl func_0802E8EC
-.L0808E236:
-    adds r5, #1
-    cmp r5, #0x3f
-    ble .L0808E204
-    bl func_0802E920
-    movs r5, #1
-.L0808E242:
-    adds r0, r5, #0
-    bl GetUnit
-    adds r4, r0, #0
-    cmp r4, #0
-    beq .L0808E29A
-    ldr r0, [r4]
-    cmp r0, #0
-    beq .L0808E29A
-    adds r0, r4, #0
-    bl IsUnitInCurrentRoster
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808E29A
-    adds r0, r4, #0
-    bl IsCharacterUndeployable
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808E280
-    ldr r0, [r4, #0xc]
-    ldr r1, .L0808E27C @ =0x02000008
-    b .L0808E296
-    .align 2, 0
-.L0808E274: .4byte 0x020106DC
-.L0808E278: .4byte 0xFDFFFFFF
-.L0808E27C: .4byte 0x02000008
-.L0808E280:
-    cmp r7, r6
-    ble .L0808E292
-    ldr r0, [r4, #0xc]
-    movs r1, #9
-    rsbs r1, r1, #0
-    ands r0, r1
-    str r0, [r4, #0xc]
-    adds r6, #1
-    b .L0808E29A
-.L0808E292:
-    ldr r0, [r4, #0xc]
-    movs r1, #8
-.L0808E296:
-    orrs r0, r1
-    str r0, [r4, #0xc]
-.L0808E29A:
-    adds r5, #1
-    cmp r5, #0x3f
-    ble .L0808E242
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    func_end func_0808E1B0
-
-    thumb_func_start func_0808E2A8
-func_0808E2A8: @ 0x0808E2A8
-    push {r4, r5, r6, r7, lr}
-    mov r7, r8
-    push {r7}
-    sub sp, #4
-    movs r4, #1
-.L0808E2B2:
-    adds r0, r4, #0
-    bl GetUnit
-    adds r5, r0, #0
-    adds r4, #1
-    mov r8, r4
-    cmp r5, #0
-    beq .L0808E318
-    ldr r0, [r5]
-    cmp r0, #0
-    beq .L0808E318
-    movs r2, #0
-    ldr r0, [r5, #0xc]
-    movs r1, #8
-    orrs r0, r1
-    str r0, [r5, #0xc]
-    adds r0, r5, #0
-    str r2, [sp]
-    bl GetUnitItemCount
-    adds r7, r0, #0
-    movs r6, #0
-    ldr r2, [sp]
-    cmp r2, r7
-    bge .L0808E30E
-.L0808E2E4:
-    lsls r0, r6, #1
-    adds r1, r5, #0
-    adds r1, #0x1e
-    adds r4, r1, r0
-    ldrh r0, [r4]
-    str r2, [sp]
-    bl GetItemIndex
-    ldr r2, [sp]
-    cmp r0, #0x80
-    blt .L0808E308
-    cmp r0, #0x83
-    ble .L0808E302
-    cmp r0, #0x8a
-    bne .L0808E308
-.L0808E302:
-    movs r0, #0
-    strh r0, [r4]
-    movs r2, #1
-.L0808E308:
-    adds r6, #1
-    cmp r6, r7
-    blt .L0808E2E4
-.L0808E30E:
-    cmp r2, #0
-    beq .L0808E318
-    adds r0, r5, #0
-    bl UnitRemoveInvalidItems
-.L0808E318:
-    mov r4, r8
-    cmp r4, #0x3f
-    ble .L0808E2B2
-    add sp, #4
-    pop {r3}
-    mov r8, r3
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    func_end func_0808E2A8
-
-    thumb_func_start func_0808E32C
-func_0808E32C: @ 0x0808E32C
-    push {r4, r5, r6, lr}
-    movs r6, #0
-    movs r5, #1
-.L0808E332:
-    adds r0, r5, #0
-    bl GetUnit
-    adds r4, r0, #0
-    cmp r4, #0
-    beq .L0808E35A
-    ldr r0, [r4]
-    cmp r0, #0
-    beq .L0808E35A
-    adds r0, r4, #0
-    bl IsUnitInCurrentRoster
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808E35A
-    adds r0, r6, #0
-    adds r1, r4, #0
-    bl RegisterPrepUnitList
-    adds r6, #1
-.L0808E35A:
-    adds r5, #1
-    cmp r5, #0x3f
-    ble .L0808E332
-    adds r0, r6, #0
-    bl PrepSetUnitAmount
-    pop {r4, r5, r6}
-    pop {r0}
-    bx r0
-    func_end func_0808E32C
-
-    thumb_func_start func_0808E36C
-func_0808E36C: @ 0x0808E36C
-    push {r4, r5, lr}
-    adds r5, r0, #0
-    movs r4, #0
-    b .L0808E388
-.L0808E374:
-    adds r0, r4, #0
-    bl GetUnitFromPrepList
-    ldr r0, [r0]
-    ldrb r0, [r0, #4]
-    cmp r0, r5
-    bne .L0808E386
-    adds r0, r4, #0
-    b .L0808E392
-.L0808E386:
-    adds r4, #1
-.L0808E388:
-    bl PrepGetUnitAmount
-    cmp r4, r0
-    blt .L0808E374
-    movs r0, #0
-.L0808E392:
-    pop {r4, r5}
-    pop {r1}
-    bx r1
-    func_end func_0808E36C
-
-    thumb_func_start func_0808E398
-func_0808E398: @ 0x0808E398
-    push {r4, lr}
-    bl ResetUnitSprites
-    movs r4, #0
-    b .L0808E3CE
-.L0808E3A2:
-    adds r0, r4, #0
-    bl GetUnitFromPrepList
-    adds r2, r0, #0
-    ldr r1, [r2, #0xc]
-    movs r0, #8
-    ands r0, r1
-    cmp r0, #0
-    bne .L0808E3BC
-    movs r0, #3
-    rsbs r0, r0, #0
-    ands r1, r0
-    b .L0808E3C0
-.L0808E3BC:
-    movs r0, #0xa
-    orrs r1, r0
-.L0808E3C0:
-    str r1, [r2, #0xc]
-    adds r0, r2, #0
-    bl GetUnitSMSId
-    bl func_08024DEC
-    adds r4, #1
-.L0808E3CE:
-    bl PrepGetUnitAmount
-    cmp r4, r0
-    blt .L0808E3A2
-    bl ForceSyncUnitSpriteSheet
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_0808E398
-
-    thumb_func_start func_0808E3E0
-func_0808E3E0: @ 0x0808E3E0
-    push {r4, r5, r6, r7, lr}
-    adds r4, r0, #0
-    adds r1, r4, #0
-    adds r1, #0x2b
-    movs r0, #0
-    strb r0, [r1]
-    subs r1, #2
-    strb r0, [r1]
-    movs r6, #0
-    adds r7, r1, #0
-    b .L0808E428
-.L0808E3F6:
-    adds r0, r6, #0
-    bl GetUnitFromPrepList
-    adds r3, r0, #0
-    ldr r0, [r3, #0xc]
-    movs r5, #8
-    ands r0, r5
-    cmp r0, #0
-    bne .L0808E420
-    adds r2, r4, #0
-    adds r2, #0x2b
-    adds r1, r4, #0
-    adds r1, #0x2a
-    ldrb r0, [r2]
-    ldrb r1, [r1]
-    cmp r0, r1
-    blo .L0808E41C
-    str r5, [r3, #0xc]
-    b .L0808E420
-.L0808E41C:
-    adds r0, #1
-    strb r0, [r2]
-.L0808E420:
-    ldrb r0, [r7]
-    adds r0, #1
-    strb r0, [r7]
-    adds r6, #1
-.L0808E428:
-    bl PrepGetUnitAmount
-    cmp r6, r0
-    blt .L0808E3F6
-    adds r2, r4, #0
-    adds r2, #0x29
-    adds r0, r4, #0
-    adds r0, #0x2a
-    ldrb r2, [r2]
-    ldrb r1, [r0]
-    cmp r2, r1
-    bhs .L0808E442
-    strb r2, [r0]
-.L0808E442:
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    func_end func_0808E3E0
-
     thumb_func_start func_0808E448
 func_0808E448: @ 0x0808E448
     push {lr}
@@ -576,7 +112,7 @@ func_0808E50C: @ 0x0808E50C
     movs r0, #5
     b .L0808E536
 .L0808E52E:
-    bl func_0800F0AC
+    bl GetChapterAllyUnitCount
     adds r1, r4, #0
     adds r1, #0x2a
 .L0808E536:
@@ -830,10 +366,10 @@ func_0808E6D4: @ 0x0808E6D4
     strb r0, [r2, #1]
     bl ApplySystemObjectsGraphics
     bl ResetUnitSprites
-    bl func_0808E32C
+    bl MakePrepUnitList
     adds r0, r6, #0
-    bl func_0808E3E0
-    bl func_0808E140
+    bl PrepAutoCapDeployUnits
+    bl ReorderPlayerUnitsBasedOnDeployment
     ldr r0, .L0808E8C4 @ =gBg0Tm
     movs r1, #0
     bl TmFill
@@ -1563,7 +1099,7 @@ func_0808ECC8: @ 0x0808ECC8
 func_0808ED34: @ 0x0808ED34
     push {r4, lr}
     adds r4, r0, #0
-    bl func_0808E140
+    bl ReorderPlayerUnitsBasedOnDeployment
     adds r4, #0x36
     ldrb r0, [r4]
     cmp r0, #0
@@ -1777,7 +1313,7 @@ func_0808EEDC: @ 0x0808EEDC
     ldr r0, .L0808EEF4 @ =0x08CC3BDC
     movs r1, #3
     bl Proc_Start
-    bl func_0808E2A8
+    bl RemoveSomeUnitItems
     bl ResetSioPidPool
     pop {r0}
     bx r0
@@ -6791,9 +6327,9 @@ func_080913FC: @ 0x080913FC
     bl ApplyIconPalettes
     bl UnpackUiWindowFrameGraphics
     bl ApplySystemObjectsGraphics
-    bl func_0808E32C
+    bl MakePrepUnitList
     bl PrepGetLatestCharId
-    bl func_0808E36C
+    bl UnitGetIndexInPrepList
     mov r1, r8
     adds r1, #0x29
     movs r4, #0
@@ -7056,7 +6592,7 @@ func_080913FC: @ 0x080913FC
     movs r3, #4
     bl func_080904C4
     bl func_08090460
-    bl func_0808E398
+    bl PrepUpdateSMS
     movs r0, #0x3f
     mov r1, sl
     ldrb r1, [r1]
@@ -7824,7 +7360,7 @@ func_08091D9C: @ 0x08091D9C
     push {r4, lr}
     adds r4, r0, #0
     bl func_080913FC
-    bl func_0808E0DC
+    bl GetLatestUnitIndexInPrepListByUId
     adds r1, r4, #0
     adds r1, #0x29
     strb r0, [r1]
@@ -10437,10 +9973,10 @@ func_080932BC: @ 0x080932BC
     ldr r2, .L080932F0 @ =0x01000008
     mov r0, sp
     bl CpuFastSet
-    bl func_0808E32C
+    bl MakePrepUnitList
     ldr r0, [r4, #0x14]
-    bl func_0808E3E0
-    bl func_0808E398
+    bl PrepAutoCapDeployUnits
+    bl PrepUpdateSMS
     add sp, #4
     pop {r4}
     pop {r0}
@@ -11125,9 +10661,9 @@ func_08093814: @ 0x08093814
 func_08093840: @ 0x08093840
     push {r4, lr}
     adds r4, r0, #0
-    bl func_0808E32C
+    bl MakePrepUnitList
     bl PrepGetLatestCharId
-    bl func_0808E36C
+    bl UnitGetIndexInPrepList
     movs r1, #0
     strh r0, [r4, #0x2e]
     ldr r0, [r4, #0x14]
@@ -11955,7 +11491,7 @@ func_08093ED8: @ 0x08093ED8
 func_08093EF8: @ 0x08093EF8
     push {r4, r5, lr}
     adds r4, r0, #0
-    bl func_0808E110
+    bl PrepGetLatestUnitIndex
     movs r1, #0
     strh r0, [r4, #0x2c]
     strh r0, [r4, #0x2e]
@@ -12051,8 +11587,8 @@ func_08093F84: @ 0x08093F84
 func_08093FA0: @ 0x08093FA0
     push {r4, lr}
     adds r4, r0, #0
-    bl func_0808E32C
-    bl func_0808E0DC
+    bl MakePrepUnitList
+    bl GetLatestUnitIndexInPrepListByUId
     strh r0, [r4, #0x2c]
     strh r0, [r4, #0x2e]
     pop {r4}
@@ -14369,7 +13905,7 @@ func_08094FE4: @ 0x08094FE4
     bl func_080A951C
     ldr r0, [r7, #0x2c]
     bl GetUnitSMSId
-    bl func_08024DEC
+    bl UseUnitSprite
     bl ForceSyncUnitSpriteSheet
     add sp, #0x28
     pop {r3, r4, r5}
@@ -26452,7 +25988,7 @@ func_0809B440: @ 0x0809B440
     beq .L0809B46C
     adds r0, r1, #0
     bl GetUnitSMSId
-    bl func_08024DEC
+    bl UseUnitSprite
 .L0809B46C:
     adds r4, #1
     cmp r4, #0x3f
@@ -26471,7 +26007,7 @@ func_0809B440: @ 0x0809B440
     adds r0, r5, r0
     ldrb r0, [r0, #1]
     bl GetClassSMSId
-    bl func_08024DEC
+    bl UseUnitSprite
     adds r5, #0x18
     adds r4, #1
     ldr r0, .L0809B4A8 @ =0x02012BF8
@@ -29210,7 +28746,7 @@ func_0809CAB8: @ 0x0809CAB8
     strb r0, [r1]
     ldrb r0, [r1]
     bl GetClassSMSId
-    bl func_08024DEC
+    bl UseUnitSprite
     adds r4, #1
 .L0809CAE0:
     adds r0, r5, #0
@@ -63198,7 +62734,7 @@ func_080ACE60: @ 0x080ACE60
     adds r4, #1
     adds r0, r2, #0
     bl GetUnitSMSId
-    bl func_08024DEC
+    bl UseUnitSprite
     b .L080ACEEA
     .align 2, 0
 .L080ACEC4: .4byte gPlaySt
@@ -63215,7 +62751,7 @@ func_080ACE60: @ 0x080ACE60
     adds r4, #1
     adds r0, r2, #0
     bl GetUnitSMSId
-    bl func_08024DEC
+    bl UseUnitSprite
 .L080ACEEA:
     adds r5, #1
     cmp r5, #0x3f
