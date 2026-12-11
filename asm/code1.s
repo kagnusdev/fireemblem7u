@@ -4733,7 +4733,7 @@ func_0803034C: @ 0x0803034C
     movs r1, #1
     rsbs r1, r1, #0
     bl BmMapFill
-    bl func_0808DE68
+    bl CalcForceDeployedUnitCounts
     lsls r0, r0, #4
     adds r4, r4, r0
     ldrb r0, [r4]
@@ -5252,7 +5252,7 @@ func_0803069C: @ 0x0803069C
 CanCharacterBePrepMoved: @ 0x0803077C
     push {r4, lr}
     adds r4, r0, #0
-    bl func_0808DD78
+    bl IsCharacterForceDeployed
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L08030792

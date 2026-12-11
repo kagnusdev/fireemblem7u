@@ -83,13 +83,13 @@ int GetPrepMainMenuInfoxMsg(void);
 int PrepOptionCountToRealIndexByMask(int target, int mask);
 int GetPrepOptionCount(int mask);
 void PutPrepMenuUiImg(int vram, int palId);
-void sub_808E454(u16 * tm, int b, u32 c, int d);
+void func_0808DB14(u16 * tm, int b, u32 c, int d);
 void PrepScreenMenu_OnPickUnits(struct ProcAtMenu * proc);
 void PrepScreenMenu_OnItems(struct ProcAtMenu * proc);
 void PrepScreenMenu_OnSupport(struct ProcAtMenu * proc);
 void PrepScreenMenu_OnSave(struct ProcAtMenu * proc);
 int PrepScreenMenu_OnStartPress(struct ProcAtMenu * proc);
-// PrepScreenMenu_808E57C
+// PrepScreenMenu_808DC3C
 int PrepScreenMenu_OnBPress(struct ProcAtMenu * proc);
 void PrepScreenMenu_OnCheckMap(struct ProcAtMenu * proc);
 // nullsub_74
@@ -105,10 +105,10 @@ int PrepGetLatestCharId();
 void PrepSetLatestCharId(int val);
 bool IsCharacterForceDeployed(int pid);
 // CalcForceDeployedUnitCounts
-bool sub_808E7D4(struct Unit *unit);
+bool IsCharacterUndeployable(struct Unit *unit);
 bool IsUnitInCurrentRoster(struct Unit *unit);
 // AtMenu_AddPrepScreenSupportMenuItem
-int CanPrepScreenCheckMap(void);
+bool CanPrepScreenCheckMap(void);
 void InitPrepScreenMainMenu(struct ProcAtMenu *proc);
 int GetLatestUnitIndexInPrepListByUId(void);
 int PrepGetLatestUnitIndex(void);

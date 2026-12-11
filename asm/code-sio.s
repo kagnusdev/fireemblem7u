@@ -3299,8 +3299,8 @@ func_0803DA04: @ 0x0803DA04
 .L0803DA10: .4byte gBmSt
     func_end func_0803DA04
 
-    thumb_func_start func_0803DA14
-func_0803DA14: @ 0x0803DA14
+    thumb_func_start CheckInLinkArena
+CheckInLinkArena: @ 0x0803DA14
     ldr r0, .L0803DA20 @ =gBmSt
     ldrb r0, [r0, #4]
     lsrs r0, r0, #6
@@ -3309,7 +3309,7 @@ func_0803DA14: @ 0x0803DA14
     bx lr
     .align 2, 0
 .L0803DA20: .4byte gBmSt
-    func_end func_0803DA14
+    func_end CheckInLinkArena
 
     thumb_func_start func_0803DA24
 func_0803DA24: @ 0x0803DA24
@@ -6524,7 +6524,7 @@ func_0803F2F8: @ 0x0803F2F8
     bl SetTextFont
     bl InitSystemTextFont
     bl ResetTextFont
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     asrs r1, r0, #0x18
     cmp r1, #0
@@ -6973,7 +6973,7 @@ func_0803F6C4: @ 0x0803F6C4
     beq .L0803F702
     movs r0, #2
     bl func_0803DD98
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0803F6F4
@@ -7128,7 +7128,7 @@ func_0803F710: @ 0x0803F710
     .align 2, 0
 .L0803F804: .4byte gpKeySt
 .L0803F808:
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0803F820
@@ -7524,7 +7524,7 @@ func_0803FA3C: @ 0x0803FA3C
     thumb_func_start func_0803FB24
 func_0803FB24: @ 0x0803FB24
     push {lr}
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0803FB34
@@ -25048,7 +25048,7 @@ func_080486E4: @ 0x080486E4
     movs r0, #2
     movs r2, #0x30
     bl PutSprite
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     cmp r0, #0

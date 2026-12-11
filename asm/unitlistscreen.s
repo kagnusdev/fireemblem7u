@@ -16,7 +16,7 @@ func_08088BE8: @ 0x08088BE8
     cmp r0, #0
     beq .L08088C16
     adds r0, r4, #0
-    bl func_0808DEF0
+    bl IsUnitInCurrentRoster
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08088C16
@@ -37,7 +37,7 @@ func_08088BE8: @ 0x08088BE8
     cmp r0, #0
     beq .L08088C42
     adds r0, r4, #0
-    bl func_0808DEF0
+    bl IsUnitInCurrentRoster
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L08088C42
@@ -449,7 +449,7 @@ func_08088F3C: @ 0x08088F3C
     lsrs r5, r1, #0x18
     cmp r1, #0
     beq .L08088F7E
-    bl func_0808DD58
+    bl PrepGetLatestCharId
     b .L08088F82
 .L08088F54:
     adds r0, r4, #0
@@ -1397,7 +1397,7 @@ func_0808966C: @ 0x0808966C
     cmp r0, #0
     beq .L080896B2
     adds r0, r4, #0
-    bl func_0808DEF0
+    bl IsUnitInCurrentRoster
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L080896B2
@@ -1479,7 +1479,7 @@ func_08089714: @ 0x08089714
     cmp r0, #0
     beq .L08089750
     adds r0, r4, #0
-    bl func_0808DEF0
+    bl IsUnitInCurrentRoster
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08089750
@@ -1944,7 +1944,7 @@ func_08089794: @ 0x08089794
     ldrb r2, [r2]
     cmp r2, #1
     bne .L08089B74
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L08089B74
@@ -2060,7 +2060,7 @@ func_08089C00: @ 0x08089C00
     str r0, [r2, #0xc]
     ldr r0, [r2]
     ldrb r0, [r0, #4]
-    bl func_0808DCB0
+    bl RegisterSioPid
     ldrh r0, [r5, #0x3e]
     lsrs r4, r0, #4
     adds r0, r4, #6
@@ -2132,7 +2132,7 @@ func_08089CA8: @ 0x08089CA8
     adds r5, r1, #0
     ldr r0, [r4]
     ldrb r0, [r0, #4]
-    bl func_0808DD78
+    bl IsCharacterForceDeployed
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L08089D30
@@ -2142,7 +2142,7 @@ func_08089CA8: @ 0x08089CA8
     str r0, [r4, #0xc]
     ldr r0, [r4]
     ldrb r0, [r0, #4]
-    bl func_0808DCD8
+    bl RemoveSioPid
     ldrh r0, [r5, #0x3e]
     lsrs r4, r0, #4
     adds r0, r4, #6
@@ -2240,7 +2240,7 @@ func_08089D50: @ 0x08089D50
     ands r1, r0
     cmp r1, #0
     beq .L08089DC6
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08089DBC
@@ -3357,7 +3357,7 @@ func_0808A61C: @ 0x0808A61C
     ldr r0, [r0]
     ldr r0, [r0]
     ldrb r0, [r0, #4]
-    bl func_0808DD68
+    bl PrepSetLatestCharId
     bl func_08088BE8
 .L0808A644:
     ldr r2, .L0808A6C8 @ =gPlaySt
@@ -3994,7 +3994,7 @@ func_0808AB0C: @ 0x0808AB0C
     adds r1, #0x39
     movs r0, #1
     strb r0, [r1]
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     cmp r0, #1
@@ -4276,7 +4276,7 @@ func_0808AD00: @ 0x0808AD00
     adds r0, r5, #0
     movs r1, #0
     bl Text_SetCursor
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     mov r8, r4
     cmp r0, #0
@@ -4290,7 +4290,7 @@ func_0808AD00: @ 0x0808AD00
     ldr r0, [r0]
     ldr r0, [r0]
     ldrb r0, [r0, #4]
-    bl func_0808DD78
+    bl IsCharacterForceDeployed
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808ADA4

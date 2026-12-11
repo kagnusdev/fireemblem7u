@@ -142,6 +142,7 @@ SECTIONS
         asm/chapter-status.o(.text);
         asm/cgtext.o(.text);
         asm/unitlistscreen.o(.text);
+        src/prepscreen.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -231,6 +232,8 @@ SECTIONS
         . = ALIGN(4); src/statscreen.o(.rodata);
         . = ALIGN(4); src/chapter-title.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_6);
+        . = ALIGN(4); src/prepscreen.o(.rodata);
+        . = ALIGN(4); asm/rodata.o(.rodata_1_7);
         . = ALIGN(4); src/m4a.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_2);
         . = ALIGN(4); *libc.a:vfprintf.o(.rodata);
@@ -298,6 +301,8 @@ SECTIONS
         . = ALIGN(4); src/statscreen.o(.data);
         . = ALIGN(4); src/statscreen-helpbox.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_7);
+        . = ALIGN(4); src/prepscreen.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_8);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
         /* libc */
@@ -380,9 +385,11 @@ SECTIONS
         . = ALIGN(4); src/bmfx-chapterintrofx.o(ewram_overlay_0);
 
         . = 0x00310C; gStatScreenSt = .;
-		. = 0x00323C; gUiTmScratchA = .;
-		. = 0x00373C; gUiTmScratchB = .;
-		. = 0x003C3C; gUiTmScratchC = .;
+        . = 0x00323C; gUiTmScratchA = .;
+        . = 0x00373C; gUiTmScratchB = .;
+        . = 0x003C3C; gUiTmScratchC = .;
+
+        . = 0x01068C; src/prepscreen.o(ewram_overlay_0);
     }
 
     ewram_overlay_banim __ewram_start (NOLOAD) : ALIGN(4)
@@ -476,6 +483,8 @@ SECTIONS
         . = ALIGN(4); src/statscreen.o(ewram_data);
         . = ALIGN(4); src/statscreen-helpbox.o(ewram_data);
         . = ALIGN(4); src/chapter-title.o(ewram_data);
+        . = 0x03E788;
+        . = ALIGN(4); src/prepscreen.o(ewram_data);
 
         . = 0x03EEA8;
         . = ALIGN(4); end = .;

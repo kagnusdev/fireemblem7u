@@ -1,766 +1,5 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_0808DA04
-func_0808DA04: @ 0x0808DA04
-    push {r4, lr}
-    bl func_0808FFA8
-    adds r4, r0, #0
-    bl func_0803DA14
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808DA28
-    ldr r0, .L0808DA24 @ =0x08CC3B30
-    lsls r1, r4, #1
-    adds r1, r1, r4
-    lsls r1, r1, #2
-    adds r0, #8
-    b .L0808DA60
-    .align 2, 0
-.L0808DA24: .4byte 0x08CC3B30
-.L0808DA28:
-    ldr r0, .L0808DA38 @ =gPlaySt
-    ldrb r1, [r0, #0xe]
-    cmp r1, #0x2e
-    bne .L0808DA40
-    cmp r4, #7
-    bne .L0808DA40
-    ldr r0, .L0808DA3C @ =0x000003EF
-    b .L0808DA64
-    .align 2, 0
-.L0808DA38: .4byte gPlaySt
-.L0808DA3C: .4byte 0x000003EF
-.L0808DA40:
-    ldrb r0, [r0, #0x1b]
-    cmp r0, #1
-    beq .L0808DA58
-    ldr r0, .L0808DA54 @ =0x08CC3B30
-    lsls r1, r4, #1
-    adds r1, r1, r4
-    lsls r1, r1, #2
-    adds r0, #4
-    b .L0808DA60
-    .align 2, 0
-.L0808DA54: .4byte 0x08CC3B30
-.L0808DA58:
-    ldr r0, .L0808DA6C @ =0x08CC3B30
-    lsls r1, r4, #1
-    adds r1, r1, r4
-    lsls r1, r1, #2
-.L0808DA60:
-    adds r1, r1, r0
-    ldr r0, [r1]
-.L0808DA64:
-    pop {r4}
-    pop {r1}
-    bx r1
-    .align 2, 0
-.L0808DA6C: .4byte 0x08CC3B30
-    func_end func_0808DA04
-
-    thumb_func_start func_0808DA70
-func_0808DA70: @ 0x0808DA70
-    push {r4, r5, lr}
-    adds r4, r0, #0
-    movs r3, #0
-    movs r2, #0
-    movs r5, #1
-.L0808DA7A:
-    adds r0, r1, #0
-    asrs r0, r2
-    ands r0, r5
-    cmp r0, #0
-    beq .L0808DA8E
-    cmp r4, r3
-    bne .L0808DA8C
-    adds r0, r2, #0
-    b .L0808DA98
-.L0808DA8C:
-    adds r3, #1
-.L0808DA8E:
-    adds r2, #1
-    cmp r2, #3
-    ble .L0808DA7A
-    movs r0, #1
-    rsbs r0, r0, #0
-.L0808DA98:
-    pop {r4, r5}
-    pop {r1}
-    bx r1
-    func_end func_0808DA70
-
-    thumb_func_start func_0808DAA0
-func_0808DAA0: @ 0x0808DAA0
-    push {r4, lr}
-    adds r3, r0, #0
-    movs r2, #0
-    movs r1, #0
-    movs r4, #1
-.L0808DAAA:
-    adds r0, r3, #0
-    asrs r0, r1
-    ands r0, r4
-    cmp r0, #0
-    beq .L0808DAB6
-    adds r2, #1
-.L0808DAB6:
-    adds r1, #1
-    cmp r1, #3
-    ble .L0808DAAA
-    adds r0, r2, #0
-    pop {r4}
-    pop {r1}
-    bx r1
-    func_end func_0808DAA0
-
-    thumb_func_start func_0808DAC4
-func_0808DAC4: @ 0x0808DAC4
-    push {r4, r5, r6, lr}
-    sub sp, #0x10
-    adds r2, r0, #0
-    adds r4, r1, #0
-    mov r1, sp
-    ldr r0, .L0808DB08 @ =0x0840F374
-    ldm r0!, {r3, r5, r6}
-    stm r1!, {r3, r5, r6}
-    ldr r0, [r0]
-    str r0, [r1]
-    ldr r0, .L0808DB0C @ =0x08406528
-    movs r1, #0xc0
-    lsls r1, r1, #0x13
-    adds r2, r2, r1
-    adds r1, r2, #0
-    bl Decompress
-    ldr r1, .L0808DB10 @ =gPlaySt
-    adds r1, #0x41
-    movs r0, #0xc
-    ldrb r1, [r1]
-    ands r0, r1
-    add r0, sp
-    ldr r0, [r0]
-    lsls r4, r4, #5
-    adds r1, r4, #0
-    movs r2, #0x20
-    bl ApplyPaletteExt
-    add sp, #0x10
-    pop {r4, r5, r6}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808DB08: .4byte 0x0840F374
-.L0808DB0C: .4byte 0x08406528
-.L0808DB10: .4byte gPlaySt
-    func_end func_0808DAC4
-
-    thumb_func_start func_0808DB14
-func_0808DB14: @ 0x0808DB14
-    push {r4, r5, r6, r7, lr}
-    mov r7, sl
-    mov r6, sb
-    mov r5, r8
-    push {r5, r6, r7}
-    mov r8, r0
-    adds r7, r1, #0
-    mov sb, r2
-    mov sl, r3
-    ldr r1, .L0808DB88 @ =0x08407354
-    lsls r0, r2, #0xf
-    lsrs r0, r0, #0x14
-    movs r3, #0x80
-    lsls r3, r3, #5
-    adds r2, r3, #0
-    adds r0, r0, r2
-    lsls r6, r0, #0x10
-    lsrs r2, r6, #0x10
-    mov r0, r8
-    bl TmApplyTsa_thm
-    movs r5, #0
-    cmp r5, r7
-    bge .L0808DB5E
-    mov r4, r8
-    adds r4, #0x40
-    adds r5, r7, #0
-.L0808DB4A:
-    adds r0, r4, #0
-    ldr r1, .L0808DB8C @ =0x0840736C
-    lsrs r2, r6, #0x10
-    bl TmApplyTsa_thm
-    adds r4, #0x80
-    subs r5, #1
-    cmp r5, #0
-    bne .L0808DB4A
-    adds r5, r7, #0
-.L0808DB5E:
-    lsls r0, r5, #7
-    add r0, r8
-    adds r0, #0x40
-    ldr r1, .L0808DB90 @ =0x084073AC
-    mov r4, sl
-    lsls r2, r4, #0xc
-    mov r4, sb
-    lsls r3, r4, #0xf
-    lsrs r3, r3, #0x14
-    adds r2, r2, r3
-    lsls r2, r2, #0x10
-    lsrs r2, r2, #0x10
-    bl TmApplyTsa_thm
-    pop {r3, r4, r5}
-    mov r8, r3
-    mov sb, r4
-    mov sl, r5
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808DB88: .4byte 0x08407354
-.L0808DB8C: .4byte 0x0840736C
-.L0808DB90: .4byte 0x084073AC
-    func_end func_0808DB14
-
-    thumb_func_start func_0808DB94
-func_0808DB94: @ 0x0808DB94
-    push {lr}
-    adds r2, r0, #0
-    adds r2, #0x33
-    movs r1, #1
-    strb r1, [r2]
-    movs r1, #0xa
-    bl Proc_Goto
-    pop {r0}
-    bx r0
-    func_end func_0808DB94
-
-    thumb_func_start func_0808DBA8
-func_0808DBA8: @ 0x0808DBA8
-    push {lr}
-    adds r2, r0, #0
-    adds r2, #0x33
-    movs r1, #2
-    strb r1, [r2]
-    movs r1, #0xa
-    bl Proc_Goto
-    pop {r0}
-    bx r0
-    func_end func_0808DBA8
-
-    thumb_func_start func_0808DBBC
-func_0808DBBC: @ 0x0808DBBC
-    push {lr}
-    movs r1, #0xc
-    bl Proc_Goto
-    ldr r0, .L0808DBDC @ =gPlaySt
-    adds r0, #0x41
-    ldrb r0, [r0]
-    lsls r0, r0, #0x1e
-    cmp r0, #0
-    blt .L0808DBD6
-    ldr r0, .L0808DBE0 @ =0x0000038A
-    bl m4aSongNumStart
-.L0808DBD6:
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808DBDC: .4byte gPlaySt
-.L0808DBE0: .4byte 0x0000038A
-    func_end func_0808DBBC
-
-    thumb_func_start func_0808DBE4
-func_0808DBE4: @ 0x0808DBE4
-    push {r4, lr}
-    adds r4, r0, #0
-    ldr r0, .L0808DC10 @ =gPlaySt
-    adds r0, #0x41
-    ldrb r0, [r0]
-    lsls r0, r0, #0x1e
-    cmp r0, #0
-    blt .L0808DBFA
-    ldr r0, .L0808DC14 @ =0x0000038A
-    bl m4aSongNumStart
-.L0808DBFA:
-    adds r1, r4, #0
-    adds r1, #0x33
-    movs r0, #3
-    strb r0, [r1]
-    adds r0, r4, #0
-    movs r1, #8
-    bl Proc_Goto
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808DC10: .4byte gPlaySt
-.L0808DC14: .4byte 0x0000038A
-    func_end func_0808DBE4
-
-    thumb_func_start func_0808DC18
-func_0808DC18: @ 0x0808DC18
-    push {r4, lr}
-    adds r4, r0, #0
-    adds r0, #0x2b
-    ldrb r0, [r0]
-    cmp r0, #0
-    beq .L0808DC34
-    bl func_0808FA68
-    adds r0, r4, #0
-    movs r1, #0xb
-    bl Proc_Goto
-    movs r0, #1
-    b .L0808DC36
-.L0808DC34:
-    movs r0, #0
-.L0808DC36:
-    pop {r4}
-    pop {r1}
-    bx r1
-    func_end func_0808DC18
-
-    thumb_func_start func_0808DC3C
-func_0808DC3C: @ 0x0808DC3C
-    push {lr}
-    movs r1, #5
-    bl Proc_Goto
-    pop {r0}
-    bx r0
-    func_end func_0808DC3C
-
-    thumb_func_start func_0808DC48
-func_0808DC48: @ 0x0808DC48
-    ldr r0, .L0808DC54 @ =gPlaySt
-    ldrb r0, [r0, #0xe]
-    cmp r0, #0x2e
-    beq .L0808DC58
-    movs r0, #1
-    b .L0808DC5A
-    .align 2, 0
-.L0808DC54: .4byte gPlaySt
-.L0808DC58:
-    movs r0, #0
-.L0808DC5A:
-    bx lr
-    func_end func_0808DC48
-
-    thumb_func_start func_0808DC5C
-func_0808DC5C: @ 0x0808DC5C
-    push {r4, lr}
-    adds r4, r0, #0
-    bl func_0803DA14
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    bne .L0808DC74
-    bl func_0808DC48
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808DC80
-.L0808DC74:
-    adds r0, r4, #0
-    movs r1, #5
-    bl Proc_Goto
-    movs r0, #1
-    b .L0808DC82
-.L0808DC80:
-    movs r0, #0
-.L0808DC82:
-    pop {r4}
-    pop {r1}
-    bx r1
-    func_end func_0808DC5C
-
-    thumb_func_start func_0808DC88
-func_0808DC88: @ 0x0808DC88
-    push {lr}
-    movs r1, #5
-    bl Proc_Goto
-    pop {r0}
-    bx r0
-    func_end func_0808DC88
-
-    thumb_func_start func_0808DC94
-func_0808DC94: @ 0x0808DC94
-    bx lr
-    func_end func_0808DC94
-
-    thumb_func_start func_0808DC98
-func_0808DC98: @ 0x0808DC98
-    bx lr
-    func_end func_0808DC98
-
-    thumb_func_start func_0808DC9C
-func_0808DC9C: @ 0x0808DC9C
-    ldr r1, .L0808DCAC @ =0x0203E788
-    movs r2, #0
-    adds r0, r1, #4
-.L0808DCA2:
-    strb r2, [r0]
-    subs r0, #1
-    cmp r0, r1
-    bge .L0808DCA2
-    bx lr
-    .align 2, 0
-.L0808DCAC: .4byte 0x0203E788
-    func_end func_0808DC9C
-
-    thumb_func_start func_0808DCB0
-func_0808DCB0: @ 0x0808DCB0
-    push {r4, lr}
-    lsls r0, r0, #0x18
-    lsrs r3, r0, #0x18
-    movs r2, #0
-    ldr r4, .L0808DCC8 @ =0x0203E788
-.L0808DCBA:
-    adds r1, r2, r4
-    ldrb r0, [r1]
-    cmp r0, #0
-    bne .L0808DCCC
-    strb r3, [r1]
-    b .L0808DCD2
-    .align 2, 0
-.L0808DCC8: .4byte 0x0203E788
-.L0808DCCC:
-    adds r2, #1
-    cmp r2, #4
-    ble .L0808DCBA
-.L0808DCD2:
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_0808DCB0
-
-    thumb_func_start func_0808DCD8
-func_0808DCD8: @ 0x0808DCD8
-    push {r4, lr}
-    lsls r0, r0, #0x18
-    lsrs r2, r0, #0x18
-    movs r1, #0
-    ldr r3, .L0808DD08 @ =0x0203E788
-    adds r4, r3, #0
-.L0808DCE4:
-    adds r0, r1, r3
-    ldrb r0, [r0]
-    cmp r0, r2
-    bne .L0808DD0C
-    adds r2, r1, #0
-    cmp r1, #3
-    bgt .L0808DD00
-    adds r1, r1, r4
-.L0808DCF4:
-    ldrb r0, [r1, #1]
-    strb r0, [r1]
-    adds r1, #1
-    adds r2, #1
-    cmp r2, #3
-    ble .L0808DCF4
-.L0808DD00:
-    movs r0, #0
-    strb r0, [r3, #4]
-    b .L0808DD12
-    .align 2, 0
-.L0808DD08: .4byte 0x0203E788
-.L0808DD0C:
-    adds r1, #1
-    cmp r1, #4
-    ble .L0808DCE4
-.L0808DD12:
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_0808DCD8
-
-    thumb_func_start func_0808DD18
-func_0808DD18: @ 0x0808DD18
-    ldr r1, .L0808DD24 @ =0x020116DC
-    lsls r0, r0, #2
-    adds r0, r0, r1
-    ldr r0, [r0]
-    bx lr
-    .align 2, 0
-.L0808DD24: .4byte 0x020116DC
-    func_end func_0808DD18
-
-    thumb_func_start func_0808DD28
-func_0808DD28: @ 0x0808DD28
-    ldr r2, .L0808DD34 @ =0x020116DC
-    lsls r0, r0, #2
-    adds r0, r0, r2
-    str r1, [r0]
-    bx lr
-    .align 2, 0
-.L0808DD34: .4byte 0x020116DC
-    func_end func_0808DD28
-
-    thumb_func_start func_0808DD38
-func_0808DD38: @ 0x0808DD38
-    ldr r0, .L0808DD44 @ =0x020116DC
-    movs r1, #0x80
-    lsls r1, r1, #1
-    adds r0, r0, r1
-    ldr r0, [r0]
-    bx lr
-    .align 2, 0
-.L0808DD44: .4byte 0x020116DC
-    func_end func_0808DD38
-
-    thumb_func_start func_0808DD48
-func_0808DD48: @ 0x0808DD48
-    ldr r1, .L0808DD54 @ =0x020116DC
-    movs r2, #0x80
-    lsls r2, r2, #1
-    adds r1, r1, r2
-    str r0, [r1]
-    bx lr
-    .align 2, 0
-.L0808DD54: .4byte 0x020116DC
-    func_end func_0808DD48
-
-    thumb_func_start func_0808DD58
-func_0808DD58: @ 0x0808DD58
-    ldr r0, .L0808DD64 @ =0x020116DC
-    movs r1, #0x82
-    lsls r1, r1, #1
-    adds r0, r0, r1
-    ldr r0, [r0]
-    bx lr
-    .align 2, 0
-.L0808DD64: .4byte 0x020116DC
-    func_end func_0808DD58
-
-    thumb_func_start func_0808DD68
-func_0808DD68: @ 0x0808DD68
-    ldr r1, .L0808DD74 @ =0x020116DC
-    movs r2, #0x82
-    lsls r2, r2, #1
-    adds r1, r1, r2
-    str r0, [r1]
-    bx lr
-    .align 2, 0
-.L0808DD74: .4byte 0x020116DC
-    func_end func_0808DD68
-
-    thumb_func_start func_0808DD78
-func_0808DD78: @ 0x0808DD78
-    push {r4, lr}
-    adds r4, r0, #0
-    bl func_0803DA14
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    bne .L0808DE5E
-    ldr r0, .L0808DD98 @ =gPlaySt
-    ldrb r1, [r0, #0x1b]
-    cmp r1, #2
-    beq .L0808DDAA
-    cmp r1, #2
-    bgt .L0808DD9C
-    cmp r1, #1
-    beq .L0808DDA2
-    b .L0808DDB4
-    .align 2, 0
-.L0808DD98: .4byte gPlaySt
-.L0808DD9C:
-    cmp r1, #3
-    beq .L0808DDB0
-    b .L0808DDB4
-.L0808DDA2:
-    cmp r4, #3
-    bne .L0808DDB4
-.L0808DDA6:
-    movs r0, #1
-    b .L0808DE60
-.L0808DDAA:
-    cmp r4, #1
-    bne .L0808DDB4
-    b .L0808DDA6
-.L0808DDB0:
-    cmp r4, #2
-    beq .L0808DDA6
-.L0808DDB4:
-    ldrb r0, [r0, #0xe]
-    subs r0, #0x1a
-    lsls r0, r0, #0x18
-    asrs r0, r0, #0x18
-    cmp r0, #0x14
-    bhi .L0808DE5E
-    lsls r0, r0, #2
-    ldr r1, .L0808DDCC @ =.L0808DDD0
-    adds r0, r0, r1
-    ldr r0, [r0]
-    mov pc, r0
-    .align 2, 0
-.L0808DDCC: .4byte .L0808DDD0
-.L0808DDD0: @ jump table
-    .4byte .L0808DE36 @ case 0
-    .4byte .L0808DE24 @ case 1
-    .4byte .L0808DE36 @ case 2
-    .4byte .L0808DE5E @ case 3
-    .4byte .L0808DE2A @ case 4
-    .4byte .L0808DE5E @ case 5
-    .4byte .L0808DE5E @ case 6
-    .4byte .L0808DE5E @ case 7
-    .4byte .L0808DE36 @ case 8
-    .4byte .L0808DE5E @ case 9
-    .4byte .L0808DE5E @ case 10
-    .4byte .L0808DE5E @ case 11
-    .4byte .L0808DE30 @ case 12
-    .4byte .L0808DE5E @ case 13
-    .4byte .L0808DE5E @ case 14
-    .4byte .L0808DE5E @ case 15
-    .4byte .L0808DE36 @ case 16
-    .4byte .L0808DE5E @ case 17
-    .4byte .L0808DE44 @ case 18
-    .4byte .L0808DE5E @ case 19
-    .4byte .L0808DE4A @ case 20
-.L0808DE24:
-    cmp r4, #1
-    bne .L0808DE5E
-    b .L0808DDA6
-.L0808DE2A:
-    cmp r4, #0x22
-    bne .L0808DE5E
-    b .L0808DDA6
-.L0808DE30:
-    cmp r4, #0x14
-    bne .L0808DE5E
-    b .L0808DDA6
-.L0808DE36:
-    cmp r4, #0x2d
-    beq .L0808DDA6
-    cmp r4, #1
-    beq .L0808DDA6
-    cmp r4, #2
-    bne .L0808DE5E
-    b .L0808DDA6
-.L0808DE44:
-    cmp r4, #0x26
-    bne .L0808DE5E
-    b .L0808DDA6
-.L0808DE4A:
-    cmp r4, #0x2d
-    beq .L0808DDA6
-    cmp r4, #1
-    beq .L0808DDA6
-    cmp r4, #2
-    beq .L0808DDA6
-    cmp r4, #0x26
-    beq .L0808DDA6
-    cmp r4, #0x27
-    beq .L0808DDA6
-.L0808DE5E:
-    movs r0, #0
-.L0808DE60:
-    pop {r4}
-    pop {r1}
-    bx r1
-    func_end func_0808DD78
-
-    thumb_func_start func_0808DE68
-func_0808DE68: @ 0x0808DE68
-    push {r4, r5, lr}
-    movs r5, #0
-    movs r4, #1
-.L0808DE6E:
-    adds r0, r4, #0
-    bl GetUnit
-    cmp r0, #0
-    beq .L0808DE96
-    ldr r2, [r0]
-    cmp r2, #0
-    beq .L0808DE96
-    ldr r0, [r0, #0xc]
-    ldr r1, .L0808DEA4 @ =0x00010004
-    ands r0, r1
-    cmp r0, #0
-    bne .L0808DE96
-    ldrb r0, [r2, #4]
-    bl func_0808DD78
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808DE96
-    adds r5, #1
-.L0808DE96:
-    adds r4, #1
-    cmp r4, #0x3f
-    ble .L0808DE6E
-    adds r0, r5, #0
-    pop {r4, r5}
-    pop {r1}
-    bx r1
-    .align 2, 0
-.L0808DEA4: .4byte 0x00010004
-    func_end func_0808DE68
-
-    thumb_func_start func_0808DEA8
-func_0808DEA8: @ 0x0808DEA8
-    adds r1, r0, #0
-    ldr r0, .L0808DEC4 @ =gPlaySt
-    ldrb r0, [r0, #0xe]
-    lsls r0, r0, #0x18
-    asrs r0, r0, #0x18
-    cmp r0, #0x2b
-    bgt .L0808DEEC
-    cmp r0, #0x2a
-    bge .L0808DEE0
-    cmp r0, #9
-    beq .L0808DEC8
-    cmp r0, #0x29
-    beq .L0808DED4
-    b .L0808DEEC
-    .align 2, 0
-.L0808DEC4: .4byte gPlaySt
-.L0808DEC8:
-    ldr r0, [r1]
-    ldrb r0, [r0, #4]
-    cmp r0, #0x23
-    bne .L0808DEEC
-    movs r0, #1
-    b .L0808DEEE
-.L0808DED4:
-    ldr r0, [r1]
-    ldrb r0, [r0, #4]
-    cmp r0, #0xb
-    bne .L0808DEEC
-    movs r0, #1
-    b .L0808DEEE
-.L0808DEE0:
-    ldr r0, [r1]
-    ldrb r0, [r0, #4]
-    cmp r0, #0x26
-    bne .L0808DEEC
-    movs r0, #1
-    b .L0808DEEE
-.L0808DEEC:
-    movs r0, #0
-.L0808DEEE:
-    bx lr
-    func_end func_0808DEA8
-
-    thumb_func_start func_0808DEF0
-func_0808DEF0: @ 0x0808DEF0
-    adds r2, r0, #0
-    ldr r0, [r2, #0xc]
-    ldr r1, .L0808DF14 @ =0x00010004
-    ands r0, r1
-    cmp r0, #0
-    bne .L0808DF1C
-    ldr r0, [r2]
-    ldr r1, [r2, #4]
-    ldr r0, [r0, #0x28]
-    ldr r1, [r1, #0x28]
-    orrs r0, r1
-    movs r1, #0x80
-    lsls r1, r1, #2
-    ands r0, r1
-    cmp r0, #0
-    bne .L0808DF18
-    movs r0, #1
-    b .L0808DF1E
-    .align 2, 0
-.L0808DF14: .4byte 0x00010004
-.L0808DF18:
-    movs r0, #8
-    str r0, [r2, #0xc]
-.L0808DF1C:
-    movs r0, #0
-.L0808DF1E:
-    bx lr
-    func_end func_0808DEF0
-
     thumb_func_start func_0808DF20
 func_0808DF20: @ 0x0808DF20
     push {r4, r5, r6, lr}
@@ -778,7 +17,7 @@ func_0808DF20: @ 0x0808DF20
     ldrb r2, [r2, #0x1b]
     cmp r2, #1
     bne .L0808DF5C
-    ldr r1, .L0808DF54 @ =func_0808DBBC
+    ldr r1, .L0808DF54 @ =PrepScreenMenu_OnSupport
     ldr r3, .L0808DF58 @ =0x00001146
     str r6, [sp]
     movs r0, #4
@@ -787,7 +26,7 @@ func_0808DF20: @ 0x0808DF20
     b .L0808DF8C
     .align 2, 0
 .L0808DF50: .4byte gPlaySt
-.L0808DF54: .4byte func_0808DBBC
+.L0808DF54: .4byte PrepScreenMenu_OnSupport
 .L0808DF58: .4byte 0x00001146
 .L0808DF5C:
     movs r4, #0
@@ -807,7 +46,7 @@ func_0808DF20: @ 0x0808DF20
     adds r4, #1
     cmp r4, #3
     ble .L0808DF60
-    ldr r1, .L0808DF94 @ =func_0808DBBC
+    ldr r1, .L0808DF94 @ =PrepScreenMenu_OnSupport
     ldr r3, .L0808DF98 @ =0x00001146
     movs r0, #0
     str r0, [sp]
@@ -820,7 +59,7 @@ func_0808DF20: @ 0x0808DF20
     pop {r0}
     bx r0
     .align 2, 0
-.L0808DF94: .4byte func_0808DBBC
+.L0808DF94: .4byte PrepScreenMenu_OnSupport
 .L0808DF98: .4byte 0x00001146
     func_end func_0808DF20
 
@@ -830,18 +69,18 @@ func_0808DF9C: @ 0x0808DF9C
     sub sp, #4
     adds r5, r0, #0
     bl func_0808FE48
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     asrs r4, r0, #0x18
     cmp r4, #0
     bne .L0808E048
-    ldr r1, .L0808DFF0 @ =func_0808DB94
+    ldr r1, .L0808DFF0 @ =PrepScreenMenu_OnPickUnits
     ldr r3, .L0808DFF4 @ =0x0000113D
     str r4, [sp]
     movs r0, #0
     movs r2, #0
     bl func_0808FEC0
-    ldr r1, .L0808DFF8 @ =func_0808DBA8
+    ldr r1, .L0808DFF8 @ =PrepScreenMenu_OnItems
     ldr r3, .L0808DFFC @ =0x0000113E
     str r4, [sp]
     movs r0, #1
@@ -849,12 +88,12 @@ func_0808DF9C: @ 0x0808DF9C
     bl func_0808FEC0
     adds r0, r5, #0
     bl func_0808DF20
-    bl func_0808DC48
+    bl CanPrepScreenCheckMap
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     cmp r0, #0
     beq .L0808E008
-    ldr r1, .L0808E000 @ =func_0808DC88
+    ldr r1, .L0808E000 @ =PrepScreenMenu_OnCheckMap
     ldr r3, .L0808E004 @ =0x00001141
     str r4, [sp]
     movs r0, #7
@@ -862,14 +101,14 @@ func_0808DF9C: @ 0x0808DF9C
     bl func_0808FEC0
     b .L0808E016
     .align 2, 0
-.L0808DFF0: .4byte func_0808DB94
+.L0808DFF0: .4byte PrepScreenMenu_OnPickUnits
 .L0808DFF4: .4byte 0x0000113D
-.L0808DFF8: .4byte func_0808DBA8
+.L0808DFF8: .4byte PrepScreenMenu_OnItems
 .L0808DFFC: .4byte 0x0000113E
-.L0808E000: .4byte func_0808DC88
+.L0808E000: .4byte PrepScreenMenu_OnCheckMap
 .L0808E004: .4byte 0x00001141
 .L0808E008:
-    ldr r1, .L0808E038 @ =func_0808DC88
+    ldr r1, .L0808E038 @ =PrepScreenMenu_OnCheckMap
     ldr r3, .L0808E03C @ =0x00001141
     str r0, [sp]
     movs r0, #7
@@ -884,7 +123,7 @@ func_0808DF9C: @ 0x0808DF9C
     lsrs r0, r0, #0x18
     cmp r0, #0
     bne .L0808E074
-    ldr r1, .L0808E044 @ =func_0808DBE4
+    ldr r1, .L0808E044 @ =PrepScreenMenu_OnSave
     movs r3, #0x8a
     lsls r3, r3, #5
     str r0, [sp]
@@ -893,34 +132,34 @@ func_0808DF9C: @ 0x0808DF9C
     bl func_0808FEC0
     b .L0808E074
     .align 2, 0
-.L0808E038: .4byte func_0808DC88
+.L0808E038: .4byte PrepScreenMenu_OnCheckMap
 .L0808E03C: .4byte 0x00001141
 .L0808E040: .4byte gPlaySt
-.L0808E044: .4byte func_0808DBE4
+.L0808E044: .4byte PrepScreenMenu_OnSave
 .L0808E048:
-    ldr r1, .L0808E0B4 @ =func_0808DB94
+    ldr r1, .L0808E0B4 @ =PrepScreenMenu_OnPickUnits
     ldr r3, .L0808E0B8 @ =0x0000113D
     movs r4, #0
     str r4, [sp]
     movs r0, #0
     movs r2, #0
     bl func_0808FEC0
-    ldr r1, .L0808E0BC @ =func_0808DBA8
+    ldr r1, .L0808E0BC @ =PrepScreenMenu_OnItems
     ldr r3, .L0808E0C0 @ =0x0000113E
     str r4, [sp]
     movs r0, #1
     movs r2, #0
     bl func_0808FEC0
-    ldr r1, .L0808E0C4 @ =func_0808DC3C
+    ldr r1, .L0808E0C4 @ =PrepScreenMenu_808DC3C
     ldr r3, .L0808E0C8 @ =0x00001152
     str r4, [sp]
     movs r0, #3
     movs r2, #0
     bl func_0808FEC0
 .L0808E074:
-    ldr r0, .L0808E0CC @ =func_0808DC5C
+    ldr r0, .L0808E0CC @ =PrepScreenMenu_OnBPress
     bl func_0808FE6C
-    ldr r0, .L0808E0D0 @ =func_0808DC18
+    ldr r0, .L0808E0D0 @ =PrepScreenMenu_OnStartPress
     bl func_0808FE88
     ldr r0, .L0808E0D4 @ =gBg0Tm
     movs r1, #0xc
@@ -944,14 +183,14 @@ func_0808DF9C: @ 0x0808DF9C
     pop {r0}
     bx r0
     .align 2, 0
-.L0808E0B4: .4byte func_0808DB94
+.L0808E0B4: .4byte PrepScreenMenu_OnPickUnits
 .L0808E0B8: .4byte 0x0000113D
-.L0808E0BC: .4byte func_0808DBA8
+.L0808E0BC: .4byte PrepScreenMenu_OnItems
 .L0808E0C0: .4byte 0x0000113E
-.L0808E0C4: .4byte func_0808DC3C
+.L0808E0C4: .4byte PrepScreenMenu_808DC3C
 .L0808E0C8: .4byte 0x00001152
-.L0808E0CC: .4byte func_0808DC5C
-.L0808E0D0: .4byte func_0808DC18
+.L0808E0CC: .4byte PrepScreenMenu_OnBPress
+.L0808E0D0: .4byte PrepScreenMenu_OnStartPress
 .L0808E0D4: .4byte gBg0Tm
 .L0808E0D8: .4byte gBg1Tm
     func_end func_0808DF9C
@@ -965,7 +204,7 @@ func_0808E0DC: @ 0x0808E0DC
     bl GetLastStatScreenUnitId
     adds r4, r0, #0
     adds r0, r5, #0
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     ldrb r0, [r0, #0xb]
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
@@ -976,7 +215,7 @@ func_0808E0DC: @ 0x0808E0DC
 .L0808E0FC:
     adds r5, #1
 .L0808E0FE:
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r5, r0
     blt .L0808E0E2
     movs r0, #0
@@ -993,10 +232,10 @@ func_0808E110: @ 0x0808E110
     b .L0808E12E
 .L0808E116:
     adds r0, r5, #0
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     ldr r0, [r0]
     ldrb r4, [r0, #4]
-    bl func_0808DD58
+    bl PrepGetLatestCharId
     cmp r4, r0
     bne .L0808E12C
     adds r0, r5, #0
@@ -1004,7 +243,7 @@ func_0808E110: @ 0x0808E110
 .L0808E12C:
     adds r5, #1
 .L0808E12E:
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r5, r0
     blt .L0808E116
     movs r0, #0
@@ -1093,13 +332,13 @@ func_0808E1B0: @ 0x0808E1B0
     ands r0, r1
     str r0, [r4, #0xc]
     adds r0, r4, #0
-    bl func_0808DEF0
+    bl IsUnitInCurrentRoster
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808E1FC
     ldr r0, [r4]
     ldrb r0, [r0, #4]
-    bl func_0808DD78
+    bl IsCharacterForceDeployed
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808E1FC
@@ -1120,13 +359,13 @@ func_0808E1B0: @ 0x0808E1B0
     cmp r0, #0
     beq .L0808E236
     adds r0, r4, #0
-    bl func_0808DEF0
+    bl IsUnitInCurrentRoster
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808E230
     ldr r0, [r4]
     ldrb r0, [r0, #4]
-    bl func_0808DD78
+    bl IsCharacterForceDeployed
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0808E236
@@ -1149,12 +388,12 @@ func_0808E1B0: @ 0x0808E1B0
     cmp r0, #0
     beq .L0808E29A
     adds r0, r4, #0
-    bl func_0808DEF0
+    bl IsUnitInCurrentRoster
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808E29A
     adds r0, r4, #0
-    bl func_0808DEA8
+    bl IsCharacterUndeployable
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808E280
@@ -1276,20 +515,20 @@ func_0808E32C: @ 0x0808E32C
     cmp r0, #0
     beq .L0808E35A
     adds r0, r4, #0
-    bl func_0808DEF0
+    bl IsUnitInCurrentRoster
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808E35A
     adds r0, r6, #0
     adds r1, r4, #0
-    bl func_0808DD28
+    bl RegisterPrepUnitList
     adds r6, #1
 .L0808E35A:
     adds r5, #1
     cmp r5, #0x3f
     ble .L0808E332
     adds r0, r6, #0
-    bl func_0808DD48
+    bl PrepSetUnitAmount
     pop {r4, r5, r6}
     pop {r0}
     bx r0
@@ -1303,7 +542,7 @@ func_0808E36C: @ 0x0808E36C
     b .L0808E388
 .L0808E374:
     adds r0, r4, #0
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     ldr r0, [r0]
     ldrb r0, [r0, #4]
     cmp r0, r5
@@ -1313,7 +552,7 @@ func_0808E36C: @ 0x0808E36C
 .L0808E386:
     adds r4, #1
 .L0808E388:
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r4, r0
     blt .L0808E374
     movs r0, #0
@@ -1331,7 +570,7 @@ func_0808E398: @ 0x0808E398
     b .L0808E3CE
 .L0808E3A2:
     adds r0, r4, #0
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r2, r0, #0
     ldr r1, [r2, #0xc]
     movs r0, #8
@@ -1352,7 +591,7 @@ func_0808E398: @ 0x0808E398
     bl func_08024DEC
     adds r4, #1
 .L0808E3CE:
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r4, r0
     blt .L0808E3A2
     bl ForceSyncUnitSpriteSheet
@@ -1376,7 +615,7 @@ func_0808E3E0: @ 0x0808E3E0
     b .L0808E428
 .L0808E3F6:
     adds r0, r6, #0
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r3, r0, #0
     ldr r0, [r3, #0xc]
     movs r5, #8
@@ -1402,7 +641,7 @@ func_0808E3E0: @ 0x0808E3E0
     strb r0, [r7]
     adds r6, #1
 .L0808E428:
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r6, r0
     blt .L0808E3F6
     adds r2, r4, #0
@@ -1423,7 +662,7 @@ func_0808E3E0: @ 0x0808E3E0
     thumb_func_start func_0808E448
 func_0808E448: @ 0x0808E448
     push {lr}
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808E460
@@ -1444,7 +683,7 @@ func_0808E448: @ 0x0808E448
     thumb_func_start func_0808E46C
 func_0808E46C: @ 0x0808E46C
     push {lr}
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808E47E
@@ -1519,11 +758,11 @@ func_0808E50C: @ 0x0808E50C
     push {r4, lr}
     adds r4, r0, #0
     movs r0, #0
-    bl func_0808DD68
+    bl PrepSetLatestCharId
     movs r0, #0
     str r0, [r4, #0x40]
     strh r0, [r4, #0x3c]
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808E52E
@@ -1709,7 +948,7 @@ func_0808E65C: @ 0x0808E65C
     bl func_080A92D4
     bl func_0808FAA8
     bl func_0808E46C
-    bl func_0808FFA8
+    bl GetActivePrepMenuItemIndex
     adds r4, #0x2d
     strb r0, [r4]
     bl func_080900B8
@@ -1957,9 +1196,9 @@ func_0808E6D4: @ 0x0808E6D4
     movs r1, #4
     movs r3, #0xb
     bl func_080A9204
-    bl func_0808FFA8
+    bl GetActivePrepMenuItemIndex
     strb r0, [r7]
-    bl func_0808DA04
+    bl GetPrepMainMenuInfoxMsg
     bl func_0808E598
     bl func_0808E5C8
     add sp, #8
@@ -2021,7 +1260,7 @@ func_0808E910: @ 0x0808E910
     cmp r0, #0
     beq .L0808E95A
     adds r0, r1, #0
-    bl func_0808DEF0
+    bl IsUnitInCurrentRoster
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808E95A
@@ -2053,14 +1292,14 @@ func_0808E910: @ 0x0808E910
 func_0808E980: @ 0x0808E980
     push {r4, r5, r6, lr}
     adds r5, r0, #0
-    bl func_0808FFA8
+    bl GetActivePrepMenuItemIndex
     adds r6, r0, #0
     adds r4, r5, #0
     adds r4, #0x35
     ldrb r0, [r4]
     cmp r0, r6
     beq .L0808E9A0
-    bl func_0808DA04
+    bl GetPrepMainMenuInfoxMsg
     adds r1, r5, #0
     bl func_0808E630
     strb r6, [r4]
@@ -2078,7 +1317,7 @@ func_0808E9A8: @ 0x0808E9A8
     ldr r5, .L0808EA20 @ =0x02010694
     adds r0, #0x2f
     ldrb r0, [r0]
-    bl func_0808DAA0
+    bl GetPrepOptionCount
     adds r3, r0, #0
     lsls r3, r3, #1
     adds r3, #2
@@ -2242,7 +1481,7 @@ func_0808EA80: @ 0x0808EA80
     adds r1, r6, #0
     adds r1, #0x2f
     ldrb r1, [r1]
-    bl func_0808DA70
+    bl PrepOptionCountToRealIndexByMask
     cmp r0, #3
     bne .L0808EB1E
     movs r2, #0x80
@@ -2278,7 +1517,7 @@ func_0808EA80: @ 0x0808EA80
     adds r1, r6, #0
     adds r1, #0x2f
     ldrb r1, [r1]
-    bl func_0808DA70
+    bl PrepOptionCountToRealIndexByMask
     lsls r0, r0, #2
     add r0, sp
     adds r0, #4
@@ -2341,7 +1580,7 @@ func_0808EA80: @ 0x0808EA80
     adds r0, r6, #0
     adds r0, #0x2f
     ldrb r0, [r0]
-    bl func_0808DAA0
+    bl GetPrepOptionCount
 .L0808EBE2:
     subs r0, #1
     strb r0, [r5]
@@ -2358,7 +1597,7 @@ func_0808EA80: @ 0x0808EA80
     adds r0, r6, #0
     adds r0, #0x2f
     ldrb r0, [r0]
-    bl func_0808DAA0
+    bl GetPrepOptionCount
     subs r0, #1
     cmp r4, r0
     bge .L0808EC14
@@ -2393,7 +1632,7 @@ func_0808EA80: @ 0x0808EA80
     adds r0, #0x2f
     ldrb r1, [r0]
     adds r0, r2, #0
-    bl func_0808DA70
+    bl PrepOptionCountToRealIndexByMask
     lsls r0, r0, #2
     add r0, sp
     adds r0, #4
@@ -2527,7 +1766,7 @@ func_0808ED34: @ 0x0808ED34
     bl func_080311E0
     b .L0808ED58
 .L0808ED4A:
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0808ED58
@@ -2588,7 +1827,7 @@ func_0808ED70: @ 0x0808ED70
     adds r1, r4, #0
     adds r1, #0x2f
     ldrb r1, [r1]
-    bl func_0808DA70
+    bl PrepOptionCountToRealIndexByMask
     adds r1, r4, #0
     bl func_080991DC
     b .L0808EDF8
@@ -2690,7 +1929,7 @@ func_0808EE78: @ 0x0808EE78
     thumb_func_start func_0808EE98
 func_0808EE98: @ 0x0808EE98
     push {lr}
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0808EEAC
@@ -2704,7 +1943,7 @@ func_0808EE98: @ 0x0808EE98
     thumb_func_start func_0808EEB0
 func_0808EEB0: @ 0x0808EEB0
     push {lr}
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0808EEC4
@@ -2734,7 +1973,7 @@ func_0808EEDC: @ 0x0808EEDC
     movs r1, #3
     bl Proc_Start
     bl func_0808E2A8
-    bl func_0808DC9C
+    bl ResetSioPidPool
     pop {r0}
     bx r0
     .align 2, 0
@@ -2777,7 +2016,7 @@ func_0808EEF8: @ 0x0808EEF8
     movs r0, #1
     b .L0808EF88
 .L0808EF34:
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0808EF86
@@ -2925,7 +2164,7 @@ func_0808F034: @ 0x0808F034
     ands r0, r1
     cmp r0, #0
     bne .L0808F09C
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0808F09C
@@ -4015,7 +3254,7 @@ func_0808F904: @ 0x0808F904
     push {r7}
     sub sp, #4
     adds r7, r0, #0
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0808F988
@@ -4109,7 +3348,7 @@ func_0808F9B0: @ 0x0808F9B0
     strb r0, [r1]
     strh r0, [r5, #0x34]
     bl ForceSyncUnitSpriteSheet
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     asrs r1, r0, #0x18
     cmp r1, #0
@@ -4196,8 +3435,8 @@ func_0808FA5C: @ 0x0808FA5C
     bx r0
     func_end func_0808FA5C
 
-    thumb_func_start func_0808FA68
-func_0808FA68: @ 0x0808FA68
+    thumb_func_start PrepSpecialChar_BlinkButtonStart
+PrepSpecialChar_BlinkButtonStart: @ 0x0808FA68
     push {lr}
     ldr r0, .L0808FA80 @ =0x08CC4134
     bl Proc_Find
@@ -4212,7 +3451,7 @@ func_0808FA68: @ 0x0808FA68
     bx r0
     .align 2, 0
 .L0808FA80: .4byte 0x08CC4134
-    func_end func_0808FA68
+    func_end PrepSpecialChar_BlinkButtonStart
 
     thumb_func_start func_0808FA84
 func_0808FA84: @ 0x0808FA84
@@ -4907,8 +4146,8 @@ func_0808FF68: @ 0x0808FF68
     bx r0
     func_end func_0808FF68
 
-    thumb_func_start func_0808FFA8
-func_0808FFA8: @ 0x0808FFA8
+    thumb_func_start GetActivePrepMenuItemIndex
+GetActivePrepMenuItemIndex: @ 0x0808FFA8
     push {r4, r5, lr}
     movs r4, #0
     ldr r0, .L0808FFD8 @ =0x08CC416C
@@ -4948,7 +4187,7 @@ func_0808FFA8: @ 0x0808FFA8
     pop {r4, r5}
     pop {r1}
     bx r1
-    func_end func_0808FFA8
+    func_end GetActivePrepMenuItemIndex
 
     thumb_func_start func_0808FFF0
 func_0808FFF0: @ 0x0808FFF0
@@ -6856,7 +6095,7 @@ func_08090DEC: @ 0x08090DEC
     adds r6, r3, #0
     cmp r4, r5
     beq .L08090E88
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08090E88
@@ -6936,7 +6175,7 @@ func_08090E90: @ 0x08090E90
     adds r4, r0, #0
     adds r5, r1, #0
     adds r6, r2, #0
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08090EDE
@@ -6980,7 +6219,7 @@ func_08090EE8: @ 0x08090EE8
     push {r4, r5, lr}
     adds r4, r0, #0
     adds r5, r1, #0
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08090F26
@@ -7748,7 +6987,7 @@ func_080913FC: @ 0x080913FC
     bl UnpackUiWindowFrameGraphics
     bl ApplySystemObjectsGraphics
     bl func_0808E32C
-    bl func_0808DD58
+    bl PrepGetLatestCharId
     bl func_0808E36C
     mov r1, r8
     adds r1, #0x29
@@ -7978,7 +7217,7 @@ func_080913FC: @ 0x080913FC
     bl func_080A89C8
     mov r4, sb
     ldrb r0, [r4]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r0, #0
     ldr r0, .L08091810 @ =0x00000503
     str r0, [sp]
@@ -7999,7 +7238,7 @@ func_080913FC: @ 0x080913FC
     bl func_080904A4
     mov r0, r8
     ldrh r4, [r0, #0x32]
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     movs r1, #3
     bl __divsi3
@@ -8131,10 +7370,10 @@ func_08091824: @ 0x08091824
     push {lr}
     adds r0, #0x29
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     ldr r0, [r0]
     ldrb r0, [r0, #4]
-    bl func_0808DD68
+    bl PrepSetLatestCharId
     bl EndAllParallelWorkers
     bl func_080A9580
     bl func_080A8AF4
@@ -8359,7 +7598,7 @@ func_080919C8: @ 0x080919C8
     adds r7, r6, #0
     adds r7, #0x29
     ldrb r0, [r7]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r0, #0
     ldr r0, .L08091AC8 @ =0x00000503
     str r0, [sp]
@@ -8370,7 +7609,7 @@ func_080919C8: @ 0x080919C8
     ldr r5, .L08091ACC @ =0x02012A20
     ldr r4, .L08091AD0 @ =0x02022EA4
     ldrb r0, [r7]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r2, r0, #0
     adds r0, r5, #0
     adds r1, r4, #0
@@ -8478,7 +7717,7 @@ func_08091AD8: @ 0x08091AD8
     beq .L08091B36
     ldrb r4, [r6]
     adds r4, #3
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r4, r0
     bge .L08091B36
     ldrb r0, [r6]
@@ -8512,7 +7751,7 @@ func_08091AD8: @ 0x08091AD8
     cmp r0, #1
     bhi .L08091B7C
     adds r4, #1
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r4, r0
     bge .L08091B7C
     ldrb r0, [r6]
@@ -8526,7 +7765,7 @@ func_08091AD8: @ 0x08091AD8
     bl __udivsi3
     lsls r0, r0, #0x18
     lsrs r4, r0, #0x14
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     movs r1, #3
     bl __divsi3
@@ -8627,7 +7866,7 @@ func_08091C48: @ 0x08091C48
     bl __udivsi3
     lsls r0, r0, #0x18
     lsrs r7, r0, #0x14
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     movs r1, #3
     bl __divsi3
@@ -8678,7 +7917,7 @@ func_08091C48: @ 0x08091C48
     bl func_080A89C8
 .L08091CC8:
     ldrh r4, [r6, #0x32]
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     movs r1, #3
     bl __divsi3
@@ -8735,7 +7974,7 @@ func_08091C48: @ 0x08091C48
     bl func_080A89C8
 .L08091D44:
     ldrh r4, [r6, #0x32]
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     movs r1, #3
     bl __divsi3
@@ -8765,7 +8004,7 @@ func_08091D70: @ 0x08091D70
     adds r0, r4, #0
     adds r0, #0x29
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r4, #0
     bl StartStatScreen
     adds r0, r4, #0
@@ -8835,7 +8074,7 @@ func_08091DBC: @ 0x08091DBC
     lsrs r0, r0, #0x18
     cmp r0, #1
     bhi .L08091E22
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     cmp r7, r0
     bge .L08091E22
@@ -8912,7 +8151,7 @@ func_08091DBC: @ 0x08091DBC
     adds r7, r6, #0
     adds r7, #0x29
     ldrb r0, [r7]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r0, #0
     ldr r0, .L08091EF8 @ =0x00000503
     str r0, [sp]
@@ -8923,7 +8162,7 @@ func_08091DBC: @ 0x08091DBC
     ldr r4, .L08091EFC @ =0x02012A20
     ldr r5, .L08091F00 @ =0x02022EA4
     ldrb r0, [r7]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r2, r0, #0
     adds r0, r4, #0
     adds r1, r5, #0
@@ -8966,7 +8205,7 @@ func_08091F04: @ 0x08091F04
     adds r7, #8
     adds r0, r7, #0
     bl ClearText
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     movs r5, #0
     cmp r0, #1
     bgt .L08091F3C
@@ -8979,7 +8218,7 @@ func_08091F04: @ 0x08091F04
     movs r1, #0
     adds r2, r5, #0
     bl Text_InsertDrawString
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     movs r5, #0
     cmp r0, #1
     bgt .L08091F5A
@@ -9024,7 +8263,7 @@ func_08091F04: @ 0x08091F04
     bl GetUnitItemCount
     cmp r0, #0
     ble .L08091FBE
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08091FC0
@@ -9073,7 +8312,7 @@ func_08092010: @ 0x08092010
     adds r5, r0, #0
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     mov r8, r0
     adds r1, r5, #0
     adds r1, #0x31
@@ -9240,7 +8479,7 @@ func_0809218C: @ 0x0809218C
     ldr r5, .L080921E0 @ =0x02022EC4
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r2, r0, #0
     adds r0, r4, #0
     adds r1, r5, #0
@@ -9281,7 +8520,7 @@ func_080921E8: @ 0x080921E8
     adds r4, r0, #0
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r5, r0, #0
     adds r0, r4, #0
     movs r1, #0
@@ -9368,7 +8607,7 @@ func_08092220: @ 0x08092220
     .4byte .L08092324 @ case 4
     .4byte .L0809233C @ case 5
 .L080922A8:
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r0, #1
     bgt .L080922B2
     b .L080923E4
@@ -9378,7 +8617,7 @@ func_08092220: @ 0x08092220
     bl Proc_Goto
     b .L080923BC
 .L080922BC:
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r0, #1
     bgt .L080922C6
     b .L080923E4
@@ -9391,7 +8630,7 @@ func_08092220: @ 0x08092220
     adds r0, r5, #0
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     bl func_080912EC
     lsls r0, r0, #0x18
     cmp r0, #0
@@ -9413,11 +8652,11 @@ func_08092220: @ 0x08092220
     adds r0, r5, #0
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     bl GetUnitItemCount
     cmp r0, #0
     ble .L080923E4
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L080923E4
@@ -9438,14 +8677,14 @@ func_08092220: @ 0x08092220
     bl Proc_Goto
     b .L080923BC
 .L0809233C:
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809236C
     adds r0, r5, #0
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     ldr r0, [r0, #0xc]
     movs r1, #8
     ands r0, r1
@@ -9470,14 +8709,14 @@ func_08092220: @ 0x08092220
     adds r6, r5, #0
     adds r6, #0x2a
     ldrb r0, [r6]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     bl func_08092F08
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L080923E4
     ldr r4, .L080923D4 @ =0x02022EC4
     ldrb r0, [r6]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r2, r0, #0
     adds r0, r5, #0
     adds r1, r4, #0
@@ -9485,7 +8724,7 @@ func_08092220: @ 0x08092220
     ldr r5, .L080923D8 @ =0x02012A20
     subs r4, #0x20
     ldrb r0, [r6]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r2, r0, #0
     adds r0, r5, #0
     adds r1, r4, #0
@@ -9733,7 +8972,7 @@ func_08092578: @ 0x08092578
     adds r0, r6, #0
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r2, r0, #0
     adds r0, r4, #0
     adds r1, r5, #0
@@ -9743,7 +8982,7 @@ func_08092578: @ 0x08092578
     adds r5, #0x1a
     adds r6, #0x29
     ldrb r0, [r6]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r2, r0, #0
     adds r0, r4, #0
     adds r1, r5, #0
@@ -9826,7 +9065,7 @@ func_080925D0: @ 0x080925D0
     adds r4, r6, #0
     adds r4, #0x2a
     ldrb r0, [r4]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r0, #0
     ldr r0, .L080926EC @ =0x00000503
     str r0, [sp]
@@ -9835,7 +9074,7 @@ func_080925D0: @ 0x080925D0
     movs r3, #0x4e
     bl func_080928EC
     ldrb r0, [r7]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r0, #0
     ldr r0, .L080926F0 @ =0x00000502
     str r0, [sp]
@@ -9926,13 +9165,13 @@ func_08092708: @ 0x08092708
     adds r5, r6, #0
     adds r5, #0x29
     ldrb r0, [r5]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     bl GetUnitItemCount
     adds r7, r0, #0
     adds r4, r6, #0
     adds r4, #0x2a
     ldrb r0, [r4]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     bl GetUnitItemCount
     ldrb r5, [r5]
     ldrb r4, [r4]
@@ -10002,7 +9241,7 @@ func_08092708: @ 0x08092708
     adds r7, r6, #0
     adds r7, #0x29
     ldrb r0, [r7]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r0, #0
     ldr r0, .L08092850 @ =0x00000502
     str r0, [sp]
@@ -10013,7 +9252,7 @@ func_08092708: @ 0x08092708
     ldr r4, .L08092854 @ =0x02012A48
     ldr r5, .L08092858 @ =0x02022EBE
     ldrb r0, [r7]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r2, r0, #0
     adds r0, r4, #0
     adds r1, r5, #0
@@ -10024,7 +9263,7 @@ func_08092708: @ 0x08092708
     adds r0, r6, #0
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r2, r0, #0
     adds r0, r4, #0
     adds r1, r5, #0
@@ -10054,12 +9293,12 @@ func_0809285C: @ 0x0809285C
     adds r0, r4, #0
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r5, r0, #0
     adds r0, r4, #0
     adds r0, #0x29
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r0, #0
     adds r0, r5, #0
     adds r2, r4, #0
@@ -10075,7 +9314,7 @@ func_0809288C: @ 0x0809288C
     adds r4, r0, #0
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r4, #0
     bl func_080958B0
     pop {r4}
@@ -10089,7 +9328,7 @@ func_080928A4: @ 0x080928A4
     adds r4, r0, #0
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r4, #0
     bl func_0809746C
     pop {r4}
@@ -10103,7 +9342,7 @@ func_080928BC: @ 0x080928BC
     adds r4, r0, #0
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r4, #0
     bl func_08098F70
     pop {r4}
@@ -10117,7 +9356,7 @@ func_080928D4: @ 0x080928D4
     adds r4, r0, #0
     adds r0, #0x2a
     ldrb r0, [r0]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r4, #0
     bl func_08098588
     pop {r4}
@@ -10388,7 +9627,7 @@ func_08092AE4: @ 0x08092AE4
     lsls r0, r0, #0x18
     lsrs r4, r0, #0x14
     adds r6, r4, #0
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     movs r1, #3
     bl __divsi3
@@ -10427,7 +9666,7 @@ func_08092AE4: @ 0x08092AE4
     movs r0, #2
     bl SetBgOffset
     ldrh r4, [r5, #0x32]
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     movs r1, #3
     bl __divsi3
@@ -10482,7 +9721,7 @@ func_08092B6C: @ 0x08092B6C
 .L08092BAC:
     ldr r4, [sp]
     add r4, r8
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r4, r0
     bge .L08092C08
     mov r0, r8
@@ -10497,7 +9736,7 @@ func_08092B6C: @ 0x08092B6C
     cmp r1, #0
     bne .L08092BF8
     adds r0, r4, #0
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r4, r0, #0
     adds r0, r6, #0
     movs r1, #0
@@ -10595,7 +9834,7 @@ func_08092C44: @ 0x08092C44
     movs r0, #0xff
     ands r4, r0
     adds r0, r6, #0
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r3, r0, #0
     movs r0, #0
     adds r1, r5, #0
@@ -10604,7 +9843,7 @@ func_08092C44: @ 0x08092C44
 .L08092CA2:
     adds r6, #1
 .L08092CA4:
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r6, r0
     blt .L08092C4C
     bl func_08025518
@@ -10975,20 +10214,20 @@ func_08092F50: @ 0x08092F50
 .L08092F70:
     mov r0, r8
     adds r4, r0, r7
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r4, r0
     bge .L08092FEA
     adds r0, r4, #0
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r5, r0, #0
     movs r6, #0
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L08092FA2
     ldr r0, [r5]
     ldrb r0, [r0, #4]
-    bl func_0808DD78
+    bl IsCharacterForceDeployed
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08092FA2
@@ -11095,7 +10334,7 @@ func_0809303C: @ 0x0809303C
     adds r4, #0x70
     adds r5, #0x18
     adds r0, r6, #0
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r3, r0, #0
     movs r0, #0
     adds r1, r4, #0
@@ -11104,7 +10343,7 @@ func_0809303C: @ 0x0809303C
 .L08093076:
     adds r6, #1
 .L08093078:
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     cmp r6, r0
     blt .L08093046
     movs r0, #0xf
@@ -11221,7 +10460,7 @@ func_0809303C: @ 0x0809303C
     ands r0, r1
     cmp r0, #0
     bne .L08093196
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08093188
@@ -11308,7 +10547,7 @@ func_08093208: @ 0x08093208
     movs r0, #0xc0
     lsls r0, r0, #7
     movs r1, #0xf
-    bl func_0808DAC4
+    bl PutPrepMenuUiImg
     ldr r0, .L08093240 @ =gBg1Tm
     ldr r1, .L08093244 @ =0x08406FD0
     movs r2, #0xf3
@@ -11335,7 +10574,7 @@ func_08093250: @ 0x08093250
     bl func_080A91AC
     adds r0, r4, #0
     bl func_080A91D0
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L08093284
@@ -11494,7 +10733,7 @@ func_080932F4: @ 0x080932F4
 func_080933B4: @ 0x080933B4
     push {lr}
     ldrh r0, [r0, #0x2e]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     bl func_080932F4
     pop {r0}
     bx r0
@@ -11744,7 +10983,7 @@ func_080935A4: @ 0x080935A4
     str r0, [r2, #0xc]
     ldr r0, [r2]
     ldrb r0, [r0, #4]
-    bl func_0808DCB0
+    bl RegisterSioPid
     ldr r0, .L080935F0 @ =gPlaySt
     adds r0, #0x41
     ldrb r0, [r0]
@@ -11790,7 +11029,7 @@ func_08093618: @ 0x08093618
     adds r4, r1, #0
     ldr r0, [r4]
     ldrb r0, [r0, #4]
-    bl func_0808DD78
+    bl IsCharacterForceDeployed
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L08093670
@@ -11805,7 +11044,7 @@ func_08093618: @ 0x08093618
     str r0, [r4, #0xc]
     ldr r0, [r4]
     ldrb r0, [r0, #4]
-    bl func_0808DCD8
+    bl RemoveSioPid
     ldr r0, .L08093668 @ =gPlaySt
     adds r0, #0x41
     ldrb r0, [r0]
@@ -11849,7 +11088,7 @@ func_08093690: @ 0x08093690
     push {r4, r5, lr}
     adds r4, r0, #0
     ldrh r0, [r4, #0x2e]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r5, r0, #0
     ldr r1, [r5, #0xc]
     movs r0, #0x80
@@ -11881,7 +11120,7 @@ func_08093690: @ 0x08093690
     ands r1, r0
     cmp r1, #0
     beq .L0809371A
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08093710
@@ -11933,7 +11172,7 @@ func_08093690: @ 0x08093690
 func_08093734: @ 0x08093734
     push {r4, r5, r6, lr}
     sub sp, #8
-    bl func_0803DA14
+    bl CheckInLinkArena
     lsls r0, r0, #0x18
     asrs r6, r0, #0x18
     cmp r6, #0
@@ -11987,7 +11226,7 @@ func_08093794: @ 0x08093794
     ble .L080937BE
 .L080937A8:
     adds r5, r1, #5
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     asrs r0, r0, #1
     cmp r5, r0
@@ -12019,7 +11258,7 @@ func_080937CC: @ 0x080937CC
     lsrs r4, r0, #1
     ldrh r0, [r5, #0x30]
     lsrs r6, r0, #4
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     asrs r1, r0, #1
     cmp r4, r6
@@ -12057,7 +11296,7 @@ func_08093814: @ 0x08093814
     movs r5, #0
     ldrh r0, [r0, #0x30]
     lsrs r4, r0, #4
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     asrs r1, r0, #1
     cmp r4, #0
@@ -12082,7 +11321,7 @@ func_08093840: @ 0x08093840
     push {r4, lr}
     adds r4, r0, #0
     bl func_0808E32C
-    bl func_0808DD58
+    bl PrepGetLatestCharId
     bl func_0808E36C
     movs r1, #0
     strh r0, [r4, #0x2e]
@@ -12264,7 +11503,7 @@ func_08093880: @ 0x08093880
     movs r1, #0x20
     bl func_080904A4
     ldrh r4, [r5, #0x30]
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     adds r2, r0, #0
     subs r2, #1
     lsrs r0, r2, #0x1f
@@ -12286,10 +11525,10 @@ func_08093880: @ 0x08093880
     adds r2, r5, #0
     bl StartHelpPromptSprite
     ldrh r0, [r5, #0x2e]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     bl func_080933C4
     ldrh r0, [r5, #0x2e]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     bl func_080932F4
     bl func_08093734
     movs r4, #0
@@ -12502,7 +11741,7 @@ func_08093AA0: @ 0x08093AA0
     cmp r0, #0
     bne .L08093BF2
     ldrh r4, [r5, #0x2e]
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     cmp r4, r0
     bge .L08093BF2
@@ -12526,7 +11765,7 @@ func_08093AA0: @ 0x08093AA0
     beq .L08093C20
     ldrh r4, [r5, #0x2e]
     adds r4, #2
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     subs r0, #1
     cmp r4, r0
     bgt .L08093C20
@@ -12541,7 +11780,7 @@ func_08093AA0: @ 0x08093AA0
     b .L08093D4C
 .L08093C2A:
     ldrh r0, [r5, #0x2e]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     bl func_080933C4
     ldr r0, .L08093C98 @ =func_080933B4
     movs r1, #1
@@ -12664,7 +11903,7 @@ func_08093AA0: @ 0x08093AA0
     movs r1, #0
     bl SetBgOffset
     ldrh r4, [r5, #0x30]
-    bl func_0808DD38
+    bl PrepGetUnitAmount
     adds r2, r0, #0
     subs r2, #1
     lsrs r0, r2, #0x1f
@@ -12864,10 +12103,10 @@ func_08093E8C: @ 0x08093E8C
     adds r1, #0x2b
     strb r2, [r1]
     ldrh r0, [r0, #0x2e]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     ldr r0, [r0]
     ldrb r0, [r0, #4]
-    bl func_0808DD68
+    bl PrepSetLatestCharId
     bl func_0808E46C
     pop {r0}
     bx r0
@@ -12896,10 +12135,10 @@ func_08093ED8: @ 0x08093ED8
     push {r4, lr}
     adds r4, r0, #0
     ldrh r0, [r4, #0x2e]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     ldr r0, [r0]
     ldrb r0, [r0, #4]
-    bl func_0808DD68
+    bl PrepSetLatestCharId
     adds r0, r4, #0
     bl func_0808AB0C
     pop {r4}
@@ -12995,7 +12234,7 @@ func_08093F84: @ 0x08093F84
     movs r0, #0x11
     bl SetStatScreenExcludedUnitFlags
     ldrh r0, [r4, #0x2e]
-    bl func_0808DD18
+    bl GetUnitFromPrepList
     adds r1, r4, #0
     bl StartStatScreen
     pop {r4}

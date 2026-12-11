@@ -862,7 +862,44 @@ gStatScreenEquipmentLabelsInfo:
 
     .section ".rodata_1_6", "a"
 
-    .incbin "baserom.gba", 0x404BBC, 0x418E44 - 0x404BBC
+    .incbin "baserom.gba", 0x404BBC, 0x406528 - 0x404BBC
+
+    .global Img_PrepWindow
+Img_PrepWindow:
+    .incbin "baserom.gba", 0x406528, 0x406D50 - 0x406528
+
+    .global Pal_08406D50
+Pal_08406D50:
+    .incbin "baserom.gba", 0x406D50, 0x406DF0 - 0x406D50
+
+    .global Pal_08406DF0
+Pal_08406DF0:
+    .incbin "baserom.gba", 0x406DF0, 0x406E90 - 0x406DF0
+
+    .global Pal_08406E90
+Pal_08406E90:
+    .incbin "baserom.gba", 0x406E90, 0x406F30 - 0x406E90
+
+    .global Pal_08406F30
+Pal_08406F30:
+    .incbin "baserom.gba", 0x406F30, 0x407354 - 0x406F30
+
+    .global TSA_08407354
+TSA_08407354:
+    .incbin "baserom.gba", 0x407354, 0x40736C - 0x407354
+
+    .global TSA_0840736C
+TSA_0840736C:
+    .incbin "baserom.gba", 0x40736C, 0x4073AC - 0x40736C
+
+    .global TSA_084073AC
+TSA_084073AC:
+    .incbin "baserom.gba", 0x4073AC, 0x40F374 - 0x4073AC
+
+
+    .section ".rodata_1_7", "a"
+
+    .incbin "baserom.gba", 0x40F384, 0x418E44 - 0x40F384
 
     .global Img_MuralBackground
 Img_MuralBackground:
