@@ -571,7 +571,7 @@ void PrepItemUseBooster_OnEnd(struct ProcPrepItemUseBooster * proc);
 // sub_8099B2C
 // sub_8099B50
 // StartFortuneSubMenu
-// sub_8099BB0
+// func_080991F8
 // GetChapterDivinationTextIdHectorStory
 // GetChapterDivinationTextIdBeginning
 // sub_8099C44

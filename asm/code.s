@@ -1,200 +1,5 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_0808DF20
-func_0808DF20: @ 0x0808DF20
-    push {r4, r5, r6, lr}
-    sub sp, #4
-    movs r6, #0
-    adds r1, r0, #0
-    adds r1, #0x2f
-    strb r6, [r1]
-    ldr r2, .L0808DF50 @ =gPlaySt
-    movs r0, #0x80
-    ldrb r3, [r2, #0x14]
-    ands r0, r3
-    cmp r0, #0
-    bne .L0808DF8C
-    ldrb r2, [r2, #0x1b]
-    cmp r2, #1
-    bne .L0808DF5C
-    ldr r1, .L0808DF54 @ =PrepScreenMenu_OnSupport
-    ldr r3, .L0808DF58 @ =0x00001146
-    str r6, [sp]
-    movs r0, #4
-    movs r2, #1
-    bl func_0808FEC0
-    b .L0808DF8C
-    .align 2, 0
-.L0808DF50: .4byte gPlaySt
-.L0808DF54: .4byte PrepScreenMenu_OnSupport
-.L0808DF58: .4byte 0x00001146
-.L0808DF5C:
-    movs r4, #0
-    adds r5, r1, #0
-.L0808DF60:
-    adds r0, r4, #0
-    bl func_080991F8
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808DF76
-    movs r0, #1
-    lsls r0, r4
-    ldrb r1, [r5]
-    orrs r0, r1
-    strb r0, [r5]
-.L0808DF76:
-    adds r4, #1
-    cmp r4, #3
-    ble .L0808DF60
-    ldr r1, .L0808DF94 @ =PrepScreenMenu_OnSupport
-    ldr r3, .L0808DF98 @ =0x00001146
-    movs r0, #0
-    str r0, [sp]
-    movs r0, #4
-    adds r2, r6, #0
-    bl func_0808FEC0
-.L0808DF8C:
-    add sp, #4
-    pop {r4, r5, r6}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808DF94: .4byte PrepScreenMenu_OnSupport
-.L0808DF98: .4byte 0x00001146
-    func_end func_0808DF20
-
-    thumb_func_start func_0808DF9C
-func_0808DF9C: @ 0x0808DF9C
-    push {r4, r5, lr}
-    sub sp, #4
-    adds r5, r0, #0
-    bl func_0808FE48
-    bl CheckInLinkArena
-    lsls r0, r0, #0x18
-    asrs r4, r0, #0x18
-    cmp r4, #0
-    bne .L0808E048
-    ldr r1, .L0808DFF0 @ =PrepScreenMenu_OnPickUnits
-    ldr r3, .L0808DFF4 @ =0x0000113D
-    str r4, [sp]
-    movs r0, #0
-    movs r2, #0
-    bl func_0808FEC0
-    ldr r1, .L0808DFF8 @ =PrepScreenMenu_OnItems
-    ldr r3, .L0808DFFC @ =0x0000113E
-    str r4, [sp]
-    movs r0, #1
-    movs r2, #0
-    bl func_0808FEC0
-    adds r0, r5, #0
-    bl func_0808DF20
-    bl CanPrepScreenCheckMap
-    lsls r0, r0, #0x18
-    asrs r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808E008
-    ldr r1, .L0808E000 @ =PrepScreenMenu_OnCheckMap
-    ldr r3, .L0808E004 @ =0x00001141
-    str r4, [sp]
-    movs r0, #7
-    movs r2, #0
-    bl func_0808FEC0
-    b .L0808E016
-    .align 2, 0
-.L0808DFF0: .4byte PrepScreenMenu_OnPickUnits
-.L0808DFF4: .4byte 0x0000113D
-.L0808DFF8: .4byte PrepScreenMenu_OnItems
-.L0808DFFC: .4byte 0x0000113E
-.L0808E000: .4byte PrepScreenMenu_OnCheckMap
-.L0808E004: .4byte 0x00001141
-.L0808E008:
-    ldr r1, .L0808E038 @ =PrepScreenMenu_OnCheckMap
-    ldr r3, .L0808E03C @ =0x00001141
-    str r0, [sp]
-    movs r0, #7
-    movs r2, #1
-    bl func_0808FEC0
-.L0808E016:
-    ldr r1, .L0808E040 @ =gPlaySt
-    movs r0, #0x80
-    ldrb r1, [r1, #0x14]
-    ands r0, r1
-    lsls r0, r0, #0x18
-    lsrs r0, r0, #0x18
-    cmp r0, #0
-    bne .L0808E074
-    ldr r1, .L0808E044 @ =PrepScreenMenu_OnSave
-    movs r3, #0x8a
-    lsls r3, r3, #5
-    str r0, [sp]
-    movs r0, #2
-    movs r2, #0
-    bl func_0808FEC0
-    b .L0808E074
-    .align 2, 0
-.L0808E038: .4byte PrepScreenMenu_OnCheckMap
-.L0808E03C: .4byte 0x00001141
-.L0808E040: .4byte gPlaySt
-.L0808E044: .4byte PrepScreenMenu_OnSave
-.L0808E048:
-    ldr r1, .L0808E0B4 @ =PrepScreenMenu_OnPickUnits
-    ldr r3, .L0808E0B8 @ =0x0000113D
-    movs r4, #0
-    str r4, [sp]
-    movs r0, #0
-    movs r2, #0
-    bl func_0808FEC0
-    ldr r1, .L0808E0BC @ =PrepScreenMenu_OnItems
-    ldr r3, .L0808E0C0 @ =0x0000113E
-    str r4, [sp]
-    movs r0, #1
-    movs r2, #0
-    bl func_0808FEC0
-    ldr r1, .L0808E0C4 @ =PrepScreenMenu_808DC3C
-    ldr r3, .L0808E0C8 @ =0x00001152
-    str r4, [sp]
-    movs r0, #3
-    movs r2, #0
-    bl func_0808FEC0
-.L0808E074:
-    ldr r0, .L0808E0CC @ =PrepScreenMenu_OnBPress
-    bl func_0808FE6C
-    ldr r0, .L0808E0D0 @ =PrepScreenMenu_OnStartPress
-    bl func_0808FE88
-    ldr r0, .L0808E0D4 @ =gBg0Tm
-    movs r1, #0xc
-    movs r2, #0x13
-    movs r3, #0
-    bl TmFillRect_thm
-    ldr r0, .L0808E0D8 @ =gBg1Tm
-    movs r1, #0xc
-    movs r2, #0x13
-    movs r3, #0
-    bl TmFillRect_thm
-    movs r0, #1
-    movs r1, #4
-    bl func_0808FFF0
-    adds r0, r5, #0
-    adds r0, #0x2d
-    ldrb r0, [r0]
-    bl func_0808FF68
-    add sp, #4
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808E0B4: .4byte PrepScreenMenu_OnPickUnits
-.L0808E0B8: .4byte 0x0000113D
-.L0808E0BC: .4byte PrepScreenMenu_OnItems
-.L0808E0C0: .4byte 0x0000113E
-.L0808E0C4: .4byte PrepScreenMenu_808DC3C
-.L0808E0C8: .4byte 0x00001152
-.L0808E0CC: .4byte PrepScreenMenu_OnBPress
-.L0808E0D0: .4byte PrepScreenMenu_OnStartPress
-.L0808E0D4: .4byte gBg0Tm
-.L0808E0D8: .4byte gBg1Tm
-    func_end func_0808DF9C
-
     thumb_func_start func_0808E0DC
 func_0808E0DC: @ 0x0808E0DC
     push {r4, r5, lr}
@@ -1129,7 +934,7 @@ func_0808E6D4: @ 0x0808E6D4
     movs r2, #0
     bl SetBgOffset
     adds r0, r6, #0
-    bl func_0808DF9C
+    bl InitPrepScreenMainMenu
     movs r0, #0xf
     bl EnableBgSync
     adds r2, r4, #0
@@ -1540,7 +1345,7 @@ func_0808EA80: @ 0x0808EA80
     bl TmApplyCompressedTsa
     movs r0, #1
     movs r1, #4
-    bl func_0808FFF0
+    bl DrawPrepScreenMenuFrameAt
     ldr r0, .L0808EBAC @ =gPlaySt
     adds r0, #0x41
     ldrb r0, [r0]
@@ -3952,8 +3757,8 @@ func_0808FE34: @ 0x0808FE34
     bx r0
     func_end func_0808FE34
 
-    thumb_func_start func_0808FE48
-func_0808FE48: @ 0x0808FE48
+    thumb_func_start StartPrepScreenMenu
+StartPrepScreenMenu: @ 0x0808FE48
     push {r4, r5, lr}
     adds r5, r0, #0
     ldr r4, .L0808FE68 @ =0x08CC416C
@@ -3968,10 +3773,10 @@ func_0808FE48: @ 0x0808FE48
     bx r0
     .align 2, 0
 .L0808FE68: .4byte 0x08CC416C
-    func_end func_0808FE48
+    func_end StartPrepScreenMenu
 
-    thumb_func_start func_0808FE6C
-func_0808FE6C: @ 0x0808FE6C
+    thumb_func_start SetPrepScreenMenuOnBPress
+SetPrepScreenMenuOnBPress: @ 0x0808FE6C
     push {r4, lr}
     adds r4, r0, #0
     ldr r0, .L0808FE84 @ =0x08CC416C
@@ -3985,10 +3790,10 @@ func_0808FE6C: @ 0x0808FE6C
     bx r0
     .align 2, 0
 .L0808FE84: .4byte 0x08CC416C
-    func_end func_0808FE6C
+    func_end SetPrepScreenMenuOnBPress
 
-    thumb_func_start func_0808FE88
-func_0808FE88: @ 0x0808FE88
+    thumb_func_start SetPrepScreenMenuOnStartPress
+SetPrepScreenMenuOnStartPress: @ 0x0808FE88
     push {r4, lr}
     adds r4, r0, #0
     ldr r0, .L0808FEA0 @ =0x08CC416C
@@ -4002,7 +3807,7 @@ func_0808FE88: @ 0x0808FE88
     bx r0
     .align 2, 0
 .L0808FEA0: .4byte 0x08CC416C
-    func_end func_0808FE88
+    func_end SetPrepScreenMenuOnStartPress
 
     thumb_func_start func_0808FEA4
 func_0808FEA4: @ 0x0808FEA4
@@ -4021,8 +3826,8 @@ func_0808FEA4: @ 0x0808FEA4
 .L0808FEBC: .4byte 0x08CC416C
     func_end func_0808FEA4
 
-    thumb_func_start func_0808FEC0
-func_0808FEC0: @ 0x0808FEC0
+    thumb_func_start SetPrepScreenMenuItem
+SetPrepScreenMenuItem: @ 0x0808FEC0
     push {r4, r5, r6, r7, lr}
     mov r7, sl
     mov r6, sb
@@ -4105,10 +3910,10 @@ func_0808FEC0: @ 0x0808FEC0
     bx r0
     .align 2, 0
 .L0808FF64: .4byte 0x08CC415C
-    func_end func_0808FEC0
+    func_end SetPrepScreenMenuItem
 
-    thumb_func_start func_0808FF68
-func_0808FF68: @ 0x0808FF68
+    thumb_func_start SetPrepScreenMenuSelectedItem
+SetPrepScreenMenuSelectedItem: @ 0x0808FF68
     push {r4, r5, lr}
     adds r5, r0, #0
     movs r4, #0
@@ -4144,7 +3949,7 @@ func_0808FF68: @ 0x0808FF68
     pop {r4, r5}
     pop {r0}
     bx r0
-    func_end func_0808FF68
+    func_end SetPrepScreenMenuSelectedItem
 
     thumb_func_start GetActivePrepMenuItemIndex
 GetActivePrepMenuItemIndex: @ 0x0808FFA8
@@ -4189,8 +3994,8 @@ GetActivePrepMenuItemIndex: @ 0x0808FFA8
     bx r1
     func_end GetActivePrepMenuItemIndex
 
-    thumb_func_start func_0808FFF0
-func_0808FFF0: @ 0x0808FFF0
+    thumb_func_start DrawPrepScreenMenuFrameAt
+DrawPrepScreenMenuFrameAt: @ 0x0808FFF0
     push {r4, r5, r6, r7, lr}
     mov r7, sb
     mov r6, r8
@@ -4273,7 +4078,7 @@ func_0808FFF0: @ 0x0808FFF0
     .align 2, 0
 .L08090094: .4byte 0x08CC416C
 .L08090098: .4byte gBg0Tm
-    func_end func_0808FFF0
+    func_end DrawPrepScreenMenuFrameAt
 
     thumb_func_start func_0809009C
 func_0809009C: @ 0x0809009C

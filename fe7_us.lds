@@ -143,6 +143,7 @@ SECTIONS
         asm/cgtext.o(.text);
         asm/unitlistscreen.o(.text);
         src/prepscreen.o(.text);
+        src/preputil_atmenuitem.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);

@@ -5174,14 +5174,14 @@ func_0803069C: @ 0x0803069C
     bl EndPlayerPhaseSideWindows
     bl HideMoveRangeGraphics
     adds r0, r4, #0
-    bl func_0808FE48
+    bl StartPrepScreenMenu
     ldr r1, .L08030744 @ =func_080303B4
     ldr r3, .L08030748 @ =0x0000114F
     ldr r0, .L0803074C @ =0x00000383
     str r0, [sp]
     movs r0, #1
     movs r2, #0
-    bl func_0808FEC0
+    bl SetPrepScreenMenuItem
     ldr r1, .L08030750 @ =func_080303C8
     ldr r3, .L08030754 @ =0x0000114E
     movs r0, #0xe1
@@ -5189,14 +5189,14 @@ func_0803069C: @ 0x0803069C
     str r0, [sp]
     movs r0, #2
     movs r2, #0
-    bl func_0808FEC0
+    bl SetPrepScreenMenuItem
     ldr r1, .L08030758 @ =func_08030480
     ldr r3, .L0803075C @ =0x0000114C
     ldr r0, .L08030760 @ =0x00000382
     str r0, [sp]
     movs r0, #8
     movs r2, #0
-    bl func_0808FEC0
+    bl SetPrepScreenMenuItem
     ldr r1, .L08030764 @ =gPlaySt
     movs r0, #0x80
     ldrb r1, [r1, #0x14]
@@ -5210,21 +5210,21 @@ func_0803069C: @ 0x0803069C
     str r0, [sp]
     movs r0, #9
     movs r2, #0
-    bl func_0808FEC0
+    bl SetPrepScreenMenuItem
 .L0803070E:
     adds r0, r4, #0
     bl func_08030674
     ldr r0, .L08030770 @ =func_08030410
-    bl func_0808FE6C
+    bl SetPrepScreenMenuOnBPress
     ldr r0, .L08030774 @ =func_08030400
-    bl func_0808FE88
+    bl SetPrepScreenMenuOnStartPress
     ldr r0, .L08030778 @ =func_08030688
     bl func_0808FEA4
     movs r0, #0xa
     movs r1, #2
-    bl func_0808FFF0
+    bl DrawPrepScreenMenuFrameAt
     ldr r0, [r4, #0x58]
-    bl func_0808FF68
+    bl SetPrepScreenMenuSelectedItem
     movs r0, #3
     bl EnableBgSync
     add sp, #4
