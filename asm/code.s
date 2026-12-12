@@ -1,36 +1,7 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_08091324
-func_08091324: @ 0x08091324
-    ldr r0, .L0809134C @ =0x04000006
-    ldrh r0, [r0]
-    adds r0, #1
-    lsls r0, r0, #0x10
-    lsrs r2, r0, #0x10
-    cmp r2, #0xa0
-    bls .L08091334
-    movs r2, #0
-.L08091334:
-    cmp r2, #0
-    bne .L0809133E
-    ldr r1, .L08091350 @ =0x04000012
-    movs r0, #0xf8
-    strh r0, [r1]
-.L0809133E:
-    cmp r2, #0x48
-    bne .L08091348
-    ldr r1, .L08091350 @ =0x04000012
-    movs r0, #0xfc
-    strh r0, [r1]
-.L08091348:
-    bx lr
-    .align 2, 0
-.L0809134C: .4byte 0x04000006
-.L08091350: .4byte 0x04000012
-    func_end func_08091324
-
-    thumb_func_start func_08091354
-func_08091354: @ 0x08091354
+    thumb_func_start PrepItemScreen_Init
+PrepItemScreen_Init: @ 0x08091354
     push {r4, lr}
     adds r4, r0, #0
     adds r2, r4, #0
@@ -57,10 +28,10 @@ func_08091354: @ 0x08091354
     pop {r4}
     pop {r0}
     bx r0
-    func_end func_08091354
+    func_end PrepItemScreen_Init
 
-    thumb_func_start func_0809138C
-func_0809138C: @ 0x0809138C
+    thumb_func_start PrepItemScreen_DrawFunds
+PrepItemScreen_DrawFunds: @ 0x0809138C
     push {r4, r5, lr}
     ldr r0, .L080913D0 @ =0x02012A90
     ldr r4, .L080913D4 @ =0x020230C6
@@ -91,10 +62,10 @@ func_0809138C: @ 0x0809138C
     .align 2, 0
 .L080913D0: .4byte 0x02012A90
 .L080913D4: .4byte 0x020230C6
-    func_end func_0809138C
+    func_end PrepItemScreen_DrawFunds
 
-    thumb_func_start func_080913D8
-func_080913D8: @ 0x080913D8
+    thumb_func_start PrepItemScreen_HideFunds
+PrepItemScreen_HideFunds: @ 0x080913D8
     push {lr}
     ldr r0, .L080913F8 @ =0x020230C6
     movs r1, #0xa
@@ -109,10 +80,10 @@ func_080913D8: @ 0x080913D8
     bx r0
     .align 2, 0
 .L080913F8: .4byte 0x020230C6
-    func_end func_080913D8
+    func_end PrepItemScreen_HideFunds
 
-    thumb_func_start func_080913FC
-func_080913FC: @ 0x080913FC
+    thumb_func_start PrepItemScreen_SetupGfx
+PrepItemScreen_SetupGfx: @ 0x080913FC
     push {r4, r5, r6, r7, lr}
     mov r7, sl
     mov r6, sb
@@ -472,7 +443,7 @@ func_080913FC: @ 0x080913FC
     ands r0, r1
     orrs r0, r5
     strh r0, [r7, #0x3c]
-    ldr r0, .L08091814 @ =func_08091324
+    ldr r0, .L08091814 @ =PrepItemScreen_OnHBlank
     bl SetOnHBlankA
     movs r1, #0xe0
     lsls r1, r1, #4
@@ -553,14 +524,14 @@ func_080913FC: @ 0x080913FC
 .L08091808: .4byte 0x0840E098
 .L0809180C: .4byte 0x06013E00
 .L08091810: .4byte 0x00000503
-.L08091814: .4byte func_08091324
+.L08091814: .4byte PrepItemScreen_OnHBlank
 .L08091818: .4byte 0x00001259
 .L0809181C: .4byte 0x0000125A
 .L08091820: .4byte 0x0000125B
-    func_end func_080913FC
+    func_end PrepItemScreen_SetupGfx
 
-    thumb_func_start func_08091824
-func_08091824: @ 0x08091824
+    thumb_func_start PrepItemScreen_OnEnd
+PrepItemScreen_OnEnd: @ 0x08091824
     push {lr}
     adds r0, #0x29
     ldrb r0, [r0]
@@ -583,7 +554,7 @@ func_08091824: @ 0x08091824
     bl SetOnHBlankA
     pop {r0}
     bx r0
-    func_end func_08091824
+    func_end PrepItemScreen_OnEnd
 
     thumb_func_start func_08091868
 func_08091868: @ 0x08091868
@@ -758,8 +729,8 @@ func_08091994: @ 0x08091994
 .L080919C4: .4byte 0x0840E3EC
     func_end func_08091994
 
-    thumb_func_start func_080919C8
-func_080919C8: @ 0x080919C8
+    thumb_func_start PrepItemScreen_Reinit
+PrepItemScreen_Reinit: @ 0x080919C8
     push {r4, r5, r6, r7, lr}
     sub sp, #4
     adds r6, r0, #0
@@ -851,7 +822,7 @@ func_080919C8: @ 0x080919C8
     ldr r0, .L08091AD4 @ =func_080918B4
     adds r1, r6, #0
     bl StartParallelWorker
-    bl func_0809138C
+    bl PrepItemScreen_DrawFunds
     movs r0, #7
     bl EnableBgSync
     add sp, #4
@@ -865,7 +836,7 @@ func_080919C8: @ 0x080919C8
 .L08091ACC: .4byte 0x02012A20
 .L08091AD0: .4byte 0x02022EA4
 .L08091AD4: .4byte func_080918B4
-    func_end func_080919C8
+    func_end PrepItemScreen_Reinit
 
     thumb_func_start func_08091AD8
 func_08091AD8: @ 0x08091AD8
@@ -1188,11 +1159,11 @@ func_08091C48: @ 0x08091C48
 .L08091D6C: .4byte 0x0000FFD8
     func_end func_08091C48
 
-    thumb_func_start func_08091D70
-func_08091D70: @ 0x08091D70
+    thumb_func_start PrepItemScreen_StartStatScreen
+PrepItemScreen_StartStatScreen: @ 0x08091D70
     push {r4, lr}
     adds r4, r0, #0
-    bl func_08091824
+    bl PrepItemScreen_OnEnd
     movs r0, #0x31
     bl SetStatScreenExcludedUnitFlags
     adds r0, r4, #0
@@ -1206,13 +1177,13 @@ func_08091D70: @ 0x08091D70
     pop {r4}
     pop {r0}
     bx r0
-    func_end func_08091D70
+    func_end PrepItemScreen_StartStatScreen
 
-    thumb_func_start func_08091D9C
-func_08091D9C: @ 0x08091D9C
+    thumb_func_start PrepItemScreen_ResumeFromStatScreen
+PrepItemScreen_ResumeFromStatScreen: @ 0x08091D9C
     push {r4, lr}
     adds r4, r0, #0
-    bl func_080913FC
+    bl PrepItemScreen_SetupGfx
     bl GetLatestUnitIndexInPrepListByUId
     adds r1, r4, #0
     adds r1, #0x29
@@ -1222,7 +1193,7 @@ func_08091D9C: @ 0x08091D9C
     pop {r4}
     pop {r0}
     bx r0
-    func_end func_08091D9C
+    func_end PrepItemScreen_ResumeFromStatScreen
 
     thumb_func_start func_08091DBC
 func_08091DBC: @ 0x08091DBC
@@ -2326,8 +2297,8 @@ func_080926F8: @ 0x080926F8
     bx r0
     func_end func_080926F8
 
-    thumb_func_start func_08092708
-func_08092708: @ 0x08092708
+    thumb_func_start PrepItemScreen_Loop_MainKeyHandler
+PrepItemScreen_Loop_MainKeyHandler: @ 0x08092708
     push {r4, r5, r6, r7, lr}
     sub sp, #4
     adds r6, r0, #0
@@ -2477,13 +2448,13 @@ func_08092708: @ 0x08092708
 .L08092850: .4byte 0x00000502
 .L08092854: .4byte 0x02012A48
 .L08092858: .4byte 0x02022EBE
-    func_end func_08092708
+    func_end PrepItemScreen_Loop_MainKeyHandler
 
-    thumb_func_start func_0809285C
-func_0809285C: @ 0x0809285C
+    thumb_func_start StartPrepItemTradeScreen
+StartPrepItemTradeScreen: @ 0x0809285C
     push {r4, r5, lr}
     adds r4, r0, #0
-    bl func_08091824
+    bl PrepItemScreen_OnEnd
     adds r0, r4, #0
     adds r0, #0x2a
     ldrb r0, [r0]
@@ -2500,7 +2471,7 @@ func_0809285C: @ 0x0809285C
     pop {r4, r5}
     pop {r0}
     bx r0
-    func_end func_0809285C
+    func_end StartPrepItemTradeScreen
 
     thumb_func_start func_0809288C
 func_0809288C: @ 0x0809288C
@@ -2530,8 +2501,8 @@ func_080928A4: @ 0x080928A4
     bx r0
     func_end func_080928A4
 
-    thumb_func_start func_080928BC
-func_080928BC: @ 0x080928BC
+    thumb_func_start StartPrepArmory
+StartPrepArmory: @ 0x080928BC
     push {r4, lr}
     adds r4, r0, #0
     adds r0, #0x2a
@@ -2542,7 +2513,7 @@ func_080928BC: @ 0x080928BC
     pop {r4}
     pop {r0}
     bx r0
-    func_end func_080928BC
+    func_end StartPrepArmory
 
     thumb_func_start func_080928D4
 func_080928D4: @ 0x080928D4
@@ -49023,8 +48994,8 @@ func_080A9594: @ 0x080A9594
 .L080A95B0: .4byte 0x08CE4AC8
     func_end func_080A9594
 
-    thumb_func_start func_080A95B4
-func_080A95B4: @ 0x080A95B4
+    thumb_func_start DisableAllGfx
+DisableAllGfx: @ 0x080A95B4
     ldr r2, .L080A95D4 @ =gDispIo
     movs r0, #2
     rsbs r0, r0, #0
@@ -49043,10 +49014,10 @@ func_080A95B4: @ 0x080A95B4
     bx lr
     .align 2, 0
 .L080A95D4: .4byte gDispIo
-    func_end func_080A95B4
+    func_end DisableAllGfx
 
-    thumb_func_start func_080A95D8
-func_080A95D8: @ 0x080A95D8
+    thumb_func_start EnableAllGfx
+EnableAllGfx: @ 0x080A95D8
     ldr r2, .L080A95F4 @ =gDispIo
     movs r0, #1
     ldrb r1, [r2, #1]
@@ -49063,7 +49034,7 @@ func_080A95D8: @ 0x080A95D8
     bx lr
     .align 2, 0
 .L080A95F4: .4byte gDispIo
-    func_end func_080A95D8
+    func_end EnableAllGfx
 
     thumb_func_start func_080A95F8
 func_080A95F8: @ 0x080A95F8

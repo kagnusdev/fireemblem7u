@@ -154,6 +154,7 @@ SECTIONS
         src/prep_sallycir.o(.text);
         src/prep_utils.o(.text);
         asm/prep_utils.o(.text);
+        src/prep_itemscreen.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -321,6 +322,7 @@ SECTIONS
         . = ALIGN(4); src/prep_bgscroll.o(.data);
         . = ALIGN(4); src/prep_sallycir.o(.data);
         . = ALIGN(4); src/prep_utils.o(.data);
+        . = ALIGN(4); src/prep_itemscreen.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_8);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 

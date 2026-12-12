@@ -398,8 +398,6 @@ gBgConfig_PrepScreen:
 
     .section ".data_1_8", "a"
 
-    .incbin "baserom.gba", 0xCC4430, 0xCC482C - 0xCC4430
-
     .global Sprite_08CC482C
 Sprite_08CC482C:
     .incbin "baserom.gba", 0xCC482C, 0xCC4840 - 0xCC482C

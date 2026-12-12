@@ -364,22 +364,22 @@ void PrepItemScreen_Reinit(struct PrepItemScreenProc * proc);
 // sub_809257C
 void PrepItemScreen_StartStatScreen(struct PrepItemScreenProc * proc);
 void PrepItemScreen_ResumeFromStatScreen(struct PrepItemScreenProc * proc);
-void sub_80926F0(struct PrepItemScreenProc * proc);
+void func_08091DBC(struct PrepItemScreenProc * proc);
 // sub_8092838
 // sub_8092920
-void sub_8092A1C(struct PrepItemScreenProc * proc);
-void sub_8092A9C(struct PrepItemScreenProc * proc);
-void sub_8092AF8(struct PrepItemScreenProc * proc);
-void sub_8092B30(struct PrepItemScreenProc * proc);
+void func_0809210C(struct PrepItemScreenProc * proc);
+void func_0809218C(struct PrepItemScreenProc * proc);
+void func_080921E8(struct PrepItemScreenProc * proc);
+void func_08092220(struct PrepItemScreenProc * proc);
 // sub_8092E84
-void sub_8092EDC(struct PrepItemScreenProc * proc);
-void sub_8093004(struct PrepItemScreenProc * proc);
+void func_080925D0(struct PrepItemScreenProc * proc);
+void func_080926F8(struct PrepItemScreenProc * proc);
 void PrepItemScreen_Loop_MainKeyHandler(struct PrepItemScreenProc * proc);
 void StartPrepItemTradeScreen(struct PrepItemScreenProc * proc);
-void sub_8093198(struct PrepItemScreenProc * proc);
-void sub_80931B0(struct PrepItemScreenProc * proc);
+void func_0809288C(struct PrepItemScreenProc * proc);
+void func_080928A4(struct PrepItemScreenProc * proc);
 void StartPrepArmory(struct PrepItemScreenProc * proc);
-void sub_80931E0(struct PrepItemScreenProc * proc);
+void func_080928D4(struct PrepItemScreenProc * proc);
 // UpdatePrepItemScreenFace
 // EndPrepItemScreenFace
 // StartPrepItemScreen
