@@ -880,7 +880,11 @@ Img_PrepScreenTitle:
 
     .global Pal_SysBrownBox
 Pal_SysBrownBox:
-    .incbin "baserom.gba", 0x40624C, 0x406528 - 0x40624C
+    .incbin "baserom.gba", 0x40624C, 0x4062AC - 0x40624C
+
+    .global SpriteAnim_084062AC
+SpriteAnim_084062AC:
+    .incbin "baserom.gba", 0x4062AC, 0x406528 - 0x4062AC
 
     .global Img_PrepWindow
 Img_PrepWindow:
