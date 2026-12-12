@@ -872,7 +872,15 @@ Img_08404BDC:
 
     .global Tsa_084050D8
 Tsa_084050D8:
-    .incbin "baserom.gba", 0x4050D8, 0x405EC4 - 0x4050D8
+    .incbin "baserom.gba", 0x4050D8, 0x405690 - 0x4050D8
+
+    .global Img_MenuScrollBar
+Img_MenuScrollBar:
+    .incbin "baserom.gba", 0x405690, 0x405734 - 0x405690
+
+    .global Pal_MenuScrollBar
+Pal_MenuScrollBar:
+    .incbin "baserom.gba", 0x405734, 0x405EC4 - 0x405734
 
     .global Img_PrepScreenTitle
 Img_PrepScreenTitle:

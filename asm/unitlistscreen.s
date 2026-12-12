@@ -850,22 +850,22 @@ func_08089220: @ 0x08089220
     subs r0, #0xa
     strb r1, [r0]
     adds r0, r4, #0
-    bl func_08090490
+    bl StartMenuScrollBar
     str r0, [r4, #0x34]
     movs r0, #0xe0
     movs r1, #0x40
-    bl func_080904A4
+    bl PutMenuScrollBarAt
     ldr r0, [r4, #0x2c]
     ldrh r1, [r0, #0x3e]
     ldr r0, .L08089278 @ =0x0200E668
     ldrb r2, [r0]
     movs r0, #0xa
     movs r3, #6
-    bl func_080904C4
+    bl UpdateMenuScrollBarConfig
     movs r0, #0xe4
     lsls r0, r0, #7
     movs r1, #1
-    bl func_080904F8
+    bl InitMenuScrollBarImg
     bl ForceSyncUnitSpriteSheet
     pop {r4}
     pop {r0}
@@ -963,7 +963,7 @@ func_0808927C: @ 0x0808927C
     ldrb r2, [r0]
     movs r0, #0xa
     movs r3, #6
-    bl func_080904C4
+    bl UpdateMenuScrollBarConfig
     ldr r4, [r6, #0x2c]
     adds r0, r4, #0
     adds r0, #0x29

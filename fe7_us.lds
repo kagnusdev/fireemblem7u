@@ -149,6 +149,7 @@ SECTIONS
         asm/prep_atmenu.o(.text);
         src/prepscreenfx.o(.text);
         src/prep_menu.o(.text);
+        src/prep_menuscroll.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -312,6 +313,7 @@ SECTIONS
         . = ALIGN(4); src/prep_atmenu.o(.data);
         . = ALIGN(4); src/prepscreenfx.o(.data);
         . = ALIGN(4); src/prep_menu.o(.data);
+        . = ALIGN(4); src/prep_menuscroll.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_8);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
