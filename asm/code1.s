@@ -5219,7 +5219,7 @@ func_0803069C: @ 0x0803069C
     ldr r0, .L08030774 @ =func_08030400
     bl SetPrepScreenMenuOnStartPress
     ldr r0, .L08030778 @ =func_08030688
-    bl func_0808FEA4
+    bl SetPrepScreenMenuOnEnd
     movs r0, #0xa
     movs r1, #2
     bl DrawPrepScreenMenuFrameAt

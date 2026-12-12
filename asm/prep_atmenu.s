@@ -110,7 +110,7 @@ func_0808EA2C: @ 0x0808EA2C
 AtMenu_SetupCtrlUI: @ 0x0808EA58
     push {r4, lr}
     adds r4, r0, #0
-    bl func_08090164
+    bl ShowPrepScreenMenuFrozenHand
     adds r0, r4, #0
     bl func_0808E9A8
     adds r4, #0x2e
@@ -121,7 +121,7 @@ AtMenu_SetupCtrlUI: @ 0x0808EA58
     lsls r3, r3, #3
     movs r0, #0x2c
     movs r2, #7
-    bl func_080A951C
+    bl ShowSysHandCursor
     pop {r4}
     pop {r0}
     bx r0
@@ -358,7 +358,7 @@ AtMenu_CtrlLoop: @ 0x0808EA80
     mov r0, sl
     adds r1, r7, #0
     movs r2, #7
-    bl func_080A951C
+    bl ShowSysHandCursor
     ldr r0, .L0808EC88 @ =gPlaySt
     adds r0, #0x41
     ldrb r0, [r0]
@@ -1175,11 +1175,11 @@ AtUnkMenu_Reinitialize: @ 0x0808F0A4
     movs r2, #1
     bl InitTalk
     adds r0, r6, #0
-    bl func_080A947C
+    bl ResetSysHandCursor
     movs r0, #0xc0
     lsls r0, r0, #3
     movs r1, #1
-    bl func_080A94A0
+    bl DisplaySysHandCursorTextShadow
     movs r0, #0xf0
     lsls r0, r0, #7
     movs r1, #2
@@ -1315,7 +1315,7 @@ func_0808F3D0: @ 0x0808F3D0
     movs r0, #0x14
     movs r1, #0x28
     movs r2, #6
-    bl func_080A951C
+    bl ShowSysHandCursor
     movs r4, #0
     str r4, [sp]
     movs r0, #0x20
@@ -1368,7 +1368,7 @@ func_0808F43C: @ 0x0808F43C
     movs r0, #0x14
     movs r1, #0x38
     movs r2, #6
-    bl func_080A951C
+    bl ShowSysHandCursor
     movs r4, #0
     str r4, [sp]
     movs r0, #0x4a
@@ -1434,7 +1434,7 @@ func_0808F4A8: @ 0x0808F4A8
     movs r0, #0x14
     movs r1, #0x48
     movs r2, #6
-    bl func_080A951C
+    bl ShowSysHandCursor
     movs r4, #0
     str r4, [sp]
     movs r0, #0x4b
@@ -1487,7 +1487,7 @@ func_0808F52C: @ 0x0808F52C
     movs r0, #0x14
     movs r1, #0x28
     movs r2, #6
-    bl func_080A951C
+    bl ShowSysHandCursor
     movs r4, #0
     str r4, [sp]
     movs r0, #0x4a

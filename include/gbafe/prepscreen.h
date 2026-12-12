@@ -242,7 +242,7 @@ struct ProcPrepMenu
     /* 60 */ u8 (* on_End)(ProcPtr);
 };
 
-void sub_80903FC(int x, int y);
+void func_0808FABC(int x, int y);
 void PrepMenu_OnInit(ProcPtr proc);
 void PrepMenu_CtrlLoop(ProcPtr proc);
 void PrepMenu_ShowFrozenHand(ProcPtr proc);
