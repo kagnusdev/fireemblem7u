@@ -146,6 +146,7 @@ SECTIONS
         src/preputil_atmenuitem.o(.text);
         src/preputil_unitlist.o(.text);
         src/prep_atmenu.o(.text);
+        asm/prep_atmenu.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
