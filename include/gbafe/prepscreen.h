@@ -272,8 +272,8 @@ ProcPtr StartMenuScrollBar(ProcPtr parent);
 void PutMenuScrollBarAt(int x, int y);
 void UpdateMenuScrollBarConfig(u8 segments, u16 currentSegment, u16 totalRows, u8 visibleRows);
 void InitMenuScrollBarImg(int chr, int pal);
-// sub_8090E80
-// sub_8090EC0
+// func_08090540
+// func_08090580
 
 struct ProcPrepMuralBackground {
     PROC_HEADER;

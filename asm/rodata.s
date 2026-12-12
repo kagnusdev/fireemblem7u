@@ -924,7 +924,19 @@ TSA_0840736C:
 
     .global TSA_084073AC
 TSA_084073AC:
-    .incbin "baserom.gba", 0x4073AC, 0x40DDA4 - 0x4073AC
+    .incbin "baserom.gba", 0x4073AC, 0x407440 - 0x4073AC
+
+    .global Img_PrepMuralBackground
+Img_PrepMuralBackground:
+    .incbin "baserom.gba", 0x407440, 0x40C7CE - 0x407440
+
+    .global TsaConfig_PrepMuralBackground
+TsaConfig_PrepMuralBackground:
+    .incbin "baserom.gba", 0x40C7CE, 0x40D130 - 0x40C7CE
+
+    .global Pal_PrepMuralBackground
+Pal_PrepMuralBackground:
+    .incbin "baserom.gba", 0x40D130, 0x40DDA4 - 0x40D130
 
     .global Img_PrepAtMenuUpfx
 Img_PrepAtMenuUpfx:
