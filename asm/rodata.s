@@ -862,7 +862,25 @@ gStatScreenEquipmentLabelsInfo:
 
     .section ".rodata_1_6", "a"
 
-    .incbin "baserom.gba", 0x404BBC, 0x406528 - 0x404BBC
+    .global Pal_08404BBC
+Pal_08404BBC:
+    .incbin "baserom.gba", 0x404BBC, 0x404BDC - 0x404BBC
+
+    .global Img_08404BDC
+Img_08404BDC:
+    .incbin "baserom.gba", 0x404BDC, 0x4050D8 - 0x404BDC
+
+    .global Tsa_084050D8
+Tsa_084050D8:
+    .incbin "baserom.gba", 0x4050D8, 0x405EC4 - 0x4050D8
+
+    .global Img_PrepScreenTitle
+Img_PrepScreenTitle:
+    .incbin "baserom.gba", 0x405EC4, 0x40624C - 0x405EC4
+
+    .global Pal_SysBrownBox
+Pal_SysBrownBox:
+    .incbin "baserom.gba", 0x40624C, 0x406528 - 0x40624C
 
     .global Img_PrepWindow
 Img_PrepWindow:
@@ -894,7 +912,23 @@ TSA_0840736C:
 
     .global TSA_084073AC
 TSA_084073AC:
-    .incbin "baserom.gba", 0x4073AC, 0x40F374 - 0x4073AC
+    .incbin "baserom.gba", 0x4073AC, 0x40DDA4 - 0x4073AC
+
+    .global Img_PrepAtMenuUpfx
+Img_PrepAtMenuUpfx:
+    .incbin "baserom.gba", 0x40DDA4, 0x40E058 - 0x40DDA4
+
+    .global Pal_PrepAtMenuUpfx
+Pal_PrepAtMenuUpfx:
+    .incbin "baserom.gba", 0x40E058, 0x40E078 - 0x40E058
+
+    .global Pal_PrepScreenTitleSprites
+Pal_PrepScreenTitleSprites:
+    .incbin "baserom.gba", 0x40E078, 0x40E0C0 - 0x40E078
+
+    .global Img_PrepScreenTitleSprites
+Img_PrepScreenTitleSprites:
+    .incbin "baserom.gba", 0x40E0C0, 0x40F374 - 0x40E0C0
 
 
     .section ".rodata_1_7", "a"

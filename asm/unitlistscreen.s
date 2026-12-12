@@ -1950,7 +1950,7 @@ func_08089794: @ 0x08089794
     bne .L08089B74
     movs r0, #0
     movs r1, #0xa
-    bl func_0809076C
+    bl StartPrepMuralBackground
     mov r6, r8
     str r0, [r6, #0x44]
     b .L08089B82

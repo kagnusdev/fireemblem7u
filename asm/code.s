@@ -1,636 +1,7 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_0808E448
-func_0808E448: @ 0x0808E448
-    push {lr}
-    bl CheckInLinkArena
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808E460
-    movs r0, #0
-    movs r1, #0
-    movs r2, #0xa
-    bl StartMuralBackgroundAlt
-    b .L0808E468
-.L0808E460:
-    movs r0, #0
-    movs r1, #0xa
-    bl func_0809076C
-.L0808E468:
-    pop {r0}
-    bx r0
-    func_end func_0808E448
-
-    thumb_func_start func_0808E46C
-func_0808E46C: @ 0x0808E46C
-    push {lr}
-    bl CheckInLinkArena
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808E47E
-    bl EndMuralBackground
-    b .L0808E482
-.L0808E47E:
-    bl func_080907C0
-.L0808E482:
-    pop {r0}
-    bx r0
-    func_end func_0808E46C
-
-    thumb_func_start func_0808E488
-func_0808E488: @ 0x0808E488
-    push {r4, r5, lr}
-    sub sp, #0x20
-    adds r2, r0, #0
-    adds r4, r1, #0
-    ldr r0, .L0808E500 @ =0x06010000
-    adds r2, r2, r0
-    mov r0, sp
-    adds r1, r2, #0
-    adds r2, r4, #0
-    bl InitSpriteTextFont
-    ldr r0, .L0808E504 @ =0x08194674
-    adds r4, #0x10
-    lsls r4, r4, #5
-    adds r1, r4, #0
-    movs r2, #0x20
-    bl ApplyPaletteExt
-    add r5, sp, #0x18
-    adds r0, r5, #0
-    bl InitSpriteText
-    mov r0, sp
-    bl SetTextFont
-    movs r0, #0
-    bl SetTextFontGlyphs
-    adds r0, r5, #0
-    movs r1, #0
-    bl SpriteText_DrawBackgroundExt
-    ldr r0, .L0808E508 @ =gPlaySt
-    ldrb r0, [r0, #0xe]
-    lsls r0, r0, #0x18
-    asrs r0, r0, #0x18
-    bl GetChapterInfo
-    adds r0, #0x8e
-    ldrh r0, [r0]
-    bl DecodeMsg
-    adds r4, r0, #0
-    movs r0, #0x60
-    adds r1, r4, #0
-    bl GetStringTextCenteredPos
-    adds r1, r0, #0
-    adds r0, r5, #0
-    movs r2, #0
-    adds r3, r4, #0
-    bl Text_InsertDrawString
-    movs r0, #0
-    bl SetTextFont
-    add sp, #0x20
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808E500: .4byte 0x06010000
-.L0808E504: .4byte 0x08194674
-.L0808E508: .4byte gPlaySt
-    func_end func_0808E488
-
-    thumb_func_start func_0808E50C
-func_0808E50C: @ 0x0808E50C
-    push {r4, lr}
-    adds r4, r0, #0
-    movs r0, #0
-    bl PrepSetLatestCharId
-    movs r0, #0
-    str r0, [r4, #0x40]
-    strh r0, [r4, #0x3c]
-    bl CheckInLinkArena
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808E52E
-    adds r1, r4, #0
-    adds r1, #0x2a
-    movs r0, #5
-    b .L0808E536
-.L0808E52E:
-    bl GetChapterAllyUnitCount
-    adds r1, r4, #0
-    adds r1, #0x2a
-.L0808E536:
-    strb r0, [r1]
-    adds r0, r4, #0
-    adds r0, #0x30
-    movs r1, #0
-    strb r1, [r0]
-    adds r0, #1
-    strb r1, [r0]
-    adds r0, #1
-    strb r1, [r0]
-    adds r0, #1
-    strb r1, [r0]
-    adds r0, #1
-    strb r1, [r0]
-    adds r0, #2
-    strb r1, [r0]
-    subs r0, #9
-    strb r1, [r0]
-    adds r0, #1
-    strb r1, [r0]
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_0808E50C
-
-    thumb_func_start func_0808E564
-func_0808E564: @ 0x0808E564
-    push {r4, r5, lr}
-    ldr r5, .L0808E590 @ =0x020106B4
-    movs r4, #4
-.L0808E56A:
-    adds r0, r5, #0
-    bl ClearText
-    adds r5, #8
-    subs r4, #1
-    cmp r4, #0
-    bge .L0808E56A
-    ldr r0, .L0808E594 @ =0x02023DFC
-    movs r1, #0xf
-    movs r2, #0xa
-    movs r3, #0
-    bl TmFillRect_thm
-    movs r0, #4
-    bl EnableBgSync
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808E590: .4byte 0x020106B4
-.L0808E594: .4byte 0x02023DFC
-    func_end func_0808E564
-
-    thumb_func_start func_0808E598
-func_0808E598: @ 0x0808E598
-    push {r4, lr}
-    ldr r4, .L0808E5B4 @ =0x020106B4
-    bl DecodeMsg
-.L0808E5A0:
-    adds r1, r0, #0
-.L0808E5A2:
-    ldrb r0, [r1]
-    cmp r0, #0
-    beq .L0808E5C0
-    cmp r0, #1
-    bne .L0808E5B8
-    adds r4, #8
-    adds r1, #1
-    b .L0808E5A2
-    .align 2, 0
-.L0808E5B4: .4byte 0x020106B4
-.L0808E5B8:
-    adds r0, r4, #0
-    bl Text_DrawCharacter
-    b .L0808E5A0
-.L0808E5C0:
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_0808E598
-
-    thumb_func_start func_0808E5C8
-func_0808E5C8: @ 0x0808E5C8
-    push {r4, r5, r6, lr}
-    movs r6, #0
-    movs r5, #0xc0
-    lsls r5, r5, #1
-    ldr r4, .L0808E5F4 @ =0x020106B4
-.L0808E5D2:
-    ldr r1, .L0808E5F8 @ =0x02023C7C
-    adds r1, r5, r1
-    adds r0, r4, #0
-    bl PutText
-    adds r5, #0x80
-    adds r4, #8
-    adds r6, #1
-    cmp r6, #4
-    ble .L0808E5D2
-    movs r0, #4
-    bl EnableBgSync
-    pop {r4, r5, r6}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808E5F4: .4byte 0x020106B4
-.L0808E5F8: .4byte 0x02023C7C
-    func_end func_0808E5C8
-
-    thumb_func_start func_0808E5FC
-func_0808E5FC: @ 0x0808E5FC
-    push {lr}
-    adds r0, #0x4c
-    movs r1, #0
-    strh r1, [r0]
-    bl func_0808E564
-    pop {r0}
-    bx r0
-    func_end func_0808E5FC
-
-    thumb_func_start func_0808E60C
-func_0808E60C: @ 0x0808E60C
-    push {lr}
-    ldr r0, [r0, #0x58]
-    bl DecodeMsg
-    pop {r0}
-    bx r0
-    func_end func_0808E60C
-
-    thumb_func_start func_0808E618
-func_0808E618: @ 0x0808E618
-    push {lr}
-    ldr r0, [r0, #0x58]
-    bl func_0808E598
-    pop {r0}
-    bx r0
-    func_end func_0808E618
-
-    thumb_func_start func_0808E624
-func_0808E624: @ 0x0808E624
-    push {lr}
-    bl func_0808E5C8
-    pop {r0}
-    bx r0
-    func_end func_0808E624
-
-    thumb_func_start func_0808E630
-func_0808E630: @ 0x0808E630
-    push {r4, r5, r6, lr}
-    adds r6, r0, #0
-    adds r4, r1, #0
-    ldr r5, .L0808E658 @ =0x08CC3B9C
-    adds r0, r5, #0
-    bl Proc_Find
-    cmp r0, #0
-    beq .L0808E646
-    bl Proc_End
-.L0808E646:
-    adds r0, r5, #0
-    adds r1, r4, #0
-    bl Proc_Start
-    str r6, [r0, #0x58]
-    pop {r4, r5, r6}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808E658: .4byte 0x08CC3B9C
-    func_end func_0808E630
-
-    thumb_func_start func_0808E65C
-func_0808E65C: @ 0x0808E65C
-    push {r4, lr}
-    adds r4, r0, #0
-    bl func_080A92D4
-    bl func_0808FAA8
-    bl func_0808E46C
-    bl GetActivePrepMenuItemIndex
-    adds r4, #0x2d
-    strb r0, [r4]
-    bl func_080900B8
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_0808E65C
-
-    thumb_func_start func_0808E680
-func_0808E680: @ 0x0808E680
-    push {r4, lr}
-    sub sp, #4
-    adds r2, r0, #0
-    adds r4, r1, #0
-    ldr r0, .L0808E6C0 @ =0x0840DDA4
-    ldr r1, .L0808E6C4 @ =0x06010000
-    adds r2, r2, r1
-    adds r1, r2, #0
-    bl Decompress
-    ldr r0, .L0808E6C8 @ =0x0840E058
-    adds r1, r4, #0
-    adds r1, #0x10
-    lsls r1, r1, #5
-    movs r2, #0x20
-    bl ApplyPaletteExt
-    movs r0, #0
-    str r0, [sp]
-    adds r4, #1
-    lsls r4, r4, #5
-    ldr r0, .L0808E6CC @ =0x02022A60
-    adds r4, r4, r0
-    ldr r2, .L0808E6D0 @ =0x01000008
-    mov r0, sp
-    adds r1, r4, #0
-    bl CpuFastSet
-    add sp, #4
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808E6C0: .4byte 0x0840DDA4
-.L0808E6C4: .4byte 0x06010000
-.L0808E6C8: .4byte 0x0840E058
-.L0808E6CC: .4byte 0x02022A60
-.L0808E6D0: .4byte 0x01000008
-    func_end func_0808E680
-
-    thumb_func_start func_0808E6D4
-func_0808E6D4: @ 0x0808E6D4
-    push {r4, r5, r6, r7, lr}
-    sub sp, #8
-    adds r6, r0, #0
-    ldr r0, .L0808E8BC @ =0x08CC3B18
-    bl InitBgs
-    bl ResetText
-    bl UnpackUiWindowFrameGraphics
-    movs r0, #0
-    movs r1, #0xe
-    bl LoadHelpBoxGfx
-    ldr r2, .L0808E8C0 @ =gDispIo
-    movs r0, #2
-    rsbs r0, r0, #0
-    ldrb r1, [r2, #1]
-    ands r0, r1
-    movs r1, #3
-    rsbs r1, r1, #0
-    ands r0, r1
-    subs r1, #2
-    ands r0, r1
-    subs r1, #4
-    ands r0, r1
-    subs r1, #8
-    ands r0, r1
-    strb r0, [r2, #1]
-    bl ApplySystemObjectsGraphics
-    bl ResetUnitSprites
-    bl MakePrepUnitList
-    adds r0, r6, #0
-    bl PrepAutoCapDeployUnits
-    bl ReorderPlayerUnitsBasedOnDeployment
-    ldr r0, .L0808E8C4 @ =gBg0Tm
-    movs r1, #0
-    bl TmFill
-    ldr r0, .L0808E8C8 @ =gBg1Tm
-    movs r1, #0
-    bl TmFill
-    ldr r0, .L0808E8CC @ =gBg2Tm
-    movs r1, #0
-    bl TmFill
-    ldr r5, .L0808E8D0 @ =0x020106B4
-    movs r4, #4
-.L0808E740:
-    adds r0, r5, #0
-    movs r1, #0xe
-    bl InitText
-    adds r5, #8
-    subs r4, #1
-    cmp r4, #0
-    bge .L0808E740
-    adds r7, r6, #0
-    adds r7, #0x35
-    ldr r5, .L0808E8D4 @ =0x02010694
-    movs r4, #3
-.L0808E758:
-    adds r0, r5, #0
-    movs r1, #8
-    bl InitText
-    adds r5, #8
-    subs r4, #1
-    cmp r4, #0
-    bge .L0808E758
-    ldr r0, .L0808E8D8 @ =0x0201068C
-    movs r1, #0xa
-    bl InitText
-    ldr r0, .L0808E8DC @ =0x08405EC4
-    ldr r1, .L0808E8E0 @ =0x06014800
-    bl Decompress
-    ldr r0, .L0808E8E4 @ =0x0840624C
-    movs r1, #0x90
-    lsls r1, r1, #2
-    movs r2, #0x40
-    bl ApplyPaletteExt
-    movs r0, #0xe0
-    lsls r0, r0, #7
-    movs r1, #6
-    bl func_0808E680
-    ldr r0, .L0808E8E8 @ =0x0840E0C0
-    ldr r1, .L0808E8EC @ =0x06016000
-    bl Decompress
-    ldr r0, .L0808E8F0 @ =0x0840E078
-    movs r1, #0xa0
-    lsls r1, r1, #2
-    movs r2, #0x20
-    bl ApplyPaletteExt
-    bl EnablePalSync
-    ldr r4, .L0808E8C0 @ =gDispIo
-    movs r1, #4
-    rsbs r1, r1, #0
-    adds r0, r1, #0
-    ldrb r2, [r4, #0xc]
-    ands r0, r2
-    strb r0, [r4, #0xc]
-    adds r0, r1, #0
-    ldrb r2, [r4, #0x10]
-    ands r0, r2
-    movs r2, #2
-    orrs r0, r2
-    strb r0, [r4, #0x10]
-    ldrb r0, [r4, #0x14]
-    ands r1, r0
-    movs r0, #1
-    orrs r1, r0
-    strb r1, [r4, #0x14]
-    movs r0, #3
-    ldrb r1, [r4, #0x18]
-    orrs r0, r1
-    strb r0, [r4, #0x18]
-    movs r0, #0x21
-    rsbs r0, r0, #0
-    ldrb r2, [r4, #1]
-    ands r0, r2
-    movs r1, #0x41
-    rsbs r1, r1, #0
-    ands r0, r1
-    movs r1, #0x7f
-    ands r0, r1
-    strb r0, [r4, #1]
-    movs r0, #0
-    movs r1, #0
-    movs r2, #0
-    bl SetBgOffset
-    movs r0, #1
-    movs r1, #0
-    movs r2, #0
-    bl SetBgOffset
-    movs r0, #2
-    movs r1, #0
-    movs r2, #0
-    bl SetBgOffset
-    adds r0, r6, #0
-    bl InitPrepScreenMainMenu
-    movs r0, #0xf
-    bl EnableBgSync
-    adds r2, r4, #0
-    adds r2, #0x3c
-    movs r0, #0x3f
-    ldrb r1, [r2]
-    ands r0, r1
-    movs r1, #0x40
-    orrs r0, r1
-    strb r0, [r2]
-    adds r1, r4, #0
-    adds r1, #0x44
-    movs r2, #0
-    movs r0, #0xe
-    strb r0, [r1]
-    adds r1, #1
-    movs r0, #8
-    strb r0, [r1]
-    adds r0, r4, #0
-    adds r0, #0x46
-    strb r2, [r0]
-    ldr r0, .L0808E8F4 @ =0x0000FFE0
-    ldrh r2, [r4, #0x3c]
-    ands r0, r2
-    ldr r1, .L0808E8F8 @ =0x0000E0FF
-    ands r0, r1
-    movs r2, #0x80
-    lsls r2, r2, #4
-    adds r1, r2, #0
-    orrs r0, r1
-    strh r0, [r4, #0x3c]
-    adds r0, r6, #0
-    bl func_0808FA84
-    bl func_0808E448
-    ldr r0, .L0808E8FC @ =0x08404BBC
-    movs r1, #0x60
-    movs r2, #0x20
-    bl ApplyPaletteExt
-    ldr r0, .L0808E900 @ =0x08404BDC
-    ldr r1, .L0808E904 @ =0x06007800
-    bl Decompress
-    ldr r0, .L0808E908 @ =0x02023578
-    ldr r1, .L0808E90C @ =0x084050D8
-    movs r2, #0xcf
-    lsls r2, r2, #6
-    bl TmApplyCompressedTsa
-    movs r0, #0xa0
-    lsls r0, r0, #7
-    movs r1, #0xb
-    bl func_0808E488
-    adds r0, r6, #0
-    bl func_080A91AC
-    movs r0, #0xd0
-    lsls r0, r0, #7
-    bl func_080A91D0
-    movs r2, #0x90
-    lsls r2, r2, #3
-    movs r0, #3
-    str r0, [sp]
-    movs r0, #0xc0
-    lsls r0, r0, #4
-    str r0, [sp, #4]
-    movs r0, #0
-    movs r1, #4
-    movs r3, #0xb
-    bl func_080A9204
-    bl GetActivePrepMenuItemIndex
-    strb r0, [r7]
-    bl GetPrepMainMenuInfoxMsg
-    bl func_0808E598
-    bl func_0808E5C8
-    add sp, #8
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808E8BC: .4byte 0x08CC3B18
-.L0808E8C0: .4byte gDispIo
-.L0808E8C4: .4byte gBg0Tm
-.L0808E8C8: .4byte gBg1Tm
-.L0808E8CC: .4byte gBg2Tm
-.L0808E8D0: .4byte 0x020106B4
-.L0808E8D4: .4byte 0x02010694
-.L0808E8D8: .4byte 0x0201068C
-.L0808E8DC: .4byte 0x08405EC4
-.L0808E8E0: .4byte 0x06014800
-.L0808E8E4: .4byte 0x0840624C
-.L0808E8E8: .4byte 0x0840E0C0
-.L0808E8EC: .4byte 0x06016000
-.L0808E8F0: .4byte 0x0840E078
-.L0808E8F4: .4byte 0x0000FFE0
-.L0808E8F8: .4byte 0x0000E0FF
-.L0808E8FC: .4byte 0x08404BBC
-.L0808E900: .4byte 0x08404BDC
-.L0808E904: .4byte 0x06007800
-.L0808E908: .4byte 0x02023578
-.L0808E90C: .4byte 0x084050D8
-    func_end func_0808E6D4
-
-    thumb_func_start func_0808E910
-func_0808E910: @ 0x0808E910
-    push {r4, r5, r6, lr}
-    adds r6, r0, #0
-    movs r5, #0
-    ldr r2, .L0808E97C @ =gDispIo
-    movs r0, #2
-    rsbs r0, r0, #0
-    ldrb r1, [r2, #1]
-    ands r0, r1
-    movs r1, #3
-    rsbs r1, r1, #0
-    ands r0, r1
-    subs r1, #2
-    ands r0, r1
-    subs r1, #4
-    ands r0, r1
-    subs r1, #8
-    ands r0, r1
-    strb r0, [r2, #1]
-    movs r4, #1
-.L0808E936:
-    adds r0, r4, #0
-    bl GetUnit
-    adds r1, r0, #0
-    cmp r1, #0
-    beq .L0808E95A
-    ldr r0, [r1]
-    cmp r0, #0
-    beq .L0808E95A
-    adds r0, r1, #0
-    bl IsUnitInCurrentRoster
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0808E95A
-    adds r0, r5, #1
-    lsls r0, r0, #0x18
-    lsrs r5, r0, #0x18
-.L0808E95A:
-    adds r4, #1
-    cmp r4, #0x3f
-    ble .L0808E936
-    cmp r5, #0
-    bne .L0808E974
-    adds r1, r6, #0
-    adds r1, #0x36
-    movs r0, #1
-    strb r0, [r1]
-    adds r0, r6, #0
-    movs r1, #6
-    bl Proc_Goto
-.L0808E974:
-    pop {r4, r5, r6}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0808E97C: .4byte gDispIo
-    func_end func_0808E910
-
-    thumb_func_start func_0808E980
-func_0808E980: @ 0x0808E980
+    thumb_func_start AtMenu_UpdateDesc
+AtMenu_UpdateDesc: @ 0x0808E980
     push {r4, r5, r6, lr}
     adds r5, r0, #0
     bl GetActivePrepMenuItemIndex
@@ -642,13 +13,13 @@ func_0808E980: @ 0x0808E980
     beq .L0808E9A0
     bl GetPrepMainMenuInfoxMsg
     adds r1, r5, #0
-    bl func_0808E630
+    bl StartPrepMenuDescHandler
     strb r6, [r4]
 .L0808E9A0:
     pop {r4, r5, r6}
     pop {r0}
     bx r0
-    func_end func_0808E980
+    func_end AtMenu_UpdateDesc
 
     thumb_func_start func_0808E9A8
 func_0808E9A8: @ 0x0808E9A8
@@ -735,8 +106,8 @@ func_0808EA2C: @ 0x0808EA2C
 .L0808EA54: .4byte 0x020235EA
     func_end func_0808EA2C
 
-    thumb_func_start func_0808EA58
-func_0808EA58: @ 0x0808EA58
+    thumb_func_start AtMenu_SetupCtrlUI
+AtMenu_SetupCtrlUI: @ 0x0808EA58
     push {r4, lr}
     adds r4, r0, #0
     bl func_08090164
@@ -754,10 +125,10 @@ func_0808EA58: @ 0x0808EA58
     pop {r4}
     pop {r0}
     bx r0
-    func_end func_0808EA58
+    func_end AtMenu_SetupCtrlUI
 
-    thumb_func_start func_0808EA80
-func_0808EA80: @ 0x0808EA80
+    thumb_func_start AtMenu_CtrlLoop
+AtMenu_CtrlLoop: @ 0x0808EA80
     push {r4, r5, r6, r7, lr}
     mov r7, sl
     mov r6, sb
@@ -1008,10 +379,10 @@ func_0808EA80: @ 0x0808EA80
     .align 2, 0
 .L0808EC88: .4byte gPlaySt
 .L0808EC8C: .4byte 0x00000386
-    func_end func_0808EA80
+    func_end AtMenu_CtrlLoop
 
-    thumb_func_start func_0808EC90
-func_0808EC90: @ 0x0808EC90
+    thumb_func_start AtMenuSetUnitStateAndEndFlag
+AtMenuSetUnitStateAndEndFlag: @ 0x0808EC90
     push {r4, r5, lr}
     adds r5, r0, #0
     movs r4, #1
@@ -1041,15 +412,15 @@ func_0808EC90: @ 0x0808EC90
     bx r0
     .align 2, 0
 .L0808ECC4: .4byte 0xFDFFFFFF
-    func_end func_0808EC90
+    func_end AtMenuSetUnitStateAndEndFlag
 
-    thumb_func_start func_0808ECC8
-func_0808ECC8: @ 0x0808ECC8
+    thumb_func_start AtMenu_ResetScreenEffect
+AtMenu_ResetScreenEffect: @ 0x0808ECC8
     push {r4, lr}
     adds r4, r0, #0
     bl func_080A9DC0
-    bl func_0808E46C
-    bl func_0808FAA8
+    bl EndMuralBackground_
+    bl EndPrepSpecialCharEffect
     movs r0, #0
     bl InitBgs
     ldr r3, .L0808ED2C @ =gDispIo
@@ -1093,10 +464,10 @@ func_0808ECC8: @ 0x0808ECC8
     .align 2, 0
 .L0808ED2C: .4byte gDispIo
 .L0808ED30: .4byte 0x0000FFE0
-    func_end func_0808ECC8
+    func_end AtMenu_ResetScreenEffect
 
-    thumb_func_start func_0808ED34
-func_0808ED34: @ 0x0808ED34
+    thumb_func_start AtMenu_ResetBmUiEffect
+AtMenu_ResetBmUiEffect: @ 0x0808ED34
     push {r4, lr}
     adds r4, r0, #0
     bl ReorderPlayerUnitsBasedOnDeployment
@@ -1120,13 +491,13 @@ func_0808ED34: @ 0x0808ED34
     pop {r4}
     pop {r0}
     bx r0
-    func_end func_0808ED34
+    func_end AtMenu_ResetBmUiEffect
 
-    thumb_func_start func_0808ED70
-func_0808ED70: @ 0x0808ED70
+    thumb_func_start AtMenu_StartSubmenu
+AtMenu_StartSubmenu: @ 0x0808ED70
     push {r4, lr}
     adds r4, r0, #0
-    bl func_0808E65C
+    bl StartPrepAtSubMenuUI
     adds r0, r4, #0
     adds r0, #0x33
     ldrb r0, [r0]
@@ -1188,10 +559,10 @@ func_0808ED70: @ 0x0808ED70
     pop {r4}
     pop {r0}
     bx r0
-    func_end func_0808ED70
+    func_end AtMenu_StartSubmenu
 
-    thumb_func_start func_0808EE04
-func_0808EE04: @ 0x0808EE04
+    thumb_func_start AtMenu_OnSubmenuEnd
+AtMenu_OnSubmenuEnd: @ 0x0808EE04
     push {r4, r5, lr}
     adds r4, r0, #0
     adds r5, r4, #0
@@ -1245,7 +616,7 @@ func_0808EE04: @ 0x0808EE04
     pop {r4, r5}
     pop {r0}
     bx r0
-    func_end func_0808EE04
+    func_end AtMenu_OnSubmenuEnd
 
     thumb_func_start func_0808EE78
 func_0808EE78: @ 0x0808EE78
@@ -1267,8 +638,8 @@ func_0808EE78: @ 0x0808EE78
 .L0808EE94: .4byte gDispIo
     func_end func_0808EE78
 
-    thumb_func_start func_0808EE98
-func_0808EE98: @ 0x0808EE98
+    thumb_func_start AtMenu_LockGame
+AtMenu_LockGame: @ 0x0808EE98
     push {lr}
     bl CheckInLinkArena
     lsls r0, r0, #0x18
@@ -1279,10 +650,10 @@ func_0808EE98: @ 0x0808EE98
 .L0808EEAC:
     pop {r0}
     bx r0
-    func_end func_0808EE98
+    func_end AtMenu_LockGame
 
-    thumb_func_start func_0808EEB0
-func_0808EEB0: @ 0x0808EEB0
+    thumb_func_start AtMenu_UnlockGame
+AtMenu_UnlockGame: @ 0x0808EEB0
     push {lr}
     bl CheckInLinkArena
     lsls r0, r0, #0x18
@@ -1293,7 +664,7 @@ func_0808EEB0: @ 0x0808EEB0
 .L0808EEC4:
     pop {r0}
     bx r0
-    func_end func_0808EEB0
+    func_end AtMenu_UnlockGame
 
     thumb_func_start func_0808EEC8
 func_0808EEC8: @ 0x0808EEC8
@@ -1554,8 +925,8 @@ func_0808F034: @ 0x0808F034
     bx r1
     func_end func_0808F034
 
-    thumb_func_start func_0808F0A4
-func_0808F0A4: @ 0x0808F0A4
+    thumb_func_start AtUnkMenu_Reinitialize
+AtUnkMenu_Reinitialize: @ 0x0808F0A4
     push {r4, r5, r6, r7, lr}
     mov r7, r8
     push {r7}
@@ -1786,7 +1157,7 @@ func_0808F0A4: @ 0x0808F0A4
     bl EnableBgSync
     movs r0, #0
     movs r1, #8
-    bl func_0809076C
+    bl StartPrepMuralBackground
     ldr r0, .L0808F338 @ =0x084062AC
     movs r2, #0x83
     lsls r2, r2, #3
@@ -1812,18 +1183,18 @@ func_0808F0A4: @ 0x0808F0A4
     movs r0, #0xf0
     lsls r0, r0, #7
     movs r1, #2
-    bl func_0808E680
+    bl DrawAtMenuUpfx
     movs r0, #0xa0
     lsls r0, r0, #7
     movs r1, #4
-    bl func_0808E488
+    bl Prep_DrawChapterGoal
     ldr r0, .L0808F2F8 @ =gPlaySt
     ldrb r0, [r0, #0x1b]
     cmp r0, #1
     bne .L0808F344
     ldr r0, .L0808F340 @ =0x000003E3
     adds r1, r6, #0
-    bl func_0808E630
+    bl StartPrepMenuDescHandler
     b .L0808F34E
     .align 2, 0
 .L0808F2F4: .4byte gDispIo
@@ -1850,7 +1221,7 @@ func_0808F0A4: @ 0x0808F0A4
     movs r0, #0xf9
     lsls r0, r0, #2
     adds r1, r6, #0
-    bl func_0808E630
+    bl StartPrepMenuDescHandler
 .L0808F34E:
     movs r0, #0
     mov r1, r8
@@ -1867,7 +1238,7 @@ func_0808F0A4: @ 0x0808F0A4
     bx r0
     .align 2, 0
 .L0808F368: .4byte func_0808EF94
-    func_end func_0808F0A4
+    func_end AtUnkMenu_Reinitialize
 
     thumb_func_start func_0808F36C
 func_0808F36C: @ 0x0808F36C
@@ -2163,7 +1534,7 @@ func_0808F5A0: @ 0x0808F5A0
     bl func_08087D44
     bl ClearTalk
     bl EndEachSpriteAnimProc
-    bl func_080907C0
+    bl EndPrepMuralBackground
     ldr r3, .L0808F610 @ =gDispIo
     movs r1, #4
     rsbs r1, r1, #0
@@ -2215,8 +1586,8 @@ func_0808F5A0: @ 0x0808F5A0
 .L0808F614: .4byte 0x0000FFE0
     func_end func_0808F5A0
 
-    thumb_func_start func_0808F618
-func_0808F618: @ 0x0808F618
+    thumb_func_start ConvoyPromotion_Init
+ConvoyPromotion_Init: @ 0x0808F618
     push {r4, r5, lr}
     adds r4, r0, #0
     movs r0, #0x28
@@ -2270,7 +1641,7 @@ func_0808F618: @ 0x0808F618
 .L0808F684: .4byte 0x0203A3D8
 .L0808F688: .4byte 0x0203A3F0
 .L0808F68C: .4byte 0x0203A470
-    func_end func_0808F618
+    func_end ConvoyPromotion_Init
 
     thumb_func_start func_0808F690
 func_0808F690: @ 0x0808F690
@@ -2292,8 +1663,8 @@ func_0808F690: @ 0x0808F690
     bx r0
     func_end func_0808F690
 
-    thumb_func_start func_0808F6B4
-func_0808F6B4: @ 0x0808F6B4
+    thumb_func_start NullExpForChar100AndResetScreen
+NullExpForChar100AndResetScreen: @ 0x0808F6B4
     push {lr}
     sub sp, #4
     movs r0, #0x28
@@ -2345,16 +1716,16 @@ func_0808F6B4: @ 0x0808F6B4
     bx r0
     .align 2, 0
 .L0808F718: .4byte gDispIo
-    func_end func_0808F6B4
+    func_end NullExpForChar100AndResetScreen
 
-    thumb_func_start func_0808F71C
-func_0808F71C: @ 0x0808F71C
+    thumb_func_start PrepPromoteDebugMaybe
+PrepPromoteDebugMaybe: @ 0x0808F71C
     push {r4, lr}
     adds r4, r0, #0
     bl func_08087D44
     bl ClearTalk
     bl EndEachSpriteAnimProc
-    bl func_080907C0
+    bl EndPrepMuralBackground
     ldr r3, .L0808F79C @ =gDispIo
     movs r1, #4
     rsbs r1, r1, #0
@@ -2411,7 +1782,7 @@ func_0808F71C: @ 0x0808F71C
 .L0808F79C: .4byte gDispIo
 .L0808F7A0: .4byte 0x0000FFE0
 .L0808F7A4: .4byte 0x08CC3DEC
-    func_end func_0808F71C
+    func_end PrepPromoteDebugMaybe
 
     thumb_func_start func_0808F7A8
 func_0808F7A8: @ 0x0808F7A8
@@ -2794,8 +2165,8 @@ PrepSpecialChar_BlinkButtonStart: @ 0x0808FA68
 .L0808FA80: .4byte 0x08CC4134
     func_end PrepSpecialChar_BlinkButtonStart
 
-    thumb_func_start func_0808FA84
-func_0808FA84: @ 0x0808FA84
+    thumb_func_start StartPrepSpecialCharEffect
+StartPrepSpecialCharEffect: @ 0x0808FA84
     push {r4, r5, lr}
     adds r5, r0, #0
     ldr r4, .L0808FAA4 @ =0x08CC4134
@@ -2810,10 +2181,10 @@ func_0808FA84: @ 0x0808FA84
     bx r1
     .align 2, 0
 .L0808FAA4: .4byte 0x08CC4134
-    func_end func_0808FA84
+    func_end StartPrepSpecialCharEffect
 
-    thumb_func_start func_0808FAA8
-func_0808FAA8: @ 0x0808FAA8
+    thumb_func_start EndPrepSpecialCharEffect
+EndPrepSpecialCharEffect: @ 0x0808FAA8
     push {lr}
     ldr r0, .L0808FAB8 @ =0x08CC4134
     bl Proc_Find
@@ -2822,7 +2193,7 @@ func_0808FAA8: @ 0x0808FAA8
     bx r0
     .align 2, 0
 .L0808FAB8: .4byte 0x08CC4134
-    func_end func_0808FAA8
+    func_end EndPrepSpecialCharEffect
 
     thumb_func_start func_0808FABC
 func_0808FABC: @ 0x0808FABC
@@ -3635,8 +3006,8 @@ func_0809009C: @ 0x0809009C
     bx r1
     func_end func_0809009C
 
-    thumb_func_start func_080900B8
-func_080900B8: @ 0x080900B8
+    thumb_func_start EndPrepScreenMenu
+EndPrepScreenMenu: @ 0x080900B8
     push {r4, lr}
     ldr r0, .L080900D8 @ =0x08CC416C
     bl Proc_Find
@@ -3653,7 +3024,7 @@ func_080900B8: @ 0x080900B8
     bx r0
     .align 2, 0
 .L080900D8: .4byte 0x08CC416C
-    func_end func_080900B8
+    func_end EndPrepScreenMenu
 
     thumb_func_start func_080900DC
 func_080900DC: @ 0x080900DC
@@ -3757,8 +3128,8 @@ func_08090180: @ 0x08090180
 .L08090198: .4byte 0x08CC416C
     func_end func_08090180
 
-    thumb_func_start func_0809019C
-func_0809019C: @ 0x0809019C
+    thumb_func_start EnablePrepScreenMenu
+EnablePrepScreenMenu: @ 0x0809019C
     push {lr}
     ldr r0, .L080901B4 @ =0x08CC416C
     bl Proc_Find
@@ -3771,7 +3142,7 @@ func_0809019C: @ 0x0809019C
     bx r0
     .align 2, 0
 .L080901B4: .4byte 0x08CC416C
-    func_end func_0809019C
+    func_end EnablePrepScreenMenu
 
     thumb_func_start func_080901B8
 func_080901B8: @ 0x080901B8
@@ -4533,8 +3904,8 @@ func_08090690: @ 0x08090690
 .L08090768: .4byte gBg3Tm
     func_end func_08090690
 
-    thumb_func_start func_0809076C
-func_0809076C: @ 0x0809076C
+    thumb_func_start StartPrepMuralBackground
+StartPrepMuralBackground: @ 0x0809076C
     push {r4, r5, r6, lr}
     adds r6, r0, #0
     adds r5, r1, #0
@@ -4568,10 +3939,10 @@ func_0809076C: @ 0x0809076C
 .L080907B4: .4byte 0x08407440
 .L080907B8: .4byte 0x0840D130
 .L080907BC: .4byte 0x08CC436C
-    func_end func_0809076C
+    func_end StartPrepMuralBackground
 
-    thumb_func_start func_080907C0
-func_080907C0: @ 0x080907C0
+    thumb_func_start EndPrepMuralBackground
+EndPrepMuralBackground: @ 0x080907C0
     push {lr}
     ldr r0, .L080907D0 @ =0x08CC436C
     bl Proc_Find
@@ -4580,7 +3951,7 @@ func_080907C0: @ 0x080907C0
     bx r0
     .align 2, 0
 .L080907D0: .4byte 0x08CC436C
-    func_end func_080907C0
+    func_end EndPrepMuralBackground
 
     thumb_func_start func_080907D4
 func_080907D4: @ 0x080907D4
@@ -6530,7 +5901,7 @@ func_080913FC: @ 0x080913FC
     lsls r0, r0, #3
     movs r1, #1
     bl func_080A94A0
-    bl func_0808E448
+    bl PrepRestartMuralBackground
     mov r1, sb
     ldrb r0, [r1]
     cmp r0, #0xff
@@ -6722,7 +6093,7 @@ func_08091824: @ 0x08091824
     bl func_080929A4
     movs r0, #1
     bl func_080929A4
-    bl func_0808E46C
+    bl EndMuralBackground_
     bl EndHelpPromptSprite
     bl func_0809047C
     bl func_080A9C88
@@ -9912,9 +9283,9 @@ func_08093250: @ 0x08093250
     push {r4, lr}
     sub sp, #8
     adds r4, r1, #0
-    bl func_080A91AC
+    bl NewSysBlackBoxHandler
     adds r0, r4, #0
-    bl func_080A91D0
+    bl SysBlackBoxSetGfx
     bl CheckInLinkArena
     lsls r0, r0, #0x18
     cmp r0, #0
@@ -9929,7 +9300,7 @@ func_08093250: @ 0x08093250
     movs r0, #0
     movs r1, #4
     movs r3, #0xc
-    bl func_080A9204
+    bl EnableSysBlackBox
     b .L0809329C
 .L08093284:
     movs r2, #0x91
@@ -9942,7 +9313,7 @@ func_08093250: @ 0x08093250
     movs r0, #0
     movs r1, #4
     movs r3, #0xc
-    bl func_080A9204
+    bl EnableSysBlackBox
 .L0809329C:
     movs r2, #0x90
     lsls r2, r2, #3
@@ -9954,7 +9325,7 @@ func_08093250: @ 0x08093250
     movs r0, #1
     movs r1, #0x6c
     movs r3, #0x10
-    bl func_080A9204
+    bl EnableSysBlackBox
     add sp, #8
     pop {r4}
     pop {r0}
@@ -10890,7 +10261,7 @@ func_08093880: @ 0x08093880
     ldr r0, .L08093A78 @ =0x06015000
     movs r1, #5
     bl LoadHelpBoxGfx
-    bl func_0808E448
+    bl PrepRestartMuralBackground
     pop {r4, r5}
     pop {r0}
     bx r0
@@ -10911,11 +10282,11 @@ func_08093A7C: @ 0x08093A7C
     push {lr}
     bl func_0809047C
     bl EndAllParallelWorkers
-    bl func_080A92D4
+    bl EndSysBlackBoxs
     bl func_080A9580
     bl EndHelpPromptSprite
     bl func_080A8DD0
-    bl func_0808E46C
+    bl EndMuralBackground_
     pop {r0}
     bx r0
     func_end func_08093A7C
@@ -11448,7 +10819,7 @@ func_08093E8C: @ 0x08093E8C
     ldr r0, [r0]
     ldrb r0, [r0, #4]
     bl PrepSetLatestCharId
-    bl func_0808E46C
+    bl EndMuralBackground_
     pop {r0}
     bx r0
     func_end func_08093E8C
@@ -12140,7 +11511,7 @@ func_08094350: @ 0x08094350
     bl LoadHelpBoxGfx
     movs r0, #4
     bl ApplyIconPalettes
-    bl func_0808E448
+    bl PrepRestartMuralBackground
     ldr r0, .L08094458 @ =0x02012A20
     adds r6, r0, #0
     adds r6, #0x28
@@ -12768,7 +12139,7 @@ func_08094630: @ 0x08094630
     thumb_func_start func_08094930
 func_08094930: @ 0x08094930
     push {lr}
-    bl func_0808E46C
+    bl EndMuralBackground_
     movs r0, #0
     bl EndFaceById
     movs r0, #1
@@ -13662,7 +13033,7 @@ func_08094FE4: @ 0x08094FE4
     bl LoadHelpBoxGfx
     movs r0, #4
     bl ApplyIconPalettes
-    bl func_0808E448
+    bl PrepRestartMuralBackground
     ldr r4, .L080952FC @ =0x02012A20
     movs r6, #4
     mov sl, r6
@@ -14081,7 +13452,7 @@ func_08095324: @ 0x08095324
     thumb_func_start func_08095454
 func_08095454: @ 0x08095454
     push {lr}
-    bl func_0808E46C
+    bl EndMuralBackground_
     movs r0, #0
     bl EndFaceById
     movs r0, #1
@@ -15823,7 +15194,7 @@ func_080962A0: @ 0x080962A0
     bl ResetText
     bl InitIcons
     bl UnpackUiWindowFrameGraphics
-    bl func_0808E448
+    bl PrepRestartMuralBackground
     pop {r3, r4, r5}
     mov r8, r3
     mov sb, r4
@@ -17916,7 +17287,7 @@ func_08097430: @ 0x08097430
     bl func_080A9D08
     adds r0, r4, #0
     bl func_080A9DC0
-    bl func_0808E46C
+    bl EndMuralBackground_
     movs r0, #0
     bl SetOnHBlankA
     pop {r4}
@@ -18335,7 +17706,7 @@ func_080976F0: @ 0x080976F0
     bl LoadHelpBoxGfx
     movs r0, #4
     bl ApplyIconPalettes
-    bl func_0808E448
+    bl PrepRestartMuralBackground
     movs r0, #0xa0
     lsls r0, r0, #7
     movs r1, #5
@@ -18639,7 +18010,7 @@ func_08097A6C: @ 0x08097A6C
     bl func_080A9DC0
     movs r0, #0
     bl EndFaceById
-    bl func_0808E46C
+    bl EndMuralBackground_
     pop {r4}
     pop {r0}
     bx r0
@@ -20548,7 +19919,7 @@ func_08098908: @ 0x08098908
     bl LoadHelpBoxGfx
     movs r0, #4
     bl ApplyIconPalettes
-    bl func_0808E448
+    bl PrepRestartMuralBackground
     movs r0, #0xa0
     lsls r0, r0, #7
     movs r1, #5
@@ -21235,7 +20606,7 @@ func_08098EA8: @ 0x08098EA8
 func_08098F54: @ 0x08098F54
     push {lr}
     bl func_080A9D08
-    bl func_0808E46C
+    bl EndMuralBackground_
     movs r0, #0
     bl EndFaceById
     movs r0, #0
@@ -21526,7 +20897,7 @@ func_08099174: @ 0x08099174
     bl func_08087D44
     adds r0, r4, #0
     bl func_080A9DC0
-    bl func_0808E46C
+    bl EndMuralBackground_
     movs r0, #0
     bl EndFaceById
     movs r0, #0
@@ -21870,7 +21241,7 @@ func_08099358: @ 0x08099358
     bl SetBgOffset
     movs r0, #4
     bl ApplyIconPalettes
-    bl func_0808E448
+    bl PrepRestartMuralBackground
     pop {r4}
     pop {r0}
     bx r0
@@ -22473,7 +21844,7 @@ func_080998B4: @ 0x080998B4
     bl func_08087D44
     adds r0, r4, #0
     bl func_080A9DC0
-    bl func_0808E46C
+    bl EndMuralBackground_
     movs r0, #0
     bl EndFaceById
     movs r0, #0
@@ -24642,7 +24013,7 @@ func_0809A9A8: @ 0x0809A9A8
     bl SetBgOffset
     movs r0, #4
     bl ApplyIconPalettes
-    bl func_0808E448
+    bl PrepRestartMuralBackground
     movs r0, #7
     bl EnableBgSync
     adds r0, r5, #0
@@ -24686,7 +24057,7 @@ func_0809A9A8: @ 0x0809A9A8
     movs r0, #0xf0
     lsls r0, r0, #7
     movs r1, #2
-    bl func_0808E680
+    bl DrawAtMenuUpfx
     ldr r0, .L0809AAE8 @ =func_0809A8E4
     adds r1, r5, #0
     bl StartParallelWorker
@@ -24977,7 +24348,7 @@ func_0809ACFC: @ 0x0809ACFC
     bl func_08087D44
     adds r0, r4, #0
     bl func_080A9DC0
-    bl func_0808E46C
+    bl EndMuralBackground_
     movs r0, #0
     bl EndFaceById
     movs r0, #0
@@ -26398,7 +25769,7 @@ func_0809B700: @ 0x0809B700
     lsrs r2, r2, #0x10
     movs r0, #2
     bl SetBgOffset
-    bl func_0808E448
+    bl PrepRestartMuralBackground
     bl ApplyUnitSpritePalettes
     bl ResetUnitSprites
     adds r0, r7, #0
@@ -26687,7 +26058,7 @@ func_0809BA24: @ 0x0809BA24
     bl func_08087D44
     adds r0, r4, #0
     bl func_080A9DC0
-    bl func_0808E46C
+    bl EndMuralBackground_
     movs r0, #0
     bl EndFaceById
     movs r0, #0
@@ -27648,7 +27019,7 @@ func_0809C154: @ 0x0809C154
     bl SetBgOffset
     movs r0, #4
     bl ApplyIconPalettes
-    bl func_0808E448
+    bl PrepRestartMuralBackground
     ldr r0, .L0809C314 @ =0x0841629C
     ldr r1, .L0809C318 @ =0x06000400
     bl Decompress
@@ -27875,7 +27246,7 @@ func_0809C3F4: @ 0x0809C3F4
     bl func_08087D44
     adds r0, r4, #0
     bl func_080A9DC0
-    bl func_0808E46C
+    bl EndMuralBackground_
     movs r0, #0
     bl EndFaceById
     movs r0, #0
@@ -29064,7 +28435,7 @@ func_0809CC30: @ 0x0809CC30
     ldrb r2, [r0]
     ands r1, r2
     strb r1, [r0]
-    bl func_0808E448
+    bl PrepRestartMuralBackground
     movs r0, #0x80
     lsls r0, r0, #7
     movs r1, #5
@@ -30202,7 +29573,7 @@ func_0809D6A8: @ 0x0809D6A8
     push {r4, lr}
     adds r4, r0, #0
     bl func_080A9DC0
-    bl func_0808E46C
+    bl EndMuralBackground_
     movs r0, #0
     bl EndFaceById
     ldr r0, [r4, #0x2c]
@@ -49631,7 +49002,7 @@ func_080A6B34: @ 0x080A6B34
     push {r4, lr}
     adds r4, r0, #0
     bl EndMuralBackground
-    bl func_0808E46C
+    bl EndMuralBackground_
     adds r0, r4, #0
     bl func_080A9DC0
     pop {r4}
@@ -54609,8 +53980,8 @@ func_080A8E44: @ 0x080A8E44
 .L080A91A8: .4byte 0x08B905B0
     func_end func_080A8E44
 
-    thumb_func_start func_080A91AC
-func_080A91AC: @ 0x080A91AC
+    thumb_func_start NewSysBlackBoxHandler
+NewSysBlackBoxHandler: @ 0x080A91AC
     push {r4, r5, lr}
     adds r5, r0, #0
     ldr r4, .L080A91CC @ =0x08CE4A80
@@ -54625,10 +53996,10 @@ func_080A91AC: @ 0x080A91AC
     bx r1
     .align 2, 0
 .L080A91CC: .4byte 0x08CE4A80
-    func_end func_080A91AC
+    func_end NewSysBlackBoxHandler
 
-    thumb_func_start func_080A91D0
-func_080A91D0: @ 0x080A91D0
+    thumb_func_start SysBlackBoxSetGfx
+SysBlackBoxSetGfx: @ 0x080A91D0
     push {r4, lr}
     adds r4, r0, #0
     ldr r0, .L080A91F8 @ =0x08CE4A80
@@ -54652,10 +54023,10 @@ func_080A91D0: @ 0x080A91D0
 .L080A91F8: .4byte 0x08CE4A80
 .L080A91FC: .4byte 0x08403A48
 .L080A9200: .4byte 0x06010000
-    func_end func_080A91D0
+    func_end SysBlackBoxSetGfx
 
-    thumb_func_start func_080A9204
-func_080A9204: @ 0x080A9204
+    thumb_func_start EnableSysBlackBox
+EnableSysBlackBox: @ 0x080A9204
     push {r4, r5, r6, r7, lr}
     mov r7, r8
     push {r7}
@@ -54707,7 +54078,7 @@ func_080A9204: @ 0x080A9204
     bx r0
     .align 2, 0
 .L080A9268: .4byte 0x08CE4A80
-    func_end func_080A9204
+    func_end EnableSysBlackBox
 
     thumb_func_start func_080A926C
 func_080A926C: @ 0x080A926C
@@ -54759,7 +54130,7 @@ func_080A92A8: @ 0x080A92A8
     adds r0, #0x4e
     ldrh r0, [r0]
     lsls r0, r0, #5
-    bl func_080A91D0
+    bl SysBlackBoxSetGfx
 .L080A92C8:
     pop {r4}
     pop {r0}
@@ -54768,8 +54139,8 @@ func_080A92A8: @ 0x080A92A8
 .L080A92D0: .4byte 0x08CE4A80
     func_end func_080A92A8
 
-    thumb_func_start func_080A92D4
-func_080A92D4: @ 0x080A92D4
+    thumb_func_start EndSysBlackBoxs
+EndSysBlackBoxs: @ 0x080A92D4
     push {lr}
     ldr r0, .L080A92E4 @ =0x08CE4A80
     bl Proc_Find
@@ -54778,7 +54149,7 @@ func_080A92D4: @ 0x080A92D4
     bx r0
     .align 2, 0
 .L080A92E4: .4byte 0x08CE4A80
-    func_end func_080A92D4
+    func_end EndSysBlackBoxs
 
     thumb_func_start func_080A92E8
 func_080A92E8: @ 0x080A92E8
@@ -56896,8 +56267,8 @@ PaletteFadeInOut_DispDisable: @ 0x080AA218
 .L080AA268: .4byte gDispIo
     func_end PaletteFadeInOut_DispDisable
 
-    thumb_func_start func_080AA26C
-func_080AA26C: @ 0x080AA26C
+    thumb_func_start FadeInExists
+FadeInExists: @ 0x080AA26C
     push {lr}
     ldr r0, .L080AA280 @ =0x08CE4C50
     bl Proc_Find
@@ -56909,10 +56280,10 @@ func_080AA26C: @ 0x080AA26C
     bx r1
     .align 2, 0
 .L080AA280: .4byte 0x08CE4C50
-    func_end func_080AA26C
+    func_end FadeInExists
 
-    thumb_func_start func_080AA284
-func_080AA284: @ 0x080AA284
+    thumb_func_start FadeOutExists
+FadeOutExists: @ 0x080AA284
     push {lr}
     ldr r0, .L080AA298 @ =0x08CE4C80
     bl Proc_Find
@@ -56924,7 +56295,7 @@ func_080AA284: @ 0x080AA284
     bx r1
     .align 2, 0
 .L080AA298: .4byte 0x08CE4C80
-    func_end func_080AA284
+    func_end FadeOutExists
 
     thumb_func_start StartPaletteFadeOutOfBlack
 StartPaletteFadeOutOfBlack: @ 0x080AA29C
@@ -56947,8 +56318,8 @@ StartPaletteFadeOutOfBlack: @ 0x080AA29C
 .L080AA2BC: .4byte 0x08CE4C50
     func_end StartPaletteFadeOutOfBlack
 
-    thumb_func_start func_080AA2C0
-func_080AA2C0: @ 0x080AA2C0
+    thumb_func_start NewFadeOut
+NewFadeOut: @ 0x080AA2C0
     push {r4, lr}
     adds r4, r0, #0
     ldr r0, .L080AA2E0 @ =0x08CE4C80
@@ -56966,7 +56337,7 @@ func_080AA2C0: @ 0x080AA2C0
     bx r0
     .align 2, 0
 .L080AA2E0: .4byte 0x08CE4C80
-    func_end func_080AA2C0
+    func_end NewFadeOut
 
     thumb_func_start StartLockingPaletteFadeFromBlack
 StartLockingPaletteFadeFromBlack: @ 0x080AA2E4

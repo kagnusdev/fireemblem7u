@@ -502,7 +502,7 @@ func_080869C8: @ 0x080869C8
     mov r1, r8
     bl Proc_Start
     mov r0, r8
-    bl func_080A91AC
+    bl NewSysBlackBoxHandler
     movs r0, #2
     rsbs r0, r0, #0
     ldrb r1, [r6, #1]
@@ -1238,7 +1238,7 @@ func_080871E0: @ 0x080871E0
     strh r0, [r4]
     movs r0, #0xc0
     lsls r0, r0, #2
-    bl func_080A91D0
+    bl SysBlackBoxSetGfx
     adds r0, r5, #0
     adds r0, #0x3f
     ldrb r0, [r0]
@@ -1253,7 +1253,7 @@ func_080871E0: @ 0x080871E0
     movs r0, #0
     movs r1, #7
     movs r3, #0x17
-    bl func_080A9204
+    bl EnableSysBlackBox
 .L0808723A:
     adds r0, r5, #0
     adds r0, #0x2b
@@ -1269,7 +1269,7 @@ func_080871E0: @ 0x080871E0
     movs r0, #1
     movs r1, #0xc2
     movs r3, #5
-    bl func_080A9204
+    bl EnableSysBlackBox
 .L0808725A:
     ldr r2, .L080872AC @ =0x0000044E
     movs r0, #6
@@ -1280,7 +1280,7 @@ func_080871E0: @ 0x080871E0
     movs r0, #2
     movs r1, #0x84
     movs r3, #0xd
-    bl func_080A9204
+    bl EnableSysBlackBox
     movs r0, #0x80
     movs r1, #0x13
     bl PutChapterTitlePalette

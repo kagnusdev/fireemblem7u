@@ -535,7 +535,7 @@ void StartBoxDialogueExt(int x, int y, int msgId, u16* unkA, int unkB, ProcPtr p
 // sub_8088548
 // StartCgText
 // EndCgText
-bool sub_80886E0(void);
+bool func_08087D58(void);
 // sub_80886FC
 // sub_8088718
 // sub_8088768

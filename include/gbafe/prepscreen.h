@@ -168,19 +168,19 @@ bool HasConvoyAccess_(void);
 // sub_808F938
 // sub_808F970
 void AtUnkMenu_Reinitialize(struct ProcAtMenu *proc);
-void sub_808FCAC(struct ProcAtMenu *proc);
-void sub_808FCF8(struct ProcAtMenu *proc);
-void sub_808FD10(struct ProcAtMenu *proc);
-void sub_808FD7C(struct ProcAtMenu *proc);
-void sub_808FDE8(struct ProcAtMenu *proc);
-void sub_808FE6C(struct ProcAtMenu *proc);
-void sub_808FED8(struct ProcAtMenu *proc);
-void sub_808FEE0(struct ProcAtMenu *proc);
+void func_0808F36C(struct ProcAtMenu *proc);
+void func_0808F3B8(struct ProcAtMenu *proc);
+void func_0808F3D0(struct ProcAtMenu *proc);
+void func_0808F43C(struct ProcAtMenu *proc);
+void func_0808F4A8(struct ProcAtMenu *proc);
+void func_0808F52C(struct ProcAtMenu *proc);
+void func_0808F598(struct ProcAtMenu *proc);
+void func_0808F5A0(struct ProcAtMenu *proc);
 void ConvoyPromotion_Init(ProcPtr proc);
-void sub_808FFD0(ProcPtr proc);
+void func_0808F690(ProcPtr proc);
 void NullExpForChar100AndResetScreen(ProcPtr proc);
 void PrepPromoteDebugMaybe(struct ProcAtMenu *proc);
-void sub_80900E8(struct ProcAtMenu *proc);
+void func_0808F7A8(struct ProcAtMenu *proc);
 // sub_8090104
 // sub_8090118
 // sub_8090130

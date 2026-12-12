@@ -4768,7 +4768,7 @@ func_0803034C: @ 0x0803034C
     thumb_func_start func_080303A8
 func_080303A8: @ 0x080303A8
     push {lr}
-    bl func_080900B8
+    bl EndPrepScreenMenu
     pop {r0}
     bx r0
     func_end func_080303A8

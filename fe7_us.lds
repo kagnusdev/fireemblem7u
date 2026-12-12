@@ -145,6 +145,7 @@ SECTIONS
         src/prepscreen.o(.text);
         src/preputil_atmenuitem.o(.text);
         src/preputil_unitlist.o(.text);
+        src/prep_atmenu.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -235,6 +236,7 @@ SECTIONS
         . = ALIGN(4); src/chapter-title.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_6);
         . = ALIGN(4); src/prepscreen.o(.rodata);
+        . = ALIGN(4); src/prep_atmenu.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_7);
         . = ALIGN(4); src/m4a.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_2);
@@ -304,6 +306,7 @@ SECTIONS
         . = ALIGN(4); src/statscreen-helpbox.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_7);
         . = ALIGN(4); src/prepscreen.o(.data);
+        . = ALIGN(4); src/prep_atmenu.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_8);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 

@@ -389,12 +389,16 @@ HelpInfo_StatScreenWeaponExp_WExpA:
 
     .global gUnk_08CC2784
 gUnk_08CC2784:
-    .incbin "baserom.gba", 0xCC2784, 0xCC3B30 - 0xCC2784
+    .incbin "baserom.gba", 0xCC2784, 0xCC3B18 - 0xCC2784
+
+    .global gBgConfig_PrepScreen
+gBgConfig_PrepScreen:
+    .incbin "baserom.gba", 0xCC3B18, 0xCC3B30 - 0xCC3B18
 
 
     .section ".data_1_8", "a"
 
-    .incbin "baserom.gba", 0xCC3B9C, 0xCE7768 - 0xCC3B9C
+    .incbin "baserom.gba", 0xCC3F74, 0xCE7768 - 0xCC3F74
 
     .global ProcScr_StartWorldMapEvent
 ProcScr_StartWorldMapEvent:
