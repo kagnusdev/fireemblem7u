@@ -16,8 +16,8 @@ func_08090C48: @ 0x08090C48
     bx r1
     func_end func_08090C48
 
-    thumb_func_start func_08090C58
-func_08090C58: @ 0x08090C58
+    thumb_func_start ViewCounter_Loop
+ViewCounter_Loop: @ 0x08090C58
     push {r4, lr}
     adds r4, r0, #0
     ldrh r0, [r4, #0x2a]
@@ -48,7 +48,7 @@ func_08090C58: @ 0x08090C58
     bx r0
     .align 2, 0
 .L08090C90: .4byte gDispIo
-    func_end func_08090C58
+    func_end ViewCounter_Loop
 
     thumb_func_start func_08090C94
 func_08090C94: @ 0x08090C94
@@ -112,8 +112,8 @@ TryUnlockProc: @ 0x08090CE4
     bx lr
     func_end TryUnlockProc
 
-    thumb_func_start func_08090CF8
-func_08090CF8: @ 0x08090CF8
+    thumb_func_start PrepHbKeyListener_Loop
+PrepHbKeyListener_Loop: @ 0x08090CF8
     push {r4, lr}
     adds r4, r0, #0
     ldr r0, .L08090D1C @ =gpKeySt
@@ -132,7 +132,7 @@ func_08090CF8: @ 0x08090CF8
     bx r0
     .align 2, 0
 .L08090D1C: .4byte gpKeySt
-    func_end func_08090CF8
+    func_end PrepHbKeyListener_Loop
 
     thumb_func_start func_08090D20
 func_08090D20: @ 0x08090D20
