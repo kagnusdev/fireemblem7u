@@ -309,8 +309,8 @@ void SallyCir_Init(struct SallyCirProc *proc);
 void SallyCir_Loop(struct SallyCirProc *proc);
 void SallyCir_OnEnd(struct SallyCirProc *proc);
 ProcPtr StartSallyCirProc(ProcPtr parent, u8 unk);
-void sub_809139C(struct SallyCirProc * proc);
-void sub_809145C(struct SallyCirProc * proc);
+void func_08090A58(struct SallyCirProc * proc);
+void func_08090B18(struct SallyCirProc * proc);
 // sub_8091588
 // GetConvoyItemCount_
 void ViewCounter_Loop(ProcPtr proc);

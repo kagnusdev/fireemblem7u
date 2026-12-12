@@ -151,6 +151,7 @@ SECTIONS
         src/prep_menu.o(.text);
         src/prep_menuscroll.o(.text);
         src/prep_bgscroll.o(.text);
+        src/prep_sallycir.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -316,6 +317,7 @@ SECTIONS
         . = ALIGN(4); src/prep_menu.o(.data);
         . = ALIGN(4); src/prep_menuscroll.o(.data);
         . = ALIGN(4); src/prep_bgscroll.o(.data);
+        . = ALIGN(4); src/prep_sallycir.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_8);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
@@ -404,6 +406,8 @@ SECTIONS
         . = 0x003C3C; gUiTmScratchC = .;
 
         . = 0x01068C; src/prepscreen.o(ewram_overlay_0);
+        . = 0x012468; gUnk_02012468 = .;
+        . = 0x012968; gUnk_02012968 = .;
     }
 
     ewram_overlay_banim __ewram_start (NOLOAD) : ALIGN(4)
