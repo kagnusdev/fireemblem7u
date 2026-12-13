@@ -157,6 +157,7 @@ SECTIONS
         src/prep_itemscreen.o(.text);
         asm/prep_itemscreen.o(.text);
         src/prep_unitselect.o(.text);
+        asm/prep_unitselect.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
