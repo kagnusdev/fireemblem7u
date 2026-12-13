@@ -1122,8 +1122,8 @@ func_08093814: @ 0x08093814
     bx r0
     func_end func_08093814
 
-    thumb_func_start func_08093840
-func_08093840: @ 0x08093840
+    thumb_func_start ProcPrepUnit_OnInit
+ProcPrepUnit_OnInit: @ 0x08093840
     push {r4, lr}
     adds r4, r0, #0
     bl MakePrepUnitList
@@ -1153,10 +1153,10 @@ func_08093840: @ 0x08093840
     pop {r4}
     pop {r0}
     bx r0
-    func_end func_08093840
+    func_end ProcPrepUnit_OnInit
 
-    thumb_func_start func_08093880
-func_08093880: @ 0x08093880
+    thumb_func_start ProcPrepUnit_InitScreen
+ProcPrepUnit_InitScreen: @ 0x08093880
     push {r4, r5, lr}
     adds r5, r0, #0
     ldr r0, .L08093A58 @ =0x08CC3B18
@@ -1369,7 +1369,7 @@ func_08093880: @ 0x08093880
 .L08093A70: .4byte 0x0000E0FF
 .L08093A74: .4byte func_0809303C
 .L08093A78: .4byte 0x06015000
-    func_end func_08093880
+    func_end ProcPrepUnit_InitScreen
 
     thumb_func_start func_08093A7C
 func_08093A7C: @ 0x08093A7C
@@ -1385,8 +1385,8 @@ func_08093A7C: @ 0x08093A7C
     bx r0
     func_end func_08093A7C
 
-    thumb_func_start func_08093AA0
-func_08093AA0: @ 0x08093AA0
+    thumb_func_start ProcPrepUnit_Idle
+ProcPrepUnit_Idle: @ 0x08093AA0
     push {r4, r5, r6, r7, lr}
     adds r5, r0, #0
     ldrh r0, [r5, #0x2c]
@@ -1726,7 +1726,7 @@ func_08093AA0: @ 0x08093AA0
     pop {r4, r5, r6, r7}
     pop {r0}
     bx r0
-    func_end func_08093AA0
+    func_end ProcPrepUnit_Idle
 
     thumb_func_start func_08093D54
 func_08093D54: @ 0x08093D54
@@ -1896,8 +1896,8 @@ func_08093E2C: @ 0x08093E2C
 .L08093E88: .4byte 0x00000385
     func_end func_08093E2C
 
-    thumb_func_start func_08093E8C
-func_08093E8C: @ 0x08093E8C
+    thumb_func_start ProcPrepUnit_OnEnd
+ProcPrepUnit_OnEnd: @ 0x08093E8C
     push {lr}
     ldr r2, [r0, #0x14]
     ldrh r1, [r0, #0x30]
@@ -1916,10 +1916,10 @@ func_08093E8C: @ 0x08093E8C
     bl EndMuralBackground_
     pop {r0}
     bx r0
-    func_end func_08093E8C
+    func_end ProcPrepUnit_OnEnd
 
-    thumb_func_start func_08093EB8
-func_08093EB8: @ 0x08093EB8
+    thumb_func_start ProcPrepUnit_OnGameStart
+ProcPrepUnit_OnGameStart: @ 0x08093EB8
     push {r4, r5, lr}
     adds r4, r0, #0
     ldr r0, [r4, #0x14]
@@ -1934,7 +1934,7 @@ func_08093EB8: @ 0x08093EB8
     pop {r4, r5}
     pop {r0}
     bx r0
-    func_end func_08093EB8
+    func_end ProcPrepUnit_OnGameStart
 
     thumb_func_start func_08093ED8
 func_08093ED8: @ 0x08093ED8
@@ -1991,8 +1991,8 @@ func_08093EF8: @ 0x08093EF8
 .L08093F3C: .4byte 0x0001000C
     func_end func_08093EF8
 
-    thumb_func_start func_08093F40
-func_08093F40: @ 0x08093F40
+    thumb_func_start PrepUnitDisableDisp
+PrepUnitDisableDisp: @ 0x08093F40
     ldr r2, .L08093F60 @ =gDispIo
     movs r0, #2
     rsbs r0, r0, #0
@@ -2011,10 +2011,10 @@ func_08093F40: @ 0x08093F40
     bx lr
     .align 2, 0
 .L08093F60: .4byte gDispIo
-    func_end func_08093F40
+    func_end PrepUnitDisableDisp
 
-    thumb_func_start func_08093F64
-func_08093F64: @ 0x08093F64
+    thumb_func_start PrepUnitEnableDisp
+PrepUnitEnableDisp: @ 0x08093F64
     ldr r2, .L08093F80 @ =gDispIo
     movs r0, #1
     ldrb r1, [r2, #1]
@@ -2031,7 +2031,7 @@ func_08093F64: @ 0x08093F64
     bx lr
     .align 2, 0
 .L08093F80: .4byte gDispIo
-    func_end func_08093F64
+    func_end PrepUnitEnableDisp
 
     thumb_func_start func_08093F84
 func_08093F84: @ 0x08093F84

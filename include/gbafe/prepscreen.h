@@ -416,22 +416,22 @@ bool ShouldPrepUnitMenuScroll(struct ProcPrepUnit *proc);
 // sub_809410C
 void ProcPrepUnit_OnInit(struct ProcPrepUnit *proc);
 void ProcPrepUnit_InitScreen(struct ProcPrepUnit *proc);
-void sub_8094374(struct ProcPrepUnit *proc);
+void func_08093A7C(struct ProcPrepUnit *proc);
 void ProcPrepUnit_Idle(struct ProcPrepUnit *proc);
-void sub_809463C(struct ProcPrepUnit *proc);
-void sub_8094684(struct ProcPrepUnit *proc);
+void func_08093D54(struct ProcPrepUnit *proc);
+void func_08093D9C(struct ProcPrepUnit *proc);
 // nullsub_11
-void sub_80946D0(struct ProcPrepUnit *proc);
-void sub_80946E8(struct ProcPrepUnit *proc);
-void sub_8094714(struct ProcPrepUnit *proc);
+void func_08093DE8(struct ProcPrepUnit *proc);
+void func_08093E00(struct ProcPrepUnit *proc);
+void func_08093E2C(struct ProcPrepUnit *proc);
 void ProcPrepUnit_OnEnd(struct ProcPrepUnit *proc);
 void ProcPrepUnit_OnGameStart(struct ProcPrepUnit *proc);
-void sub_80947C0(struct ProcPrepUnit *proc);
-void sub_80947E0(struct ProcPrepUnit *proc);
+void func_08093ED8(struct ProcPrepUnit *proc);
+void func_08093EF8(struct ProcPrepUnit *proc);
 void PrepUnitDisableDisp(struct ProcPrepUnit *proc);
 void PrepUnitEnableDisp(struct ProcPrepUnit *proc);
-void sub_809486C(struct ProcPrepUnit *proc);
-void sub_8094888(struct ProcPrepUnit *proc);
+void func_08093F84(struct ProcPrepUnit *proc);
+void func_08093FA0(struct ProcPrepUnit *proc);
 
 // PrepItemTrade_ApplyItemSwap
 // PrepItemTrade_DpadKeyHandler
@@ -666,7 +666,7 @@ extern struct ProcCmd ProcScr_PrepPromoteDebug[];
 // ??? gPrepItemTypePageLut
 // ??? gHelpTextIds_PrepItemScreen
 // ??? ProcScr_PrepItemScreen
-// ??? Sprite_08D8CDA8
+// ??? Sprite_08CC482C
 extern u16 Sprite_08CC482C[];
 extern u16 Sprite_08CC4840[];
 // ??? ProcScr_PrepUnitScreen
