@@ -1,393 +1,5 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_080958C8
-func_080958C8: @ 0x080958C8
-    push {r4, r5, r6, r7, lr}
-    mov r7, sl
-    mov r6, sb
-    mov r5, r8
-    push {r5, r6, r7}
-    sub sp, #0xc
-    adds r7, r0, #0
-    adds r5, r1, #0
-    str r2, [sp, #8]
-    adds r0, r3, #0
-    bl DecodeMsg
-    mov sl, r0
-    ldr r0, [sp, #0x2c]
-    bl GetItemIcon
-    mov r8, r0
-    mov r0, sl
-    bl GetStringTextLen
-    mov sb, r0
-    mov r1, sb
-    adds r1, #7
-    mov r0, r8
-    cmp r0, #0
-    beq .L08095900
-    movs r0, #0x68
-    b .L08095902
-.L08095900:
-    movs r0, #0x78
-.L08095902:
-    subs r0, r0, r1
-    cmp r0, #0
-    bge .L0809590A
-    adds r0, #0xf
-.L0809590A:
-    asrs r0, r0, #4
-    adds r5, r5, r0
-    ldr r1, [sp, #8]
-    lsls r6, r1, #5
-    mov r0, r8
-    cmp r0, #0
-    beq .L08095932
-    adds r4, r6, r5
-    lsls r4, r4, #1
-    ldr r0, .L08095948 @ =gBg2Tm
-    adds r4, r4, r0
-    ldr r0, [sp, #0x2c]
-    bl GetItemIcon
-    adds r1, r0, #0
-    movs r2, #0x80
-    lsls r2, r2, #7
-    adds r0, r4, #0
-    bl PutIcon
-.L08095932:
-    ldr r4, .L0809594C @ =0x02012A80
-    adds r0, r4, #0
-    bl ClearText
-    mov r1, r8
-    cmp r1, #0
-    beq .L08095950
-    adds r0, r6, #2
-    adds r0, r0, r5
-    b .L08095952
-    .align 2, 0
-.L08095948: .4byte gBg2Tm
-.L0809594C: .4byte 0x02012A80
-.L08095950:
-    adds r0, r6, r5
-.L08095952:
-    lsls r0, r0, #1
-    ldr r1, .L080959AC @ =gBg2Tm
-    adds r1, r0, r1
-    movs r0, #0
-    str r0, [sp]
-    mov r0, sl
-    str r0, [sp, #4]
-    adds r0, r4, #0
-    movs r2, #0
-    movs r3, #0
-    bl PutDrawText
-    movs r0, #4
-    bl EnableBgSync
-    lsls r0, r5, #3
-    subs r0, #4
-    str r0, [r7, #0x40]
-    ldr r1, [sp, #8]
-    lsls r0, r1, #3
-    subs r0, #4
-    str r0, [r7, #0x44]
-    mov r0, sb
-    adds r0, #7
-    cmp r0, #0
-    bge .L08095988
-    adds r0, #7
-.L08095988:
-    asrs r0, r0, #3
-    str r0, [r7, #0x48]
-    mov r1, r8
-    cmp r1, #0
-    beq .L08095996
-    adds r0, #2
-    str r0, [r7, #0x48]
-.L08095996:
-    movs r0, #2
-    str r0, [r7, #0x4c]
-    add sp, #0xc
-    pop {r3, r4, r5}
-    mov r8, r3
-    mov sb, r4
-    mov sl, r5
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080959AC: .4byte gBg2Tm
-    func_end func_080958C8
-
-    thumb_func_start func_080959B0
-func_080959B0: @ 0x080959B0
-    push {r4, r5, r6, r7, lr}
-    sub sp, #4
-    adds r7, r0, #0
-    ldr r4, [r7, #0x14]
-    movs r0, #0xe0
-    lsls r0, r0, #1
-    movs r1, #3
-    movs r2, #0
-    adds r3, r7, #0
-    bl func_08074474
-    ldr r0, [r4, #0x2c]
-    bl GetUnitCurrentHp
-    adds r1, r7, #0
-    adds r1, #0x30
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitPower
-    adds r1, r7, #0
-    adds r1, #0x31
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitSkill
-    adds r1, r7, #0
-    adds r1, #0x32
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitSpeed
-    adds r1, r7, #0
-    adds r1, #0x33
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitLuck
-    adds r1, r7, #0
-    adds r1, #0x34
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitDefense
-    adds r1, r7, #0
-    adds r1, #0x35
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitResistance
-    adds r1, r7, #0
-    adds r1, #0x36
-    strb r0, [r1]
-    ldr r1, [r4, #0x2c]
-    ldr r2, [r1, #4]
-    ldr r0, [r1]
-    ldrb r2, [r2, #0x11]
-    ldrb r0, [r0, #0x13]
-    adds r0, r2, r0
-    ldrb r1, [r1, #0x1a]
-    adds r0, r1, r0
-    adds r1, r7, #0
-    adds r1, #0x37
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    ldr r1, [r4, #0x30]
-    lsls r3, r1, #1
-    adds r2, r0, #0
-    adds r2, #0x1e
-    adds r2, r2, r3
-    ldrh r5, [r2]
-    bl ApplyItemStatBoost
-    adds r6, r0, #0
-    ldr r0, [r4, #0x2c]
-    movs r1, #0
-    bl func_08094BD4
-    ldr r0, [r4, #0x2c]
-    bl func_08094D74
-    ldr r0, [r4, #0x2c]
-    bl GetUnitCurrentHp
-    adds r1, r7, #0
-    adds r1, #0x38
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitPower
-    adds r1, r7, #0
-    adds r1, #0x39
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitSkill
-    adds r1, r7, #0
-    adds r1, #0x3a
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitSpeed
-    adds r1, r7, #0
-    adds r1, #0x3b
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitLuck
-    adds r1, r7, #0
-    adds r1, #0x3c
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitDefense
-    adds r1, r7, #0
-    adds r1, #0x3d
-    strb r0, [r1]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitResistance
-    adds r1, r7, #0
-    adds r1, #0x3e
-    strb r0, [r1]
-    ldr r1, [r4, #0x2c]
-    ldr r2, [r1, #4]
-    ldr r0, [r1]
-    ldrb r2, [r2, #0x11]
-    ldrb r0, [r0, #0x13]
-    adds r0, r2, r0
-    ldrb r1, [r1, #0x1a]
-    adds r0, r1, r0
-    adds r1, r7, #0
-    adds r1, #0x3f
-    strb r0, [r1]
-    str r5, [sp]
-    adds r0, r7, #0
-    movs r1, #0xf
-    movs r2, #0xe
-    adds r3, r6, #0
-    bl func_080958C8
-    movs r4, #0
-.L08095ACC:
-    adds r0, r7, #0
-    adds r0, #0x30
-    adds r3, r0, r4
-    adds r0, #8
-    adds r2, r0, r4
-    ldrb r0, [r3]
-    ldrb r1, [r2]
-    cmp r0, r1
-    beq .L08095AFA
-    asrs r1, r4, #2
-    lsls r0, r1, #1
-    adds r0, r0, r1
-    lsls r0, r0, #4
-    adds r0, #0xb8
-    movs r1, #3
-    ands r1, r4
-    lsls r1, r1, #4
-    adds r1, #0x32
-    ldrb r2, [r2]
-    ldrb r3, [r3]
-    subs r2, r2, r3
-    bl func_08074744
-.L08095AFA:
-    adds r4, #1
-    cmp r4, #7
-    ble .L08095ACC
-    movs r0, #0x78
-    str r0, [r7, #0x2c]
-    ldr r0, .L08095B20 @ =gPlaySt
-    adds r0, #0x41
-    ldrb r0, [r0]
-    lsls r0, r0, #0x1e
-    cmp r0, #0
-    blt .L08095B16
-    ldr r0, .L08095B24 @ =0x0000037A
-    bl m4aSongNumStart
-.L08095B16:
-    add sp, #4
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08095B20: .4byte gPlaySt
-.L08095B24: .4byte 0x0000037A
-    func_end func_080959B0
-
-    thumb_func_start func_08095B28
-func_08095B28: @ 0x08095B28
-    push {r4, r5, lr}
-    sub sp, #4
-    adds r5, r0, #0
-    ldr r0, [r5, #0x40]
-    ldr r1, [r5, #0x44]
-    ldr r2, [r5, #0x48]
-    ldr r3, [r5, #0x4c]
-    ldr r4, .L08095B64 @ =0x0000A580
-    str r4, [sp]
-    bl func_08092CB8
-    ldr r0, [r5, #0x2c]
-    subs r0, #1
-    str r0, [r5, #0x2c]
-    cmp r0, #0
-    beq .L08095B56
-    ldr r0, .L08095B68 @ =gpKeySt
-    ldr r1, [r0]
-    movs r0, #3
-    ldrh r1, [r1, #8]
-    ands r0, r1
-    cmp r0, #0
-    beq .L08095B5C
-.L08095B56:
-    adds r0, r5, #0
-    bl Proc_Break
-.L08095B5C:
-    add sp, #4
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08095B64: .4byte 0x0000A580
-.L08095B68: .4byte gpKeySt
-    func_end func_08095B28
-
-    thumb_func_start func_08095B6C
-func_08095B6C: @ 0x08095B6C
-    push {r4, r5, lr}
-    ldr r4, [r0, #0x14]
-    ldr r0, [r4, #0x2c]
-    bl GetUnitItemCount
-    adds r5, r0, #0
-    ldr r0, .L08095B94 @ =0x02023FFE
-    movs r1, #0xe
-    movs r2, #1
-    movs r3, #0
-    bl TmFillRect_thm
-    cmp r5, #0
-    bne .L08095B98
-    adds r0, r4, #0
-    movs r1, #5
-    bl Proc_Goto
-    b .L08095BB4
-    .align 2, 0
-.L08095B94: .4byte 0x02023FFE
-.L08095B98:
-    ldr r0, [r4, #0x30]
-    cmp r0, r5
-    blt .L08095BA2
-    subs r0, #1
-    str r0, [r4, #0x30]
-.L08095BA2:
-    ldr r1, [r4, #0x30]
-    lsls r1, r1, #4
-    adds r1, #0x48
-    movs r3, #0x80
-    lsls r3, r3, #4
-    movs r0, #0x10
-    movs r2, #0xb
-    bl ShowSysHandCursor
-.L08095BB4:
-    ldr r0, .L08095BE8 @ =0x02022EA4
-    ldr r1, .L08095BEC @ =0x02012A20
-    ldr r2, [r4, #0x2c]
-    movs r3, #1
-    bl func_08094230
-    ldr r0, [r4, #0x2c]
-    ldr r1, [r4, #0x30]
-    bl func_08094EF4
-    movs r0, #0
-    bl func_080A8A78
-    bl func_0807453C
-    movs r0, #5
-    bl EnableBgSync
-    ldr r0, .L08095BF0 @ =0x06014000
-    movs r1, #1
-    rsbs r1, r1, #0
-    bl LoadHelpBoxGfx
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L08095BE8: .4byte 0x02022EA4
-.L08095BEC: .4byte 0x02012A20
-.L08095BF0: .4byte 0x06014000
-    func_end func_08095B6C
-
     thumb_func_start func_08095BF4
 func_08095BF4: @ 0x08095BF4
     push {r4, r5, r6, lr}
@@ -560,7 +172,7 @@ func_08095CA8: @ 0x08095CA8
     adds r4, r5, #2
     add r4, sl
     adds r0, r7, #0
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     adds r0, r4, #0
     movs r2, #0x80
@@ -634,7 +246,7 @@ func_08095DC0: @ 0x08095DC0
     lsls r4, r4, #6
     adds r4, #2
     add r4, r8
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     adds r0, r4, #0
     movs r2, #0x80
@@ -712,7 +324,7 @@ func_08095E24: @ 0x08095E24
     bl Text_InsertDrawString
     adds r5, r4, #2
     adds r0, r6, #0
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     movs r2, #0x80
     lsls r2, r2, #7
@@ -1032,7 +644,7 @@ func_08096110: @ 0x08096110
     movs r1, #0x22
     movs r2, #5
     movs r3, #4
-    bl func_08092CB8
+    bl PrepItemDrawPopupBox
     ldr r4, .L08096154 @ =0x08B905F8
     ldr r0, .L08096158 @ =0x0000B080
     str r0, [sp]
@@ -1069,7 +681,7 @@ func_08096160: @ 0x08096160
     movs r1, #0x22
     movs r2, #5
     movs r3, #2
-    bl func_08092CB8
+    bl PrepItemDrawPopupBox
     ldr r3, .L08096190 @ =0x08B905F8
     ldr r0, .L08096194 @ =0x0000B080
     str r0, [sp]
@@ -1096,7 +708,7 @@ func_08096198: @ 0x08096198
     movs r1, #0x32
     movs r2, #5
     movs r3, #2
-    bl func_08092CB8
+    bl PrepItemDrawPopupBox
     ldr r3, .L080961C8 @ =0x08B905F8
     ldr r0, .L080961CC @ =0x0000B088
     str r0, [sp]
@@ -1602,7 +1214,7 @@ func_08096604: @ 0x08096604
     adds r1, r4, #0
     bl func_08095C28
     movs r0, #0
-    bl func_080A8A78
+    bl DisableUiCursorHand
     adds r0, r4, #0
     bl func_08095FCC
     adds r0, r4, #0
@@ -5433,7 +5045,7 @@ func_08098418: @ 0x08098418
 .L080984C0: .4byte 0x000003AE
 .L080984C4:
     movs r0, #0
-    bl func_080A8A78
+    bl DisableUiCursorHand
     adds r0, r5, #0
     bl Proc_Break
     adds r0, r5, #0
@@ -5445,7 +5057,7 @@ func_08098418: @ 0x08098418
     cmp r0, #0
     beq .L08098508
     movs r0, #0
-    bl func_080A8A78
+    bl DisableUiCursorHand
     adds r0, r5, #0
     bl Proc_Break
     ldr r0, .L08098500 @ =gPlaySt
@@ -5732,7 +5344,7 @@ func_0809871C: @ 0x0809871C
     movs r1, #0x68
     movs r2, #8
     movs r3, #4
-    bl func_08092CB8
+    bl PrepItemDrawPopupBox
     ldr r4, .L0809877C @ =0x08B905F8
     ldr r0, .L08098780 @ =0x0000B088
     str r0, [sp]
@@ -6320,7 +5932,7 @@ func_08098C18: @ 0x08098C18
     ldrh r0, [r0]
     bl func_080987E4
     movs r0, #0
-    bl func_080A8A78
+    bl DisableUiCursorHand
     ldr r0, .L08098C74 @ =func_0809871C
     bl func_080A9338
     bl Proc_End
@@ -34949,7 +34561,7 @@ func_080A69E0: @ 0x080A69E0
     movs r1, #1
     bl DisplaySysHandCursorTextShadow
     movs r0, #0
-    bl func_080A8A78
+    bl DisableUiCursorHand
     adds r0, r4, #0
     bl func_080A66D8
     ldr r0, [r4, #0x2c]
@@ -39102,8 +38714,8 @@ func_080A8A40: @ 0x080A8A40
 .L080A8A74: .4byte 0x08CE49F8
     func_end func_080A8A40
 
-    thumb_func_start func_080A8A78
-func_080A8A78: @ 0x080A8A78
+    thumb_func_start DisableUiCursorHand
+DisableUiCursorHand: @ 0x080A8A78
     push {r4, lr}
     adds r4, r0, #0
     ldr r0, .L080A8A94 @ =0x08CE49F8
@@ -39120,7 +38732,7 @@ func_080A8A78: @ 0x080A8A78
     bx r0
     .align 2, 0
 .L080A8A94: .4byte 0x08CE49F8
-    func_end func_080A8A78
+    func_end DisableUiCursorHand
 
     thumb_func_start func_080A8A98
 func_080A8A98: @ 0x080A8A98
@@ -48095,7 +47707,7 @@ func_080ACCF4: @ 0x080ACCF4
     adds r1, r4, #0
     bl PutNumberOrBlank
     adds r0, r7, #0
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     movs r2, #0x80
     lsls r2, r2, #7
@@ -48116,7 +47728,7 @@ func_080ACCF4: @ 0x080ACCF4
     movs r3, #0
     bl PutDrawText
     adds r0, r7, #0
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     movs r2, #0x80
     lsls r2, r2, #7
@@ -49330,7 +48942,7 @@ func_080AD7B4: @ 0x080AD7B4
     movs r0, #3
     bl EnableBgSync
     movs r0, #0
-    bl func_080A8A78
+    bl DisableUiCursorHand
     adds r0, r4, #0
     adds r0, #0x29
     ldrb r0, [r0]
@@ -49411,7 +49023,7 @@ func_080AD820: @ 0x080AD820
     bl func_080A0810
     movs r0, #0
     str r0, [r4, #0x30]
-    bl func_080A8A78
+    bl DisableUiCursorHand
     ldrb r6, [r6]
     lsls r1, r6, #4
     movs r2, #0x2c
@@ -49482,7 +49094,7 @@ func_080AD820: @ 0x080AD820
     add r0, sl
     adds r4, r4, r0
     ldr r0, [sp, #0x2c]
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     movs r2, #0x80
     lsls r2, r2, #7

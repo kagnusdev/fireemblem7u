@@ -601,7 +601,7 @@ func_080918B4: @ 0x080918B4
     movs r1, #0x58
     movs r2, #9
     movs r3, #4
-    bl func_08092CB8
+    bl PrepItemDrawPopupBox
     add sp, #4
     pop {r0}
     bx r0
@@ -619,7 +619,7 @@ func_080918D4: @ 0x080918D4
     movs r1, #0x5c
     movs r2, #0xa
     movs r3, #5
-    bl func_08092CB8
+    bl PrepItemDrawPopupBox
     add sp, #4
     pop {r0}
     bx r0
@@ -637,7 +637,7 @@ func_080918F4: @ 0x080918F4
     movs r1, #0x50
     movs r2, #9
     movs r3, #6
-    bl func_08092CB8
+    bl PrepItemDrawPopupBox
     add sp, #4
     pop {r0}
     bx r0
@@ -1943,7 +1943,7 @@ func_08092220: @ 0x08092220
     movs r0, #0xff
     strb r0, [r2]
     movs r0, #0
-    bl func_080A8A78
+    bl DisableUiCursorHand
     ldr r0, .L0809243C @ =gPlaySt
     adds r0, #0x41
     ldrb r0, [r0]
@@ -2736,7 +2736,7 @@ func_080929D0: @ 0x080929D0
     bl Text_DrawString
 .L08092A84:
     adds r0, r5, #0
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     mov r0, sl
     movs r2, #0x80
@@ -3017,8 +3017,8 @@ func_08092C44: @ 0x08092C44
     bx r0
     func_end func_08092C44
 
-    thumb_func_start func_08092CB8
-func_08092CB8: @ 0x08092CB8
+    thumb_func_start PrepItemDrawPopupBox
+PrepItemDrawPopupBox: @ 0x08092CB8
     push {r4, r5, r6, r7, lr}
     mov r7, sl
     mov r6, sb
@@ -3288,7 +3288,7 @@ func_08092CB8: @ 0x08092CB8
 .L08092EC8: .4byte 0x08B905E8
 .L08092ECC: .4byte 0x00002008
 .L08092ED0: .4byte 0x08B90608
-    func_end func_08092CB8
+    func_end PrepItemDrawPopupBox
 
     thumb_func_start func_08092ED4
 func_08092ED4: @ 0x08092ED4

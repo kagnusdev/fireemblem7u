@@ -160,6 +160,7 @@ SECTIONS
         asm/prep_unitselect.o(.text);
         asm/prep_itemtrade.o(.text);
         asm/prep_itemuse.o(.text);
+        src/prep_itemusemind.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -419,6 +420,9 @@ SECTIONS
         . = 0x01068C; src/prepscreen.o(ewram_overlay_0);
         . = 0x012468; gUnk_02012468 = .;
         . = 0x012968; gUnk_02012968 = .;
+        . = 0x0129A8; gPrepItemTexts = .;
+        . = 0x012AA0; gPrepUnitTexts = .;
+        . = 0x012BF8; sSupportScreenUnitCount = .;
     }
 
     ewram_overlay_banim __ewram_start (NOLOAD) : ALIGN(4)

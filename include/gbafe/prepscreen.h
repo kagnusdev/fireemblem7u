@@ -435,7 +435,7 @@ void func_08093FA0(struct ProcPrepUnit *proc);
 
 // PrepItemTrade_ApplyItemSwap
 // PrepItemTrade_DpadKeyHandler
-void sub_8094AC0(u16 * tm, struct Text * text, struct Unit * unit, u8 checkPrepUsability);
+void func_08094230(u16 * tm, struct Text * text, struct Unit * unit, u8 checkPrepUsability);
 // sub_8094BA4
 // sub_8094BE0
 // sub_8094EC0
@@ -452,8 +452,8 @@ struct ProcPrepItemUse {
 // PrepItemUseTryMoveHand
 // DrawPrepScreenItemUseStatLabels
 void DrawPrepScreenItemUseStatBars(struct Unit * unit, int mask);
-void sub_80955D0(struct Unit * unit);
-void sub_8095750(struct Unit * unit, int slot);
+void func_08094D74(struct Unit * unit);
+void func_08094EF4(struct Unit * unit, int slot);
 // sub_8095800
 // sub_8095824
 // sub_8095830

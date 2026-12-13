@@ -268,8 +268,8 @@ func_08094A20: @ 0x08094A20
 .L08094BD0: .4byte 0xFFFFFE04
     func_end func_08094A20
 
-    thumb_func_start func_08094BD4
-func_08094BD4: @ 0x08094BD4
+    thumb_func_start DrawPrepScreenItemUseStatBars
+DrawPrepScreenItemUseStatBars: @ 0x08094BD4
     push {r4, r5, r6, r7, lr}
     mov r7, r8
     push {r7}
@@ -464,7 +464,7 @@ func_08094BD4: @ 0x08094BD4
     bx r0
     .align 2, 0
 .L08094D70: .4byte gBg0Tm
-    func_end func_08094BD4
+    func_end DrawPrepScreenItemUseStatBars
 
     thumb_func_start func_08094D74
 func_08094D74: @ 0x08094D74
@@ -908,7 +908,7 @@ func_08094FE4: @ 0x08094FE4
     bl func_08094D74
     ldr r0, [r7, #0x2c]
     movs r1, #0
-    bl func_08094BD4
+    bl DrawPrepScreenItemUseStatBars
     ldr r0, [r7, #0x2c]
     bl GetUnitPortraitId
     adds r1, r0, #0
@@ -1375,7 +1375,7 @@ func_08095528: @ 0x08095528
     movs r1, #0x64
     movs r2, #0xd
     movs r3, #4
-    bl func_08092CB8
+    bl PrepItemDrawPopupBox
     ldr r5, .L08095584 @ =gpKeySt
     ldr r1, [r5]
     ldrh r3, [r1, #8]
@@ -1392,7 +1392,7 @@ func_08095528: @ 0x08095528
     movs r2, #0xb
     bl ShowSysHandCursor
     movs r0, #0
-    bl func_080A8A78
+    bl DisableUiCursorHand
     bl func_080954EC
     ldr r0, .L08095588 @ =gPlaySt
     adds r0, #0x41
@@ -1454,7 +1454,7 @@ func_08095528: @ 0x08095528
     bl m4aSongNumStart
 .L080955F0:
     movs r0, #0
-    bl func_080A8A78
+    bl DisableUiCursorHand
 .L080955F6:
     adds r0, r4, #0
     bl Proc_Break

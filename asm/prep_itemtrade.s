@@ -404,7 +404,7 @@ func_08094230: @ 0x08094230
     adds r1, r7, #0
     bl PutNumberOrBlank
     adds r0, r6, #0
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     mov r0, r8
     movs r2, #0x80
@@ -451,7 +451,7 @@ func_08094314: @ 0x08094314
     adds r0, #0x1e
     adds r0, r0, r1
     ldrh r0, [r0]
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     adds r0, r4, #0
     movs r2, #0x80
@@ -962,7 +962,7 @@ func_08094630: @ 0x08094630
     bl m4aSongNumStart
 .L08094784:
     movs r0, #0
-    bl func_080A8A78
+    bl DisableUiCursorHand
     ldr r1, [r6, #0x38]
     str r1, [r6, #0x34]
     movs r0, #0xff
@@ -1016,7 +1016,7 @@ func_08094630: @ 0x08094630
     bl m4aSongNumStart
 .L080947F4:
     movs r0, #0
-    bl func_080A8A78
+    bl DisableUiCursorHand
     b .L08094926
     .align 2, 0
 .L080947FC: .4byte gPlaySt

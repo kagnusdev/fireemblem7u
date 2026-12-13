@@ -1363,7 +1363,7 @@ DoItemStatBoostAction: @ 0x0802CE60
     bl m4aSongNumStart
 .L0802CE9A:
     adds r0, r6, #0
-    bl GetItemIcon
+    bl GetItemIconId
     adds r4, r0, #0
     adds r0, r5, #0
     bl DecodeMsg

@@ -584,7 +584,7 @@ func_080933C4: @ 0x080933C4
     adds r0, r0, r1
     ldrh r4, [r0]
     adds r0, r4, #0
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     mov r0, sb
     movs r2, #0x80

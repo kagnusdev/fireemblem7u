@@ -7793,7 +7793,7 @@ func_08031A98: @ 0x08031A98
     movs r1, #2
     bl PutNumberOrBlank
     adds r0, r4, #0
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     adds r0, r6, #0
     movs r2, #0x80
@@ -7919,7 +7919,7 @@ func_08031BA8: @ 0x08031BA8
     lsls r4, r4, #1
     add r4, r8
     adds r0, r6, #0
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     adds r0, r4, #0
     movs r2, #0x80
@@ -8066,7 +8066,7 @@ func_08031CBC: @ 0x08031CBC
     lsls r4, r4, #1
     add r4, r8
     adds r0, r6, #0
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     adds r0, r4, #0
     movs r2, #0x80
@@ -11464,7 +11464,7 @@ func_08033668: @ 0x08033668
     ldr r0, .L08033880 @ =0x0203A470
     adds r0, #0x4a
     ldrh r0, [r0]
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     movs r2, #0x80
     lsls r2, r2, #7
@@ -11475,7 +11475,7 @@ func_08033668: @ 0x08033668
     adds r0, r6, #0
     adds r0, #0x4a
     ldrh r0, [r0]
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     movs r2, #0xc0
     lsls r2, r2, #6
@@ -11722,7 +11722,7 @@ func_08033888: @ 0x08033888
     ldr r0, .L08033ACC @ =0x0203A470
     adds r0, #0x4a
     ldrh r0, [r0]
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     movs r2, #0x80
     lsls r2, r2, #7
@@ -11733,7 +11733,7 @@ func_08033888: @ 0x08033888
     adds r0, r6, #0
     adds r0, #0x4a
     ldrh r0, [r0]
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     movs r2, #0xc0
     lsls r2, r2, #6

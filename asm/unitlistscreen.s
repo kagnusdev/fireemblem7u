@@ -281,7 +281,7 @@ func_08088DC0: @ 0x08088DC0
     bl GetUnitEquippedWeapon
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
-    bl GetItemIcon
+    bl GetItemIconId
     str r0, [r7]
 .L08088E12:
     adds r5, #1
@@ -4455,7 +4455,7 @@ func_0808AD00: @ 0x0808AD00
     bl GetUnitEquippedWeapon
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     movs r2, #0x80
     lsls r2, r2, #7
@@ -4467,7 +4467,7 @@ func_0808AD00: @ 0x0808AD00
     bl GetUnitEquippedWeapon
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
-    bl GetItemIcon
+    bl GetItemIconId
     bl func_08088D8C
 .L0808AF2A:
     ldr r3, [sp, #0x50]
@@ -4832,7 +4832,7 @@ func_0808AD00: @ 0x0808AD00
     bl GetUnitEquippedWeapon
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     movs r2, #0x80
     lsls r2, r2, #7
@@ -4843,7 +4843,7 @@ func_0808AD00: @ 0x0808AD00
     bl GetUnitEquippedWeapon
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
-    bl GetItemIcon
+    bl GetItemIconId
     bl func_08088D8C
 .L0808B254:
     ldr r5, [sp, #0x54]

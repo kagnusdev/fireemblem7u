@@ -2763,8 +2763,8 @@ GetItemBonuses: @ 0x080173E8
 .L080173FC: .4byte 0x08BE222C
     func_end GetItemBonuses
 
-    thumb_func_start GetItemIcon
-GetItemIcon: @ 0x08017400
+    thumb_func_start GetItemIconId
+GetItemIconId: @ 0x08017400
     cmp r0, #0
     beq .L0801741C
     movs r1, #0xff
@@ -2783,7 +2783,7 @@ GetItemIcon: @ 0x08017400
     rsbs r0, r0, #0
 .L08017420:
     bx lr
-    func_end GetItemIcon
+    func_end GetItemIconId
 
     thumb_func_start GetItemWeaponEffect
 GetItemWeaponEffect: @ 0x08017424

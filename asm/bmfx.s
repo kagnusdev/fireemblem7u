@@ -3928,7 +3928,7 @@ func_0801F190: @ 0x0801F190
     subs r5, #2
     adds r4, r4, r5
     adds r0, r7, #0
-    bl GetItemIcon
+    bl GetItemIconId
     adds r1, r0, #0
     movs r2, #0x80
     lsls r2, r2, #7

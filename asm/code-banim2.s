@@ -9480,7 +9480,7 @@ func_0806B1A4: @ 0x0806B1A4
     movs r1, #0x12
     bl ApplyIconPalette
     mov r0, sb
-    bl GetItemIcon
+    bl GetItemIconId
 .L0806B380:
     movs r1, #0x40
     bl PutIconObjImg

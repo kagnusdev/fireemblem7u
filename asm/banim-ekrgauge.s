@@ -355,7 +355,7 @@ func_0804C1D0: @ 0x0804C1D0
     ldr r0, [r0]
     adds r0, #0x4a
     ldrh r0, [r0]
-    bl GetItemIcon
+    bl GetItemIconId
     movs r1, #0xee
     lsls r1, r1, #1
     bl PutIconObjImg
@@ -363,7 +363,7 @@ func_0804C1D0: @ 0x0804C1D0
     ldr r0, [r0]
     adds r0, #0x4a
     ldrh r0, [r0]
-    bl GetItemIcon
+    bl GetItemIconId
     movs r1, #0xef
     lsls r1, r1, #1
     bl PutIconObjImg

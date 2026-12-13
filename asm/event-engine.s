@@ -297,7 +297,7 @@ func_0800A7E4: @ 0x0800A7E4
     strb r4, [r0]
     ldr r0, .L0800A870 @ =0x03000108
     ldrh r0, [r0]
-    bl GetItemIcon
+    bl GetItemIconId
     strh r0, [r6, #0x3e]
     adds r0, r6, #0
     adds r0, #0x42
