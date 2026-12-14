@@ -161,6 +161,7 @@ SECTIONS
         asm/prep_itemtrade.o(.text);
         asm/prep_itemuse.o(.text);
         src/prep_itemusemind.o(.text);
+        asm/prep_itemsupply.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
