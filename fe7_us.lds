@@ -164,6 +164,7 @@ SECTIONS
         asm/prep_itemsupply.o(.text);
         asm/prep_itemlist.o(.text);
         asm/prep_itemsell.o(.text);
+        asm/prep_fortune.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
