@@ -168,6 +168,7 @@ SECTIONS
         asm/prep_8099358.o(.text);
         asm/prep_uisupport.o(.text);
         asm/prep.o(.text);
+        src/save_core.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -260,6 +261,8 @@ SECTIONS
         . = ALIGN(4); src/prepscreen.o(.rodata);
         . = ALIGN(4); src/prep_atmenu.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_7);
+        . = ALIGN(4); src/save_core.o(.rodata);
+        . = ALIGN(4); asm/rodata.o(.rodata_1_8);
         . = ALIGN(4); src/m4a.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_2);
         . = ALIGN(4); *libc.a:vfprintf.o(.rodata);
@@ -338,6 +341,8 @@ SECTIONS
         . = ALIGN(4); src/prep_itemscreen.o(.data);
         . = ALIGN(4); src/prep_unitselect.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_8);
+        . = ALIGN(4); src/save_core.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_9);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
         /* libc */
@@ -525,6 +530,8 @@ SECTIONS
         . = ALIGN(4); src/chapter-title.o(ewram_data);
         . = 0x03E788;
         . = ALIGN(4); src/prepscreen.o(ewram_data);
+        . = 0x03E798;
+        . = ALIGN(4); src/save_core.o(ewram_data);
 
         . = 0x03EEA8;
         . = ALIGN(4); end = .;

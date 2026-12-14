@@ -448,7 +448,7 @@ func_0809B1C4: @ 0x0809B1C4
 .L0809B35C:
     add r4, sp, #0x28
     adds r0, r4, #0
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     ldr r0, .L0809B3D4 @ =0x0000055B
     bl DecodeMsg
     bl SetTacticianName

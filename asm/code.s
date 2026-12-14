@@ -1,691 +1,5 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start SramInit
-SramInit: @ 0x0809E404
-    push {r4, r5, lr}
-    sub sp, #8
-    ldr r0, .L0809E45C @ =0x12345678
-    str r0, [sp]
-    ldr r0, .L0809E460 @ =0x87654321
-    str r0, [sp, #4]
-    bl SetSramFastFunc
-    ldr r2, .L0809E464 @ =0x04000200
-    ldrh r0, [r2]
-    movs r3, #0x80
-    lsls r3, r3, #6
-    adds r1, r3, #0
-    orrs r0, r1
-    strh r0, [r2]
-    ldr r5, .L0809E468 @ =0x08CE3B58
-    ldr r1, [r5]
-    ldr r4, .L0809E46C @ =0x000073B8
-    adds r1, r1, r4
-    mov r0, sp
-    movs r2, #4
-    bl WriteSramFast
-    ldr r2, .L0809E470 @ =0x03005E70
-    ldr r0, [r5]
-    adds r0, r0, r4
-    add r1, sp, #4
-    ldr r3, [r2]
-    movs r2, #4
-    bl _call_via_r3
-    ldr r3, .L0809E474 @ =0x0203E79A
-    movs r2, #0
-    ldr r1, [sp, #4]
-    ldr r0, [sp]
-    cmp r1, r0
-    bne .L0809E450
-    movs r2, #1
-.L0809E450:
-    strb r2, [r3]
-    add sp, #8
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0809E45C: .4byte 0x12345678
-.L0809E460: .4byte 0x87654321
-.L0809E464: .4byte 0x04000200
-.L0809E468: .4byte 0x08CE3B58
-.L0809E46C: .4byte 0x000073B8
-.L0809E470: .4byte 0x03005E70
-.L0809E474: .4byte 0x0203E79A
-    func_end SramInit
-
-    thumb_func_start func_0809E478
-func_0809E478: @ 0x0809E478
-    ldr r0, .L0809E484 @ =0x0203E79A
-    ldrb r0, [r0]
-    lsls r0, r0, #0x18
-    asrs r0, r0, #0x18
-    bx lr
-    .align 2, 0
-.L0809E484: .4byte 0x0203E79A
-    func_end func_0809E478
-
-    thumb_func_start func_0809E488
-func_0809E488: @ 0x0809E488
-    push {r4, r5, r6, lr}
-    sub sp, #0x40
-    movs r1, #1
-    rsbs r1, r1, #0
-    add r0, sp, #0x3c
-.L0809E492:
-    str r1, [r0]
-    subs r0, #4
-    cmp r0, sp
-    bge .L0809E492
-    movs r4, #0
-    ldr r6, .L0809E4BC @ =0x08CE3B58
-    ldr r5, .L0809E4C0 @ =0x000001FF
-.L0809E4A0:
-    lsls r0, r4, #6
-    ldr r1, [r6]
-    adds r1, r1, r0
-    mov r0, sp
-    movs r2, #0x40
-    bl WriteAndVerifySramFast
-    adds r4, #1
-    cmp r4, r5
-    ble .L0809E4A0
-    add sp, #0x40
-    pop {r4, r5, r6}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0809E4BC: .4byte 0x08CE3B58
-.L0809E4C0: .4byte 0x000001FF
-    func_end func_0809E488
-
-    thumb_func_start func_0809E4C4
-func_0809E4C4: @ 0x0809E4C4
-    push {r4, lr}
-    adds r2, r0, #0
-    movs r3, #0
-    movs r4, #0
-    lsrs r0, r1, #0x1f
-    adds r1, r1, r0
-    asrs r1, r1, #1
-    cmp r3, r1
-    bge .L0809E4E4
-.L0809E4D6:
-    ldrh r0, [r2]
-    adds r3, r3, r0
-    eors r4, r0
-    adds r2, #2
-    subs r1, #1
-    cmp r1, #0
-    bne .L0809E4D6
-.L0809E4E4:
-    adds r0, r3, r4
-    lsls r0, r0, #0x10
-    lsrs r0, r0, #0x10
-    pop {r4}
-    pop {r1}
-    bx r1
-    func_end func_0809E4C4
-
-    thumb_func_start LoadMetaSave
-LoadMetaSave: @ 0x0809E4F0
-    push {r4, r5, lr}
-    sub sp, #0x64
-    adds r5, r0, #0
-    bl func_0809E478
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0809E564
-    cmp r5, #0
-    bne .L0809E506
-    mov r5, sp
-.L0809E506:
-    ldr r1, .L0809E550 @ =0x03005E70
-    ldr r0, .L0809E554 @ =0x08CE3B58
-    ldr r0, [r0]
-    ldr r3, [r1]
-    adds r1, r5, #0
-    movs r2, #0x64
-    bl _call_via_r3
-    ldr r1, .L0809E558 @ =0x0840F430
-    adds r0, r5, #0
-    bl func_080130B4
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L0809E564
-    ldr r1, [r5, #8]
-    ldr r0, .L0809E55C @ =0x00030317
-    cmp r1, r0
-    bne .L0809E564
-    ldr r0, .L0809E560 @ =0x0000200A
-    ldrh r1, [r5, #0xc]
-    cmp r1, r0
-    bne .L0809E564
-    adds r4, r5, #0
-    adds r4, #0x60
-    adds r0, r5, #0
-    movs r1, #0x50
-    bl func_0809E4C4
-    lsls r0, r0, #0x10
-    lsrs r0, r0, #0x10
-    ldrh r4, [r4]
-    cmp r4, r0
-    bne .L0809E564
-    movs r0, #1
-    b .L0809E566
-    .align 2, 0
-.L0809E550: .4byte 0x03005E70
-.L0809E554: .4byte 0x08CE3B58
-.L0809E558: .4byte 0x0840F430
-.L0809E55C: .4byte 0x00030317
-.L0809E560: .4byte 0x0000200A
-.L0809E564:
-    movs r0, #0
-.L0809E566:
-    add sp, #0x64
-    pop {r4, r5}
-    pop {r1}
-    bx r1
-    func_end LoadMetaSave
-
-    thumb_func_start SaveMetaSave
-SaveMetaSave: @ 0x0809E570
-    push {r4, lr}
-    adds r4, r0, #0
-    movs r1, #0x50
-    bl func_0809E4C4
-    adds r1, r4, #0
-    adds r1, #0x60
-    strh r0, [r1]
-    ldr r0, .L0809E594 @ =0x08CE3B58
-    ldr r1, [r0]
-    adds r0, r4, #0
-    movs r2, #0x64
-    bl WriteAndVerifySramFast
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0809E594: .4byte 0x08CE3B58
-    func_end SaveMetaSave
-
-    thumb_func_start func_0809E598
-func_0809E598: @ 0x0809E598
-    push {lr}
-    ldr r1, .L0809E5A8 @ =0x08CE3B58
-    ldr r1, [r1]
-    movs r2, #0x64
-    bl WriteAndVerifySramFast
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0809E5A8: .4byte 0x08CE3B58
-    func_end func_0809E598
-
-    thumb_func_start func_0809E5AC
-func_0809E5AC: @ 0x0809E5AC
-    push {r4, lr}
-    sub sp, #0x64
-    bl func_0809E488
-    ldr r1, .L0809E678 @ =0x0840F430
-    mov r0, sp
-    bl StringCopy
-    ldr r0, .L0809E67C @ =0x00030317
-    str r0, [sp, #8]
-    mov r1, sp
-    movs r3, #0
-    ldr r0, .L0809E680 @ =0x0000200A
-    strh r0, [r1, #0xc]
-    movs r0, #2
-    rsbs r0, r0, #0
-    ldrb r2, [r1, #0xe]
-    ands r0, r2
-    strb r0, [r1, #0xe]
-    mov r2, sp
-    movs r1, #3
-    rsbs r1, r1, #0
-    ands r1, r0
-    strb r1, [r2, #0xe]
-    movs r0, #5
-    rsbs r0, r0, #0
-    ands r0, r1
-    strb r0, [r2, #0xe]
-    movs r1, #9
-    rsbs r1, r1, #0
-    ands r1, r0
-    strb r1, [r2, #0xe]
-    movs r0, #0x11
-    rsbs r0, r0, #0
-    ands r0, r1
-    strb r0, [r2, #0xe]
-    movs r1, #0x21
-    rsbs r1, r1, #0
-    ands r1, r0
-    strb r1, [r2, #0xe]
-    movs r0, #0x41
-    rsbs r0, r0, #0
-    ands r0, r1
-    strb r0, [r2, #0xe]
-    mov r1, sp
-    movs r0, #0
-    strb r0, [r1, #0xe]
-    mov r0, sp
-    strb r3, [r0, #0xf]
-    strb r3, [r0, #0x10]
-    ldr r0, [sp, #0x10]
-    ldr r1, .L0809E684 @ =0xFF0000FF
-    ands r0, r1
-    str r0, [sp, #0x10]
-    mov r0, sp
-    adds r0, #0x63
-    strb r3, [r0]
-    subs r0, #1
-    strb r3, [r0]
-    mov r1, sp
-    movs r0, #0x20
-    rsbs r0, r0, #0
-    ldrb r2, [r1, #0x13]
-    ands r0, r2
-    strb r0, [r1, #0x13]
-    movs r0, #0
-    bl SetLang
-    add r3, sp, #0x20
-    add r4, sp, #0x40
-    add r1, sp, #0x14
-    movs r2, #0
-    mov r0, sp
-    adds r0, #0x1f
-.L0809E640:
-    strb r2, [r0]
-    subs r0, #1
-    cmp r0, r1
-    bge .L0809E640
-    adds r1, r3, #0
-    movs r2, #0
-    adds r0, r1, #0
-    adds r0, #0x1f
-.L0809E650:
-    strb r2, [r0]
-    subs r0, #1
-    cmp r0, r1
-    bge .L0809E650
-    adds r1, r4, #0
-    movs r2, #0
-    adds r0, r1, #0
-    adds r0, #0x1f
-.L0809E660:
-    strb r2, [r0]
-    subs r0, #1
-    cmp r0, r1
-    bge .L0809E660
-    mov r0, sp
-    bl SaveMetaSave
-    add sp, #0x64
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0809E678: .4byte 0x0840F430
-.L0809E67C: .4byte 0x00030317
-.L0809E680: .4byte 0x0000200A
-.L0809E684: .4byte 0xFF0000FF
-    func_end func_0809E5AC
-
-    thumb_func_start func_0809E688
-func_0809E688: @ 0x0809E688
-    push {lr}
-    sub sp, #0x28
-    add r0, sp, #0x24
-    movs r1, #0
-    strh r1, [r0]
-    ldr r2, .L0809E6A8 @ =0x01000012
-    mov r1, sp
-    bl CpuSet
-    mov r0, sp
-    bl func_0809F058
-    add sp, #0x28
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0809E6A8: .4byte 0x01000012
-    func_end func_0809E688
-
-    thumb_func_start func_0809E6AC
-func_0809E6AC: @ 0x0809E6AC
-    push {r4, lr}
-    sub sp, #4
-    ldr r4, .L0809E6D0 @ =gBuf
-    mov r1, sp
-    movs r0, #0
-    strh r0, [r1]
-    ldr r2, .L0809E6D4 @ =0x01000142
-    mov r0, sp
-    adds r1, r4, #0
-    bl CpuSet
-    adds r0, r4, #0
-    bl func_0809F190
-    add sp, #4
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0809E6D0: .4byte gBuf
-.L0809E6D4: .4byte 0x01000142
-    func_end func_0809E6AC
-
-    thumb_func_start func_0809E6D8
-func_0809E6D8: @ 0x0809E6D8
-    lsls r0, r0, #0x10
-    lsrs r0, r0, #0x10
-    ldr r1, .L0809E6E8 @ =0x08CE3B58
-    ldr r1, [r1]
-    adds r1, r1, r0
-    adds r0, r1, #0
-    bx lr
-    .align 2, 0
-.L0809E6E8: .4byte 0x08CE3B58
-    func_end func_0809E6D8
-
-    thumb_func_start func_0809E6EC
-func_0809E6EC: @ 0x0809E6EC
-    ldr r1, .L0809E6F8 @ =0x08CE3B58
-    ldr r1, [r1]
-    subs r0, r0, r1
-    lsls r0, r0, #0x10
-    lsrs r0, r0, #0x10
-    bx lr
-    .align 2, 0
-.L0809E6F8: .4byte 0x08CE3B58
-    func_end func_0809E6EC
-
-    thumb_func_start func_0809E6FC
-func_0809E6FC: @ 0x0809E6FC
-    push {r4, r5, lr}
-    sub sp, #0x10
-    adds r4, r0, #0
-    adds r5, r1, #0
-    cmp r4, #0
-    bne .L0809E70A
-    mov r4, sp
-.L0809E70A:
-    ldr r2, .L0809E738 @ =0x03005E70
-    ldr r0, .L0809E73C @ =0x08CE3B58
-    lsls r1, r5, #4
-    adds r1, #0x64
-    ldr r0, [r0]
-    adds r0, r0, r1
-    ldr r3, [r2]
-    adds r1, r4, #0
-    movs r2, #0x10
-    bl _call_via_r3
-    ldr r0, .L0809E740 @ =0x0000200A
-    ldrh r1, [r4, #4]
-    cmp r1, r0
-    bne .L0809E794
-    cmp r5, #6
-    bhi .L0809E794
-    lsls r0, r5, #2
-    ldr r1, .L0809E744 @ =.L0809E748
-    adds r0, r0, r1
-    ldr r0, [r0]
-    mov pc, r0
-    .align 2, 0
-.L0809E738: .4byte 0x03005E70
-.L0809E73C: .4byte 0x08CE3B58
-.L0809E740: .4byte 0x0000200A
-.L0809E744: .4byte .L0809E748
-.L0809E748: @ jump table
-    .4byte .L0809E764 @ case 0
-    .4byte .L0809E764 @ case 1
-    .4byte .L0809E764 @ case 2
-    .4byte .L0809E76C @ case 3
-    .4byte .L0809E76C @ case 4
-    .4byte .L0809E774 @ case 5
-    .4byte .L0809E77C @ case 6
-.L0809E764:
-    ldr r1, .L0809E768 @ =0x00011217
-    b .L0809E77E
-    .align 2, 0
-.L0809E768: .4byte 0x00011217
-.L0809E76C:
-    ldr r1, .L0809E770 @ =0x00020509
-    b .L0809E77E
-    .align 2, 0
-.L0809E770: .4byte 0x00020509
-.L0809E774:
-    ldr r1, .L0809E778 @ =0x00020112
-    b .L0809E77E
-    .align 2, 0
-.L0809E778: .4byte 0x00020112
-.L0809E77C:
-    ldr r1, .L0809E790 @ =0x00020223
-.L0809E77E:
-    ldr r0, [r4]
-    cmp r0, r1
-    bne .L0809E794
-    adds r0, r4, #0
-    bl func_080A1998
-    lsls r0, r0, #0x18
-    asrs r0, r0, #0x18
-    b .L0809E796
-    .align 2, 0
-.L0809E790: .4byte 0x00020223
-.L0809E794:
-    movs r0, #0
-.L0809E796:
-    add sp, #0x10
-    pop {r4, r5}
-    pop {r1}
-    bx r1
-    func_end func_0809E6FC
-
-    thumb_func_start func_0809E7A0
-func_0809E7A0: @ 0x0809E7A0
-    push {r4, r5, r6, r7, lr}
-    adds r4, r0, #0
-    adds r6, r1, #0
-    movs r7, #0
-    movs r5, #0
-    ldr r0, .L0809E7D0 @ =0x0000200A
-    strh r0, [r4, #4]
-    adds r0, r6, #0
-    bl func_0809E870
-    strh r0, [r4, #8]
-    cmp r6, #6
-    bgt .L0809E826
-    ldrb r0, [r4, #6]
-    cmp r0, #2
-    beq .L0809E7F4
-    cmp r0, #2
-    bgt .L0809E7D4
-    cmp r0, #0
-    beq .L0809E7DE
-    cmp r0, #1
-    beq .L0809E7E8
-    b .L0809E826
-    .align 2, 0
-.L0809E7D0: .4byte 0x0000200A
-.L0809E7D4:
-    cmp r0, #3
-    beq .L0809E800
-    cmp r0, #0xff
-    beq .L0809E808
-    b .L0809E826
-.L0809E7DE:
-    ldr r0, .L0809E7E4 @ =0x00000D8C
-    strh r0, [r4, #0xa]
-    b .L0809E80E
-    .align 2, 0
-.L0809E7E4: .4byte 0x00000D8C
-.L0809E7E8:
-    ldr r0, .L0809E7F0 @ =0x00001F2C
-    strh r0, [r4, #0xa]
-    b .L0809E80E
-    .align 2, 0
-.L0809E7F0: .4byte 0x00001F2C
-.L0809E7F4:
-    ldr r0, .L0809E7FC @ =0x00000874
-    strh r0, [r4, #0xa]
-    b .L0809E80E
-    .align 2, 0
-.L0809E7FC: .4byte 0x00000874
-.L0809E800:
-    movs r0, #0xc0
-    lsls r0, r0, #4
-    strh r0, [r4, #0xa]
-    b .L0809E80E
-.L0809E808:
-    strh r5, [r4, #0xa]
-    strh r5, [r4, #8]
-    strh r5, [r4, #4]
-.L0809E80E:
-    adds r0, r4, #0
-    bl func_080A19BC
-    ldr r0, .L0809E82C @ =0x08CE3B58
-    lsls r2, r6, #4
-    adds r2, #0x64
-    ldr r1, [r0]
-    adds r1, r1, r2
-    adds r0, r4, #0
-    movs r2, #0x10
-    bl WriteAndVerifySramFast
-.L0809E826:
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0809E82C: .4byte 0x08CE3B58
-    func_end func_0809E7A0
-
-    thumb_func_start func_0809E830
-func_0809E830: @ 0x0809E830
-    push {r4, lr}
-    sub sp, #0x14
-    adds r4, r0, #0
-    cmp r4, #6
-    bgt .L0809E85C
-    add r0, sp, #0x10
-    ldr r2, .L0809E864 @ =0x0000FFFF
-    adds r1, r2, #0
-    strh r1, [r0]
-    ldr r2, .L0809E868 @ =0x01000008
-    mov r1, sp
-    bl CpuSet
-    ldr r1, .L0809E86C @ =0x08CE3B58
-    lsls r0, r4, #4
-    adds r0, #0x64
-    ldr r1, [r1]
-    adds r1, r1, r0
-    mov r0, sp
-    movs r2, #0x10
-    bl WriteAndVerifySramFast
-.L0809E85C:
-    add sp, #0x14
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L0809E864: .4byte 0x0000FFFF
-.L0809E868: .4byte 0x01000008
-.L0809E86C: .4byte 0x08CE3B58
-    func_end func_0809E830
-
-    thumb_func_start func_0809E870
-func_0809E870: @ 0x0809E870
-    cmp r0, #6
-    bhi .L0809E914
-    lsls r0, r0, #2
-    ldr r1, .L0809E880 @ =.L0809E884
-    adds r0, r0, r1
-    ldr r0, [r0]
-    mov pc, r0
-    .align 2, 0
-.L0809E880: .4byte .L0809E884
-.L0809E884: @ jump table
-    .4byte .L0809E8A0 @ case 0
-    .4byte .L0809E8B4 @ case 1
-    .4byte .L0809E8C8 @ case 2
-    .4byte .L0809E8DC @ case 3
-    .4byte .L0809E8E8 @ case 4
-    .4byte .L0809E8F8 @ case 5
-    .4byte .L0809E90C @ case 6
-.L0809E8A0:
-    ldr r0, .L0809E8AC @ =0x08CE3B58
-    ldr r0, [r0]
-    ldr r1, .L0809E8B0 @ =0x00003F2C
-    adds r0, r0, r1
-    b .L0809E916
-    .align 2, 0
-.L0809E8AC: .4byte 0x08CE3B58
-.L0809E8B0: .4byte 0x00003F2C
-.L0809E8B4:
-    ldr r0, .L0809E8C0 @ =0x08CE3B58
-    ldr r0, [r0]
-    ldr r1, .L0809E8C4 @ =0x00004CB8
-    adds r0, r0, r1
-    b .L0809E916
-    .align 2, 0
-.L0809E8C0: .4byte 0x08CE3B58
-.L0809E8C4: .4byte 0x00004CB8
-.L0809E8C8:
-    ldr r0, .L0809E8D4 @ =0x08CE3B58
-    ldr r0, [r0]
-    ldr r1, .L0809E8D8 @ =0x00005A44
-    adds r0, r0, r1
-    b .L0809E916
-    .align 2, 0
-.L0809E8D4: .4byte 0x08CE3B58
-.L0809E8D8: .4byte 0x00005A44
-.L0809E8DC:
-    ldr r0, .L0809E8E4 @ =0x08CE3B58
-    ldr r0, [r0]
-    adds r0, #0xd4
-    b .L0809E916
-    .align 2, 0
-.L0809E8E4: .4byte 0x08CE3B58
-.L0809E8E8:
-    ldr r0, .L0809E8F4 @ =0x08CE3B58
-    ldr r0, [r0]
-    movs r1, #0x80
-    lsls r1, r1, #6
-    adds r0, r0, r1
-    b .L0809E916
-    .align 2, 0
-.L0809E8F4: .4byte 0x08CE3B58
-.L0809E8F8:
-    ldr r0, .L0809E904 @ =0x08CE3B58
-    ldr r0, [r0]
-    ldr r1, .L0809E908 @ =0x000067D0
-    adds r0, r0, r1
-    b .L0809E916
-    .align 2, 0
-.L0809E904: .4byte 0x08CE3B58
-.L0809E908: .4byte 0x000067D0
-.L0809E90C:
-    ldr r0, .L0809E910 @ =0x0E007400
-    b .L0809E916
-    .align 2, 0
-.L0809E910: .4byte 0x0E007400
-.L0809E914:
-    movs r0, #0
-.L0809E916:
-    bx lr
-    func_end func_0809E870
-
-    thumb_func_start func_0809E918
-func_0809E918: @ 0x0809E918
-    push {lr}
-    sub sp, #0x10
-    adds r1, r0, #0
-    mov r0, sp
-    bl func_0809E6FC
-    mov r0, sp
-    ldrh r0, [r0, #8]
-    bl func_0809E6D8
-    add sp, #0x10
-    pop {r1}
-    bx r1
-    func_end func_0809E918
-
     thumb_func_start func_0809E934
 func_0809E934: @ 0x0809E934
     push {r4, r5, lr}
@@ -795,7 +109,7 @@ func_0809E9FC: @ 0x0809E9FC
     sub sp, #0x64
     movs r4, #0
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809EA4C
@@ -843,7 +157,7 @@ func_0809EA58: @ 0x0809EA58
     push {lr}
     sub sp, #0x64
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0809EA6C
@@ -869,7 +183,7 @@ func_0809EA7C: @ 0x0809EA7C
     thumb_func_start func_0809EA80
 func_0809EA80: @ 0x0809EA80
     push {r4, lr}
-    bl func_0809E478
+    bl IsSramWorking
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0809EA94
@@ -903,7 +217,7 @@ func_0809EAB8: @ 0x0809EAB8
     push {lr}
     sub sp, #0x64
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809EAD8
@@ -1150,7 +464,7 @@ func_0809EC4C: @ 0x0809EC4C
     bne .L0809EC60
     mov r4, sp
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
 .L0809EC60:
     movs r0, #0
     adds r7, r4, #0
@@ -1229,7 +543,7 @@ func_0809ECD0: @ 0x0809ECD0
     mov r4, sp
     mov r0, sp
     str r3, [sp, #0x64]
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     ldr r3, [sp, #0x64]
 .L0809ECEE:
     adds r4, #0x20
@@ -1315,7 +629,7 @@ func_0809ED34: @ 0x0809ED34
     bne .L0809ED8A
     mov sl, sp
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
 .L0809ED8A:
     ldrb r0, [r4]
     str r7, [sp, #0x70]
@@ -1434,7 +748,7 @@ func_0809EE50: @ 0x0809EE50
     movs r6, #3
     ands r6, r2
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809EEC0
@@ -1482,7 +796,7 @@ func_0809EE50: @ 0x0809EE50
     adds r0, r2, r6
     strb r0, [r3]
     mov r0, sp
-    bl SaveMetaSave
+    bl WriteGlobalSaveInfo
     movs r0, #1
     b .L0809EEC2
 .L0809EEC0:
@@ -1509,7 +823,7 @@ MetaSave_SetMetCharacter: @ 0x0809EECC
     bne .L0809EEEC
     mov r5, sp
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     movs r3, #1
 .L0809EEEC:
     asrs r0, r4, #3
@@ -1526,7 +840,7 @@ MetaSave_SetMetCharacter: @ 0x0809EECC
     cmp r3, #0
     beq .L0809EF0C
     adds r0, r5, #0
-    bl SaveMetaSave
+    bl WriteGlobalSaveInfo
 .L0809EF0C:
     add sp, #0x64
     pop {r4, r5}
@@ -1548,7 +862,7 @@ MetaSave_HasMetCharacter: @ 0x0809EF14
     bne .L0809EF30
     mov r4, sp
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
 .L0809EF30:
     asrs r0, r5, #3
     adds r1, r4, #0
@@ -1584,7 +898,7 @@ MetaSave_HasMetAnyCharacter: @ 0x0809EF58
     bne .L0809EF6A
     mov r4, sp
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
 .L0809EF6A:
     movs r1, #0
     adds r2, r4, #0
@@ -1623,7 +937,7 @@ WasGameBeatenAtLeastOnce: @ 0x0809EF94
     push {lr}
     sub sp, #0x64
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809EFB4
@@ -1649,7 +963,7 @@ CheckLinkedToFE6: @ 0x0809EFBC
     sub sp, #0x88
     add r4, sp, #0x24
     adds r0, r4, #0
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809EFE4
@@ -1687,7 +1001,7 @@ func_0809F000: @ 0x0809F000
     push {r4, lr}
     sub sp, #0x24
     adds r4, r0, #0
-    bl func_0809E478
+    bl IsSramWorking
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809F04C
@@ -1706,7 +1020,7 @@ func_0809F000: @ 0x0809F000
     bl _call_via_r3
     adds r0, r4, #0
     movs r1, #0x22
-    bl func_0809E4C4
+    bl Checksum16
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
     ldrh r4, [r4, #0x22]
@@ -1727,12 +1041,12 @@ func_0809F000: @ 0x0809F000
     bx r1
     func_end func_0809F000
 
-    thumb_func_start func_0809F058
-func_0809F058: @ 0x0809F058
+    thumb_func_start WriteFe6LinkSaveInfo
+WriteFe6LinkSaveInfo: @ 0x0809F058
     push {r4, lr}
     adds r4, r0, #0
     movs r1, #0x22
-    bl func_0809E4C4
+    bl Checksum16
     strh r0, [r4, #0x22]
     ldr r0, .L0809F07C @ =0x08CE3B58
     ldr r1, [r0]
@@ -1747,7 +1061,7 @@ func_0809F058: @ 0x0809F058
     .align 2, 0
 .L0809F07C: .4byte 0x08CE3B58
 .L0809F080: .4byte 0x000070D8
-    func_end func_0809F058
+    func_end WriteFe6LinkSaveInfo
 
     thumb_func_start func_0809F084
 func_0809F084: @ 0x0809F084
@@ -1813,7 +1127,7 @@ func_0809F0D4: @ 0x0809F0D4
 func_0809F0D8: @ 0x0809F0D8
     push {r4, r5, lr}
     adds r5, r0, #0
-    bl func_0809E478
+    bl IsSramWorking
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809F12C
@@ -1834,7 +1148,7 @@ func_0809F0D8: @ 0x0809F0D8
     adds r4, #0x90
     adds r0, r5, #0
     movs r1, #0x90
-    bl func_0809E4C4
+    bl Checksum16
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
     ldrh r4, [r4]
@@ -1859,7 +1173,7 @@ func_0809F0D8: @ 0x0809F0D8
 func_0809F134: @ 0x0809F134
     push {r4, r5, lr}
     adds r5, r0, #0
-    bl func_0809E478
+    bl IsSramWorking
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809F188
@@ -1881,7 +1195,7 @@ func_0809F134: @ 0x0809F134
     lsls r1, r1, #2
     adds r4, r5, r1
     adds r0, r5, #0
-    bl func_0809E4C4
+    bl Checksum16
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
     ldrh r4, [r4]
@@ -1902,14 +1216,14 @@ func_0809F134: @ 0x0809F134
     bx r1
     func_end func_0809F134
 
-    thumb_func_start func_0809F190
-func_0809F190: @ 0x0809F190
+    thumb_func_start SaveBonusContentData
+SaveBonusContentData: @ 0x0809F190
     push {r4, r5, lr}
     adds r5, r0, #0
     movs r4, #0xa0
     lsls r4, r4, #2
     adds r1, r4, #0
-    bl func_0809E4C4
+    bl Checksum16
     adds r4, r5, r4
     strh r0, [r4]
     ldr r0, .L0809F1BC @ =0x08CE3B58
@@ -1926,14 +1240,14 @@ func_0809F190: @ 0x0809F190
     .align 2, 0
 .L0809F1BC: .4byte 0x08CE3B58
 .L0809F1C0: .4byte 0x00007134
-    func_end func_0809F190
+    func_end SaveBonusContentData
 
     thumb_func_start func_0809F1C4
 func_0809F1C4: @ 0x0809F1C4
     push {r4, lr}
     adds r4, r0, #0
     movs r1, #0x90
-    bl func_0809E4C4
+    bl Checksum16
     adds r1, r4, #0
     adds r1, #0x90
     strh r0, [r1]
@@ -2545,7 +1859,7 @@ func_0809F68C: @ 0x0809F68C
     push {r4, lr}
     sub sp, #0x24
     adds r4, r0, #0
-    bl func_0809E478
+    bl IsSramWorking
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809F6D8
@@ -2564,7 +1878,7 @@ func_0809F68C: @ 0x0809F68C
     bl _call_via_r3
     adds r0, r4, #0
     movs r1, #0x20
-    bl func_0809E4C4
+    bl Checksum16
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
     ldrh r4, [r4, #0x20]
@@ -2590,7 +1904,7 @@ func_0809F6E4: @ 0x0809F6E4
     push {r4, lr}
     adds r4, r0, #0
     movs r1, #0x20
-    bl func_0809E4C4
+    bl Checksum16
     strh r0, [r4, #0x20]
     ldr r0, .L0809F708 @ =0x08CE3B58
     ldr r1, [r0]
@@ -2703,7 +2017,7 @@ func_0809F7B0: @ 0x0809F7B0
     push {r4, lr}
     sub sp, #0x14
     adds r4, r0, #0
-    bl func_0809E478
+    bl IsSramWorking
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809F7FC
@@ -2722,7 +2036,7 @@ func_0809F7B0: @ 0x0809F7B0
     bl _call_via_r3
     adds r0, r4, #0
     movs r1, #0x10
-    bl func_0809E4C4
+    bl Checksum16
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
     ldrh r4, [r4, #0x10]
@@ -2748,7 +2062,7 @@ func_0809F808: @ 0x0809F808
     push {r4, lr}
     adds r4, r0, #0
     movs r1, #0x10
-    bl func_0809E4C4
+    bl Checksum16
     strh r0, [r4, #0x10]
     ldr r0, .L0809F82C @ =0x08CE3B58
     ldr r1, [r0]
@@ -2843,7 +2157,7 @@ func_0809F8B0: @ 0x0809F8B0
     sub sp, #0x64
     adds r4, r0, #0
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809F8E6
@@ -2863,7 +2177,7 @@ func_0809F8B0: @ 0x0809F8B0
     orrs r0, r1
     strb r0, [r2, #0x13]
     mov r0, sp
-    bl SaveMetaSave
+    bl WriteGlobalSaveInfo
 .L0809F8E6:
     adds r0, r4, #0
     bl SetLang
@@ -2878,7 +2192,7 @@ func_0809F8F4: @ 0x0809F8F4
     push {lr}
     sub sp, #0x64
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0809F908
@@ -2904,25 +2218,25 @@ func_0809F8F4: @ 0x0809F8F4
 func_0809F924: @ 0x0809F924
     push {lr}
     movs r0, #0
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0809F936
-    bl func_0809E5AC
+    bl InitGlobalSaveInfo
 .L0809F936:
     movs r0, #0
     bl func_0809F134
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0809F946
-    bl func_0809E6AC
+    bl EraseBonusContentData
 .L0809F946:
     movs r0, #0
     bl func_0809F000
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0809F956
-    bl func_0809E688
+    bl ResetFe6LinkSaveInfo
 .L0809F956:
     movs r0, #0
     bl func_0809F0D8
@@ -3570,7 +2884,7 @@ func_0809FDFC: @ 0x0809FDFC
     lsls r0, r0, #0x18
     lsrs r4, r0, #0x18
     mov r8, r4
-    bl func_0809E478
+    bl IsSramWorking
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L0809FECC
@@ -3625,7 +2939,7 @@ func_0809FDFC: @ 0x0809FDFC
     adds r4, r0, #0
     adds r4, #3
     adds r0, r4, #0
-    bl func_0809E870
+    bl GetSaveWriteAddr
     adds r1, r0, #0
     ldr r2, .L0809FEE4 @ =0x000019DC
     adds r0, r6, r2
@@ -3635,12 +2949,12 @@ func_0809FDFC: @ 0x0809FDFC
     bl WriteAndVerifySramFast
     mov r0, sp
     adds r1, r4, #0
-    bl func_0809E6FC
+    bl ReadSaveBlockInfo
     mov r0, sp
     adds r1, r4, #0
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     ldrb r0, [r7, #0xc]
-    bl func_0809E870
+    bl GetSaveWriteAddr
     adds r1, r0, #0
     movs r2, #0x85
     lsls r2, r2, #4
@@ -3651,10 +2965,10 @@ func_0809FDFC: @ 0x0809FDFC
     bl WriteAndVerifySramFast
     ldrb r1, [r7, #0xc]
     mov r0, sp
-    bl func_0809E6FC
+    bl ReadSaveBlockInfo
     ldrb r1, [r7, #0xc]
     mov r0, sp
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
 .L0809FECC:
     add sp, #0x10
     pop {r3}
@@ -4272,7 +3586,7 @@ func_080A031C: @ 0x080A031C
     sub sp, #0xac
     adds r6, r0, #0
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     movs r4, #0
     add r1, sp, #0x14
 .L080A032C:
@@ -4359,7 +3673,7 @@ GetGlobalCompletionCount: @ 0x080A03A8
     push {lr}
     sub sp, #0x64
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L080A03C0
@@ -4415,13 +3729,13 @@ SavePlayThroughData: @ 0x080A0400
     push {lr}
     sub sp, #0x64
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L080A041A
-    bl func_0809E5AC
+    bl InitGlobalSaveInfo
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
 .L080A041A:
     mov r1, sp
     movs r0, #2
@@ -4429,7 +3743,7 @@ SavePlayThroughData: @ 0x080A0400
     orrs r0, r2
     strb r0, [r1, #0xe]
     mov r0, sp
-    bl SaveMetaSave
+    bl WriteGlobalSaveInfo
     add sp, #0x64
     pop {r0}
     bx r0
@@ -4514,13 +3828,13 @@ func_080A049C: @ 0x080A049C
     ands r4, r0
     adds r6, r4, #0
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L080A04C8
-    bl func_0809E5AC
+    bl InitGlobalSaveInfo
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
 .L080A04C8:
     ldrb r1, [r7, #0x18]
     mov r0, sp
@@ -4575,7 +3889,7 @@ func_080A049C: @ 0x080A049C
     strb r2, [r1, #0xe]
 .L080A0522:
     mov r0, sp
-    bl SaveMetaSave
+    bl WriteGlobalSaveInfo
     cmp r5, #0
     blt .L080A0546
     cmp r5, #1
@@ -4682,12 +3996,12 @@ func_080A05D4: @ 0x080A05D4
     sub sp, #0x64
     adds r4, r0, #0
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     mov r0, sp
     adds r0, #0x62
     strb r4, [r0]
     mov r0, sp
-    bl func_0809E598
+    bl WriteGlobalSaveInfoNoChecksum
     add sp, #0x64
     pop {r4}
     pop {r0}
@@ -4699,7 +4013,7 @@ func_080A05F4: @ 0x080A05F4
     push {lr}
     sub sp, #0x64
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L080A0612
@@ -4743,7 +4057,7 @@ func_080A061C: @ 0x080A061C
     strb r0, [r1, #6]
     mov r0, sp
     adds r1, r5, #0
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     add sp, #0x58
     pop {r4, r5}
     pop {r0}
@@ -4758,10 +4072,10 @@ func_080A065C: @ 0x080A065C
     push {r5, r6}
     sub sp, #0x10
     mov sb, r1
-    bl func_0809E918
+    bl GetSaveReadAddr
     adds r6, r0, #0
     mov r0, sb
-    bl func_0809E870
+    bl GetSaveWriteAddr
     mov r8, r0
     ldr r0, .L080A06B4 @ =0x03005E70
     ldr r4, .L080A06B8 @ =gBuf
@@ -4782,7 +4096,7 @@ func_080A065C: @ 0x080A065C
     strb r0, [r1, #6]
     mov r0, sp
     mov r1, sb
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     add sp, #0x10
     pop {r3, r4}
     mov r8, r3
@@ -4806,7 +4120,7 @@ SaveNewGame: @ 0x080A06C4
     mov r8, r0
     adds r4, r1, #0
     adds r5, r2, #0
-    bl func_0809E870
+    bl GetSaveWriteAddr
     adds r7, r0, #0
     cmp r5, #0
     bne .L080A06E0
@@ -4927,7 +4241,7 @@ SaveNewGame: @ 0x080A06C4
     mov r0, sp
     strb r4, [r0, #6]
     mov r1, r8
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     mov r0, r8
     bl func_080A05D4
     add sp, #0x38
@@ -4955,7 +4269,7 @@ func_080A0810: @ 0x080A0810
     push {r5, r6, r7}
     sub sp, #0x74
     mov sb, r0
-    bl func_0809E870
+    bl GetSaveWriteAddr
     adds r7, r0, #0
     movs r0, #3
     bl func_080A10D8
@@ -4987,7 +4301,7 @@ func_080A0810: @ 0x080A0810
     cmp r5, #0
     bge .L080A0850
     mov r0, r8
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     movs r4, #0
     ldr r6, .L080A08E4 @ =gBlueUnits
     movs r5, #0x33
@@ -5003,7 +4317,7 @@ func_080A0810: @ 0x080A0810
     bge .L080A0870
     movs r4, #0
     mov r0, r8
-    bl SaveMetaSave
+    bl WriteGlobalSaveInfo
     movs r1, #0xf3
     lsls r1, r1, #3
     adds r0, r7, r1
@@ -5027,7 +4341,7 @@ func_080A0810: @ 0x080A0810
     mov r0, sp
     strb r4, [r0, #6]
     mov r1, sb
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     mov r0, sb
     bl func_080A05D4
     add sp, #0x74
@@ -5051,7 +4365,7 @@ func_080A08EC: @ 0x080A08EC
     mov r6, r8
     push {r6, r7}
     mov sb, r0
-    bl func_0809E918
+    bl GetSaveReadAddr
     adds r7, r0, #0
     bl ClearMenuOverrides
     ldr r1, .L080A0990 @ =gBmSt
@@ -5129,7 +4443,7 @@ IsSaveValid: @ 0x080A09A0
     push {lr}
     adds r1, r0, #0
     movs r0, #0
-    bl func_0809E6FC
+    bl ReadSaveBlockInfo
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     pop {r1}
@@ -5140,7 +4454,7 @@ IsSaveValid: @ 0x080A09A0
 ReadGameSavePlaySt: @ 0x080A09B4
     push {r4, lr}
     adds r4, r1, #0
-    bl func_0809E918
+    bl GetSaveReadAddr
     ldr r1, .L080A09D0 @ =0x03005E70
     ldr r3, [r1]
     adds r1, r4, #0
@@ -5157,7 +4471,7 @@ ReadGameSavePlaySt: @ 0x080A09B4
 func_080A09D4: @ 0x080A09D4
     push {lr}
     sub sp, #4
-    bl func_0809E918
+    bl GetSaveReadAddr
     ldr r1, .L080A09F4 @ =0x03005E70
     ldr r2, .L080A09F8 @ =0x00000D88
     adds r0, r0, r2
@@ -6086,12 +5400,12 @@ func_080A10D8: @ 0x080A10D8
     strb r0, [r1, #6]
     mov r0, sp
     adds r1, r4, #0
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     cmp r4, #3
     bne .L080A10F8
     mov r0, sp
     movs r1, #4
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
 .L080A10F8:
     add sp, #0x10
     pop {r4}
@@ -6114,14 +5428,14 @@ WriteSuspendSave: @ 0x080A1100
     ands r0, r1
     cmp r0, #0
     bne .L080A120C
-    bl func_0809E478
+    bl IsSramWorking
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L080A120C
     bl func_080A1938
     add r8, r0
     mov r0, r8
-    bl func_0809E870
+    bl GetSaveWriteAddr
     adds r7, r0, #0
     bl GetGameTime
     str r0, [r4]
@@ -6212,7 +5526,7 @@ WriteSuspendSave: @ 0x080A1100
     strb r0, [r1, #6]
     mov r0, sp
     mov r1, r8
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     ldr r0, .L080A1254 @ =gBmSt
     adds r0, #0x3c
     strb r4, [r0]
@@ -6251,7 +5565,7 @@ ReadSuspendSave: @ 0x080A1258
     ldr r1, .L080A1344 @ =0x0203ECC4
     ldrb r1, [r1]
     adds r0, r1, r0
-    bl func_0809E918
+    bl GetSaveReadAddr
     adds r6, r0, #0
     ldr r5, .L080A1348 @ =0x03005E70
     ldr r4, .L080A134C @ =gPlaySt
@@ -6371,7 +5685,7 @@ ReadSuspendSave: @ 0x080A1258
 IsValidSuspendSave: @ 0x080A1384
     push {r4, lr}
     adds r4, r0, #0
-    bl func_0809E478
+    bl IsSramWorking
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L080A13C8
@@ -6383,7 +5697,7 @@ IsValidSuspendSave: @ 0x080A1384
     adds r1, r0, #0
     adds r1, #3
     movs r0, #0
-    bl func_0809E6FC
+    bl ReadSaveBlockInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L080A13D0
@@ -6392,7 +5706,7 @@ IsValidSuspendSave: @ 0x080A1384
     adds r1, r0, #0
     adds r1, #3
     movs r0, #0
-    bl func_0809E6FC
+    bl ReadSaveBlockInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L080A13D0
@@ -7100,7 +6414,7 @@ func_080A1918: @ 0x080A1918
     push {lr}
     sub sp, #0x64
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     mov r0, sp
     adds r0, #0x63
     ldrb r0, [r0]
@@ -7132,7 +6446,7 @@ func_080A1948: @ 0x080A1948
     push {lr}
     sub sp, #0x64
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     movs r2, #0
     mov r1, sp
     adds r1, #0x63
@@ -7143,7 +6457,7 @@ func_080A1948: @ 0x080A1948
 .L080A1960:
     strb r2, [r1]
     mov r0, sp
-    bl func_0809E598
+    bl WriteGlobalSaveInfoNoChecksum
     add sp, #0x64
     pop {r0}
     bx r0
@@ -7170,13 +6484,13 @@ func_080A1970: @ 0x080A1970
 .L080A1994: .4byte gBuf
     func_end func_080A1970
 
-    thumb_func_start func_080A1998
-func_080A1998: @ 0x080A1998
+    thumb_func_start VerifySaveBlockChecksum
+VerifySaveBlockChecksum: @ 0x080A1998
     push {r4, r5, lr}
     adds r4, r0, #0
     ldrh r5, [r4, #0xa]
     ldrh r0, [r4, #8]
-    bl func_0809E6D8
+    bl SramOffsetToAddr
     adds r1, r5, #0
     bl func_080A1970
     ldr r1, [r4, #0xc]
@@ -7190,22 +6504,22 @@ func_080A1998: @ 0x080A1998
     pop {r4, r5}
     pop {r1}
     bx r1
-    func_end func_080A1998
+    func_end VerifySaveBlockChecksum
 
-    thumb_func_start func_080A19BC
-func_080A19BC: @ 0x080A19BC
+    thumb_func_start PopulateSaveBlockChecksum
+PopulateSaveBlockChecksum: @ 0x080A19BC
     push {r4, r5, lr}
     adds r4, r0, #0
     ldrh r5, [r4, #0xa]
     ldrh r0, [r4, #8]
-    bl func_0809E6D8
+    bl SramOffsetToAddr
     adds r1, r5, #0
     bl func_080A1970
     str r0, [r4, #0xc]
     pop {r4, r5}
     pop {r0}
     bx r0
-    func_end func_080A19BC
+    func_end PopulateSaveBlockChecksum
 
     thumb_func_start func_080A19D8
 func_080A19D8: @ 0x080A19D8
@@ -7322,7 +6636,7 @@ func_080A1AB4: @ 0x080A1AB4
     push {lr}
     adds r1, r0, #0
     movs r0, #0
-    bl func_0809E6FC
+    bl ReadSaveBlockInfo
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     pop {r1}
@@ -7338,7 +6652,7 @@ func_080A1AC8: @ 0x080A1AC8
     push {r5, r6, r7}
     sub sp, #0x60
     movs r0, #5
-    bl func_0809E870
+    bl GetSaveWriteAddr
     mov r8, r0
     add r0, sp, #0x50
     movs r4, #0
@@ -7470,7 +6784,7 @@ func_080A1AC8: @ 0x080A1AC8
     strb r0, [r1, #6]
     mov r0, sp
     movs r1, #5
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     add sp, #0x60
     pop {r3, r4, r5}
     mov r8, r3
@@ -7493,7 +6807,7 @@ func_080A1C10: @ 0x080A1C10
     adds r4, r0, #0
     adds r5, r1, #0
     movs r0, #5
-    bl func_0809E918
+    bl GetSaveReadAddr
     ldr r2, .L080A1C38 @ =0x03005E70
     movs r1, #0xc8
     muls r1, r4, r1
@@ -7523,7 +6837,7 @@ func_080A1C44: @ 0x080A1C44
     adds r4, r0, #0
     adds r5, r1, #0
     movs r0, #5
-    bl func_0809E918
+    bl GetSaveReadAddr
     ldr r2, .L080A1C78 @ =0x03005E70
     movs r1, #0xc8
     muls r1, r4, r1
@@ -7559,7 +6873,7 @@ func_080A1C88: @ 0x080A1C88
     adds r4, r0, #0
     adds r5, r1, #0
     movs r0, #5
-    bl func_0809E870
+    bl GetSaveWriteAddr
     adds r1, r0, #0
     movs r0, #0xc8
     muls r0, r4, r0
@@ -7574,7 +6888,7 @@ func_080A1C88: @ 0x080A1C88
     strb r0, [r1, #6]
     mov r0, sp
     movs r1, #5
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     add sp, #0x10
     pop {r4, r5}
     pop {r0}
@@ -7589,7 +6903,7 @@ func_080A1CC4: @ 0x080A1CC4
     sub sp, #0x14
     adds r6, r0, #0
     movs r0, #5
-    bl func_0809E870
+    bl GetSaveWriteAddr
     adds r4, r0, #0
     add r0, sp, #0x10
     movs r1, #0
@@ -7612,7 +6926,7 @@ func_080A1CC4: @ 0x080A1CC4
     strb r0, [r1, #6]
     mov r0, sp
     movs r1, #5
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     add sp, #0x14
     pop {r4, r5, r6}
     pop {r0}
@@ -7633,10 +6947,10 @@ func_080A1D18: @ 0x080A1D18
     adds r6, r0, #0
     mov sb, r1
     movs r0, #5
-    bl func_0809E918
+    bl GetSaveReadAddr
     adds r4, r0, #0
     movs r0, #5
-    bl func_0809E870
+    bl GetSaveWriteAddr
     adds r5, r0, #0
     ldr r1, .L080A1D84 @ =0x03005E70
     movs r0, #0xc8
@@ -7665,7 +6979,7 @@ func_080A1D18: @ 0x080A1D18
     strb r0, [r1, #6]
     mov r0, sp
     movs r1, #5
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     add sp, #0x10
     pop {r3, r4}
     mov r8, r3
@@ -7690,10 +7004,10 @@ func_080A1D90: @ 0x080A1D90
     mov r8, r0
     mov sl, r1
     movs r0, #5
-    bl func_0809E918
+    bl GetSaveReadAddr
     adds r5, r0, #0
     movs r0, #5
-    bl func_0809E870
+    bl GetSaveWriteAddr
     adds r6, r0, #0
     ldr r0, .L080A1E1C @ =0x03005E70
     mov sb, r0
@@ -7734,7 +7048,7 @@ func_080A1D90: @ 0x080A1D90
     strb r0, [r1, #6]
     mov r0, sp
     movs r1, #5
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     add sp, #0x10
     pop {r3, r4, r5}
     mov r8, r3
@@ -7760,7 +7074,7 @@ func_080A1E2C: @ 0x080A1E2C
     mov r8, r1
     adds r6, r2, #0
     movs r0, #5
-    bl func_0809E870
+    bl GetSaveWriteAddr
     adds r5, r0, #0
     movs r0, #0xc8
     muls r4, r0, r4
@@ -7788,7 +7102,7 @@ func_080A1E2C: @ 0x080A1E2C
     strb r0, [r1, #6]
     mov r0, sp
     movs r1, #5
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     add sp, #0x10
     pop {r3}
     mov r8, r3
@@ -7808,7 +7122,7 @@ func_080A1E8C: @ 0x080A1E8C
     adds r6, r1, #0
     adds r5, r2, #0
     movs r0, #5
-    bl func_0809E918
+    bl GetSaveReadAddr
     adds r7, r0, #0
     ldr r1, .L080A1EE0 @ =0x03005E70
     movs r0, #0xc8
@@ -7859,7 +7173,7 @@ func_080A1EF0: @ 0x080A1EF0
     sub sp, #0x10
     adds r4, r0, #0
     movs r0, #5
-    bl func_0809E870
+    bl GetSaveWriteAddr
     adds r1, r0, #0
     ldr r0, .L080A1F24 @ =0x000007D4
     adds r1, r1, r0
@@ -7873,7 +7187,7 @@ func_080A1EF0: @ 0x080A1EF0
     strb r0, [r1, #6]
     mov r0, sp
     movs r1, #5
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     add sp, #0x10
     pop {r4}
     pop {r0}
@@ -7888,7 +7202,7 @@ func_080A1F2C: @ 0x080A1F2C
     push {r4, lr}
     adds r4, r0, #0
     movs r0, #5
-    bl func_0809E918
+    bl GetSaveReadAddr
     ldr r1, .L080A1F4C @ =0x03005E70
     ldr r2, .L080A1F50 @ =0x000007D4
     adds r0, r0, r2
@@ -7910,7 +7224,7 @@ func_080A1F54: @ 0x080A1F54
     sub sp, #0x10
     adds r4, r0, #0
     movs r0, #5
-    bl func_0809E870
+    bl GetSaveWriteAddr
     adds r1, r0, #0
     movs r0, #0xfa
     lsls r0, r0, #3
@@ -7925,7 +7239,7 @@ func_080A1F54: @ 0x080A1F54
     strb r0, [r1, #6]
     mov r0, sp
     movs r1, #5
-    bl func_0809E7A0
+    bl WriteSaveBlockInfo
     add sp, #0x10
     pop {r4}
     pop {r0}
@@ -7939,7 +7253,7 @@ func_080A1F90: @ 0x080A1F90
     push {r4, lr}
     adds r4, r0, #0
     movs r0, #5
-    bl func_0809E918
+    bl GetSaveReadAddr
     ldr r1, .L080A1FB4 @ =0x03005E70
     movs r2, #0xfa
     lsls r2, r2, #3
@@ -14337,7 +13651,7 @@ func_080A5108: @ 0x080A5108
     push {lr}
     ldr r0, .L080A5118 @ =0x08CE40F4
     ldr r0, [r0]
-    bl func_0809F190
+    bl SaveBonusContentData
     pop {r0}
     bx r0
     .align 2, 0
@@ -30596,7 +29910,7 @@ func_080ACBC8: @ 0x080ACBC8
     str r1, [r0]
     ldr r0, .L080ACCDC @ =0x08CE5778
     ldr r0, [r0]
-    bl func_0809F190
+    bl SaveBonusContentData
 .L080ACCCE:
     mov r2, r8
     cmp r2, #0
@@ -52899,7 +52213,7 @@ func_080B7810: @ 0x080B7810
     adds r6, #0x51
     strb r4, [r6]
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L080B78A6

@@ -841,7 +841,7 @@ func_0801B814: @ 0x0801B814
     adds r5, #1
 .L0801B856:
     mov r0, sp
-    bl LoadMetaSave
+    bl ReadGlobalSaveInfo
     add r1, sp, #0x14
     movs r2, #0
     mov r0, sp
@@ -880,7 +880,7 @@ func_0801B814: @ 0x0801B814
 .L0801B89C:
     strb r0, [r1, #0xe]
     mov r0, sp
-    bl SaveMetaSave
+    bl WriteGlobalSaveInfo
     adds r0, r6, #0
     adds r1, r7, #0
     bl func_0801B7A4
@@ -1004,7 +1004,7 @@ func_0801B990: @ 0x0801B990
     bl EnableBgSync
     add r0, sp, #4
     movs r1, #3
-    bl func_0809E6FC
+    bl ReadSaveBlockInfo
     lsls r0, r0, #0x18
     asrs r0, r0, #0x18
     cmp r0, #1

@@ -14150,8 +14150,8 @@ func_08043170: @ 0x08043170
     bl GetTalkChoiceResult
     cmp r0, #1
     bne .L08043192
-    bl func_0809E5AC
-    bl func_0809E688
+    bl InitGlobalSaveInfo
+    bl ResetFe6LinkSaveInfo
     bl func_0809F1F4
     bl func_0809F668
     bl func_0809F78C
@@ -14948,7 +14948,7 @@ func_08043798: @ 0x08043798
 .L08043810:
     strh r0, [r1, #0x20]
     mov r0, sp
-    bl func_0809F058
+    bl WriteFe6LinkSaveInfo
     adds r0, r5, #0
     bl Proc_Break
 .L0804381E:

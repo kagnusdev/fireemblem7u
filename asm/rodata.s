@@ -957,7 +957,12 @@ Img_PrepScreenTitleSprites:
 
     .section ".rodata_1_7", "a"
 
-    .incbin "baserom.gba", 0x40F384, 0x418E44 - 0x40F384
+    .incbin "baserom.gba", 0x40F384, 0x40F430 - 0x40F384
+
+
+    .section ".rodata_1_8", "a"
+
+    .incbin "baserom.gba", 0x40F438, 0x418E44 - 0x40F438
 
     .global Img_MuralBackground
 Img_MuralBackground:

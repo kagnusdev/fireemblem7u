@@ -115,8 +115,8 @@ func_080130B0: @ 0x080130B0
     bx lr
     func_end func_080130B0
 
-    thumb_func_start func_080130B4
-func_080130B4: @ 0x080130B4
+    thumb_func_start StringEquals
+StringEquals: @ 0x080130B4
     push {r4, lr}
     adds r4, r0, #0
     b .L080130C6
@@ -139,7 +139,7 @@ func_080130B4: @ 0x080130B4
     pop {r4}
     pop {r1}
     bx r1
-    func_end func_080130B4
+    func_end StringEquals
 
     thumb_func_start StringCopy
 StringCopy: @ 0x080130DC
