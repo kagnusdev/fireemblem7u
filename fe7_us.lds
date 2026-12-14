@@ -167,6 +167,7 @@ SECTIONS
         asm/prep_fortune.o(.text);
         asm/prep_8099358.o(.text);
         asm/prep_uisupport.o(.text);
+        asm/prep.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
