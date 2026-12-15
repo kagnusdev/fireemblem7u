@@ -169,6 +169,7 @@ SECTIONS
         asm/prep_uisupport.o(.text);
         asm/prep.o(.text);
         src/save_core.o(.text);
+        asm/save.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
