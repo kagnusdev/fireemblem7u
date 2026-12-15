@@ -71,8 +71,8 @@ extern u8 gUnk_Savemenu_02000001;
 void SaveMenuOnHBlank(void);
 void SaveMenu_HandleExtraMiscOption(struct SaveMenuProc * proc);
 u8 SaveMenuIndexToValidBitfile(u8 byte, int num);
-u8 sub_80A4018(u8 byte1, u8 byte2);
-u8 sub_80A4054(u8 byte);
+u8 func_080A33A4(u8 byte1, u8 byte2);
+u8 func_080A33E0(u8 byte);
 void SaveMenu_StartHelpBox(struct SaveMenuProc * proc);
 // ??? LoadSaveMenuHelpText
 // ??? SaveMenuPostChapterHandleHelpBox

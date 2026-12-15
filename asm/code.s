@@ -1,242 +1,5 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_080A32D4
-func_080A32D4: @ 0x080A32D4
-    push {lr}
-    ldr r0, .L080A3310 @ =0x04000006
-    ldrh r0, [r0]
-    adds r0, #1
-    lsls r0, r0, #0x10
-    lsrs r2, r0, #0x10
-    cmp r2, #0xa0
-    bls .L080A32E6
-    movs r2, #0
-.L080A32E6:
-    movs r0, #1
-    ands r0, r2
-    cmp r0, #0
-    bne .L080A3342
-    ldr r3, .L080A3314 @ =0x02000000
-    ldrb r0, [r3]
-    cmp r2, r0
-    bhs .L080A3328
-    ldr r0, .L080A3318 @ =0x04000050
-    movs r1, #0xc1
-    strh r1, [r0]
-    ldrb r0, [r3]
-    cmp r0, #0
-    beq .L080A331C
-    adds r1, r0, #0
-    subs r0, r1, r2
-    lsls r0, r0, #4
-    bl __divsi3
-    adds r1, r0, #0
-    b .L080A331E
-    .align 2, 0
-.L080A3310: .4byte 0x04000006
-.L080A3314: .4byte 0x02000000
-.L080A3318: .4byte 0x04000050
-.L080A331C:
-    movs r1, #0
-.L080A331E:
-    ldr r0, .L080A3324 @ =0x04000054
-    strh r1, [r0]
-    b .L080A3342
-    .align 2, 0
-.L080A3324: .4byte 0x04000054
-.L080A3328:
-    ldr r1, .L080A3348 @ =0x04000050
-    movs r2, #0xa2
-    lsls r2, r2, #1
-    adds r0, r2, #0
-    strh r0, [r1]
-    ldr r2, .L080A334C @ =0x04000052
-    ldr r1, .L080A3350 @ =0x02000001
-    movs r3, #0x80
-    lsls r3, r3, #5
-    adds r0, r3, #0
-    ldrb r1, [r1]
-    orrs r0, r1
-    strh r0, [r2]
-.L080A3342:
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A3348: .4byte 0x04000050
-.L080A334C: .4byte 0x04000052
-.L080A3350: .4byte 0x02000001
-    func_end func_080A32D4
-
-    thumb_func_start func_080A3354
-func_080A3354: @ 0x080A3354
-    push {lr}
-    movs r1, #0x12
-    bl Proc_Goto
-    movs r0, #0xc0
-    movs r1, #0
-    movs r2, #0x10
-    movs r3, #0
-    bl StartBgmVolumeChange
-    pop {r0}
-    bx r0
-    func_end func_080A3354
-
-    thumb_func_start func_080A336C
-func_080A336C: @ 0x080A336C
-    push {r4, r5, lr}
-    adds r5, r1, #0
-    lsls r0, r0, #0x18
-    lsrs r4, r0, #0x18
-    movs r3, #0
-    movs r2, #0
-    movs r1, #1
-.L080A337A:
-    adds r0, r4, #0
-    asrs r0, r2
-    ands r0, r1
-    cmp r0, #0
-    beq .L080A3394
-    cmp r5, r3
-    bne .L080A3392
-    adds r0, r1, #0
-    lsls r0, r2
-    lsls r0, r0, #0x18
-    lsrs r0, r0, #0x18
-    b .L080A339C
-.L080A3392:
-    adds r3, #1
-.L080A3394:
-    adds r2, #1
-    cmp r2, #7
-    ble .L080A337A
-    movs r0, #0xff
-.L080A339C:
-    pop {r4, r5}
-    pop {r1}
-    bx r1
-    func_end func_080A336C
-
-    thumb_func_start func_080A33A4
-func_080A33A4: @ 0x080A33A4
-    push {r4, r5, lr}
-    lsls r0, r0, #0x18
-    lsrs r5, r0, #0x18
-    lsls r1, r1, #0x18
-    lsrs r4, r1, #0x18
-    movs r3, #0
-    movs r2, #0
-    movs r1, #1
-.L080A33B4:
-    adds r0, r5, #0
-    asrs r0, r2
-    ands r0, r1
-    cmp r0, #0
-    beq .L080A33D0
-    adds r0, r4, #0
-    asrs r0, r2
-    ands r0, r1
-    cmp r0, #0
-    beq .L080A33CE
-    lsls r0, r3, #0x18
-    lsrs r0, r0, #0x18
-    b .L080A33D8
-.L080A33CE:
-    adds r3, #1
-.L080A33D0:
-    adds r2, #1
-    cmp r2, #7
-    ble .L080A33B4
-    movs r0, #0xff
-.L080A33D8:
-    pop {r4, r5}
-    pop {r1}
-    bx r1
-    func_end func_080A33A4
-
-    thumb_func_start func_080A33E0
-func_080A33E0: @ 0x080A33E0
-    lsls r0, r0, #0x18
-    lsrs r2, r0, #0x18
-    movs r1, #0
-    movs r3, #1
-.L080A33E8:
-    adds r0, r2, #0
-    asrs r0, r1
-    ands r0, r3
-    cmp r0, #0
-    beq .L080A33F8
-    lsls r0, r1, #0x18
-    lsrs r0, r0, #0x18
-    b .L080A3400
-.L080A33F8:
-    adds r1, #1
-    cmp r1, #7
-    ble .L080A33E8
-    movs r0, #0xff
-.L080A3400:
-    bx lr
-    func_end func_080A33E0
-
-    thumb_func_start func_080A3404
-func_080A3404: @ 0x080A3404
-    push {r4, lr}
-    adds r4, r0, #0
-    adds r0, #0x3f
-    ldrb r0, [r0]
-    cmp r0, #0xff
-    beq .L080A341A
-    adds r0, r4, #0
-    adds r0, #0x36
-    ldrb r1, [r0]
-    cmp r1, #0
-    bne .L080A3428
-.L080A341A:
-    bl CloseHelpBox
-    adds r1, r4, #0
-    adds r1, #0x3e
-    movs r0, #0
-    strb r0, [r1]
-    b .L080A3464
-.L080A3428:
-    adds r1, r4, #0
-    adds r1, #0x42
-    ldrh r1, [r1]
-    cmp r1, #0x10
-    beq .L080A3440
-    cmp r1, #0x10
-    bgt .L080A343C
-    cmp r1, #2
-    beq .L080A3440
-    b .L080A3464
-.L080A343C:
-    cmp r1, #0x20
-    bne .L080A3464
-.L080A3440:
-    ldrb r0, [r0]
-    cmp r0, #0
-    beq .L080A3464
-    adds r4, #0x3e
-    ldrb r0, [r4]
-    cmp r0, #0
-    bne .L080A3464
-    ldr r0, .L080A346C @ =0x06013800
-    movs r1, #9
-    bl LoadHelpBoxGfx
-    ldr r2, .L080A3470 @ =0x000003B2
-    movs r0, #0x30
-    movs r1, #0x30
-    bl StartHelpBoxExt_Unk
-    movs r0, #1
-    strb r0, [r4]
-.L080A3464:
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A346C: .4byte 0x06013800
-.L080A3470: .4byte 0x000003B2
-    func_end func_080A3404
-
     thumb_func_start func_080A3474
 func_080A3474: @ 0x080A3474
     push {r4, r5, lr}
@@ -676,7 +439,7 @@ func_080A36AC: @ 0x080A36AC
     ldr r1, .L080A38C0 @ =0x02000001
     movs r0, #0xa
     strb r0, [r1]
-    ldr r0, .L080A38C4 @ =func_080A32D4
+    ldr r0, .L080A38C4 @ =SaveMenuOnHBlank
     bl SetOnHBlankA
     ldr r4, .L080A38C8 @ =0x0840FEB4
     movs r0, #2
@@ -759,7 +522,7 @@ func_080A36AC: @ 0x080A36AC
 .L080A38B8: .4byte 0x080C5AC8
 .L080A38BC: .4byte 0x02000000
 .L080A38C0: .4byte 0x02000001
-.L080A38C4: .4byte func_080A32D4
+.L080A38C4: .4byte SaveMenuOnHBlank
 .L080A38C8: .4byte 0x0840FEB4
 .L080A38CC: .4byte gBg3Tm
 .L080A38D0: .4byte 0x08411F34
@@ -811,7 +574,7 @@ func_080A38D8: @ 0x080A38D8
     subs r0, #0x16
     ldrb r0, [r0]
     ldrb r1, [r2]
-    bl func_080A336C
+    bl SaveMenuIndexToValidBitfile
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     strh r0, [r6]
@@ -1021,7 +784,7 @@ func_080A39F8: @ 0x080A39F8
     adds r1, r5, #0
     adds r1, #0x2b
     ldrb r1, [r1]
-    bl func_080A336C
+    bl SaveMenuIndexToValidBitfile
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     adds r4, r5, #0
@@ -1328,7 +1091,7 @@ func_080A3CAC: @ 0x080A3CAC
     bl func_080A5F98
 .L080A3D54:
     adds r0, r4, #0
-    bl func_080A3404
+    bl SaveMenu_StartHelpBox
     b .L080A3E88
 .L080A3D5C:
     adds r5, r4, #0
@@ -1380,7 +1143,7 @@ func_080A3CAC: @ 0x080A3CAC
     bl m4aSongNumStart
 .L080A3DB8:
     adds r0, r4, #0
-    bl func_080A3354
+    bl SaveMenu_HandleExtraMiscOption
     b .L080A3E7A
     .align 2, 0
 .L080A3DC0: .4byte gPlaySt
@@ -1473,7 +1236,7 @@ func_080A3CAC: @ 0x080A3CAC
     movs r1, #0
     bl func_080A5F98
     adds r0, r4, #0
-    bl func_080A3404
+    bl SaveMenu_StartHelpBox
 .L080A3E88:
     pop {r4, r5}
     pop {r0}
@@ -1563,7 +1326,7 @@ func_080A3E98: @ 0x080A3E98
     bl m4aSongNumStart
 .L080A3F34:
     adds r0, r5, #0
-    bl func_080A3404
+    bl SaveMenu_StartHelpBox
     b .L080A3F70
     .align 2, 0
 .L080A3F3C: .4byte gpKeySt
@@ -1588,7 +1351,7 @@ func_080A3E98: @ 0x080A3E98
     bl m4aSongNumStart
 .L080A3F6A:
     adds r0, r5, #0
-    bl func_080A3404
+    bl SaveMenu_StartHelpBox
 .L080A3F70:
     ldr r0, .L080A3FAC @ =gpKeySt
     ldr r0, [r0]
@@ -1663,7 +1426,7 @@ func_080A3E98: @ 0x080A3E98
     bl m4aSongNumStart
 .L080A3FFA:
     adds r0, r5, #0
-    bl func_080A3354
+    bl SaveMenu_HandleExtraMiscOption
     b .L080A40E4
     .align 2, 0
 .L080A4004: .4byte gPlaySt
@@ -1731,7 +1494,7 @@ func_080A3E98: @ 0x080A3E98
     movs r1, #0
     bl func_080A5F98
     adds r0, r5, #0
-    bl func_080A3404
+    bl SaveMenu_StartHelpBox
     b .L080A40E4
     .align 2, 0
 .L080A4098: .4byte gPlaySt
@@ -1929,7 +1692,7 @@ func_080A4108: @ 0x080A4108
     strb r1, [r0]
     adds r0, #5
     ldrb r0, [r0]
-    bl func_080A336C
+    bl SaveMenuIndexToValidBitfile
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     adds r1, r7, #0
@@ -2473,7 +2236,7 @@ func_080A45A0: @ 0x080A45A0
     adds r0, #0x32
     ldrb r0, [r0]
     ldrb r1, [r5]
-    bl func_080A336C
+    bl SaveMenuIndexToValidBitfile
     adds r5, r4, #0
     adds r5, #0x35
     movs r6, #0
@@ -2565,7 +2328,7 @@ func_080A45A0: @ 0x080A45A0
     b .L080A473A
 .L080A4702:
     adds r0, r4, #0
-    bl func_080A3354
+    bl SaveMenu_HandleExtraMiscOption
     adds r0, r4, #0
     movs r1, #0x12
     bl Proc_Goto
@@ -2937,7 +2700,7 @@ func_080A4850: @ 0x080A4850
     movs r1, #0
     bl func_080A5F98
     adds r0, r4, #0
-    bl func_080A3404
+    bl SaveMenu_StartHelpBox
     b .L080A49FE
     .align 2, 0
 .L080A49E0: .4byte gPlaySt
@@ -3600,7 +3363,7 @@ func_080A4E58: @ 0x080A4E58
     ldr r1, .L080A4F4C @ =0x02000000
     movs r0, #0x64
     strb r0, [r1]
-    ldr r0, .L080A4F50 @ =func_080A32D4
+    ldr r0, .L080A4F50 @ =SaveMenuOnHBlank
     bl SetOnHBlankA
     ldr r0, .L080A4F54 @ =0x084138F0
     movs r1, #0x88
@@ -3647,7 +3410,7 @@ func_080A4E58: @ 0x080A4E58
 .L080A4F44: .4byte gDispIo
 .L080A4F48: .4byte 0x02000001
 .L080A4F4C: .4byte 0x02000000
-.L080A4F50: .4byte func_080A32D4
+.L080A4F50: .4byte SaveMenuOnHBlank
 .L080A4F54: .4byte 0x084138F0
 .L080A4F58: .4byte 0x0840F9A0
 .L080A4F5C: .4byte 0x08418E44
@@ -4827,7 +4590,7 @@ func_080A5818: @ 0x080A5818
     adds r0, #0x30
     ldrb r0, [r0]
     adds r1, r7, #0
-    bl func_080A336C
+    bl SaveMenuIndexToValidBitfile
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     bl func_080A33E0
@@ -4934,7 +4697,7 @@ func_080A5818: @ 0x080A5818
     adds r0, #0x32
     ldrb r0, [r0]
     adds r1, r7, #0
-    bl func_080A336C
+    bl SaveMenuIndexToValidBitfile
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     bl func_080A33E0

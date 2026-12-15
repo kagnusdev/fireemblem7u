@@ -170,6 +170,7 @@ SECTIONS
         asm/prep.o(.text);
         src/save_core.o(.text);
         asm/save.o(.text);
+        src/savemenu.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -344,6 +345,8 @@ SECTIONS
         . = ALIGN(4); asm/data.o(.data_1_8);
         . = ALIGN(4); src/save_core.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_9);
+        . = ALIGN(4); src/savemenu.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_10);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
         /* libc */
@@ -418,6 +421,11 @@ SECTIONS
         . = ALIGN(4); *(COMMON.ReadSramFast);
         . = ALIGN(4); *(COMMON.VerifySramFast);
         . = ALIGN(4); errno = .; . = . + 4;
+    }
+
+    ewram_overlay_savemenu __ewram_start (NOLOAD) : ALIGN(4)
+    {
+        . = ALIGN(4); src/savemenu.o(ewram_overlay_savemenu);
     }
 
     ewram_overlay_0 __ewram_start (NOLOAD) : ALIGN(4)
