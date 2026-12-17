@@ -171,6 +171,7 @@ SECTIONS
         src/save_core.o(.text);
         asm/save.o(.text);
         src/savemenu.o(.text);
+        asm/savemenu.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
