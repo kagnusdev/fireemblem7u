@@ -495,7 +495,7 @@ func_080A36AC: @ 0x080A36AC
     mov r2, r8
     str r0, [r2, #0x58]
     mov r0, r8
-    bl func_080A5CE0
+    bl StartSpinRotation
     mov r1, r8
     str r0, [r1, #0x5c]
     add sp, #4

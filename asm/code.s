@@ -1,88 +1,5 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_080A5C5C
-func_080A5C5C: @ 0x080A5C5C
-    adds r2, r0, #0
-    adds r1, r2, #0
-    adds r1, #0x39
-    movs r0, #0
-    strb r0, [r1]
-    movs r1, #0
-    strh r0, [r2, #0x2a]
-    adds r0, r2, #0
-    adds r0, #0x35
-    strb r1, [r0]
-    adds r0, #1
-    strb r1, [r0]
-    adds r0, #1
-    strb r1, [r0]
-    adds r0, #1
-    strb r1, [r0]
-    adds r0, #2
-    strb r1, [r0]
-    adds r0, #1
-    strb r1, [r0]
-    adds r0, #2
-    strb r1, [r0]
-    subs r0, #9
-    strb r1, [r0]
-    bx lr
-    func_end func_080A5C5C
-
-    thumb_func_start func_080A5C90
-func_080A5C90: @ 0x080A5C90
-    push {lr}
-    sub sp, #8
-    ldrh r1, [r0, #0x2a]
-    adds r1, #1
-    strh r1, [r0, #0x2a]
-    ldr r1, [r0, #0x2c]
-    subs r1, #4
-    str r1, [r0, #0x2c]
-    lsls r1, r1, #0x10
-    asrs r1, r1, #0x10
-    movs r0, #0xc0
-    lsls r0, r0, #1
-    str r0, [sp]
-    str r0, [sp, #4]
-    movs r0, #2
-    movs r2, #0
-    movs r3, #0
-    bl func_080A9DE8
-    movs r1, #0x80
-    lsls r1, r1, #2
-    movs r2, #0x80
-    lsls r2, r2, #1
-    movs r0, #2
-    bl func_080A9E7C
-    movs r0, #0x4c
-    str r0, [sp]
-    movs r0, #2
-    movs r1, #0x78
-    movs r2, #0xa0
-    movs r3, #0x4c
-    bl func_080A9ECC
-    bl SyncDispIo
-    add sp, #8
-    pop {r0}
-    bx r0
-    func_end func_080A5C90
-
-    thumb_func_start func_080A5CE0
-func_080A5CE0: @ 0x080A5CE0
-    push {r4, lr}
-    adds r4, r0, #0
-    ldr r0, .L080A5CF4 @ =0x08CE4314
-    movs r1, #0
-    bl Proc_Start
-    str r4, [r0, #0x30]
-    pop {r4}
-    pop {r1}
-    bx r1
-    .align 2, 0
-.L080A5CF4: .4byte 0x08CE4314
-    func_end func_080A5CE0
-
     thumb_func_start func_080A5CF8
 func_080A5CF8: @ 0x080A5CF8
     adds r2, r0, #0
@@ -3871,13 +3788,13 @@ func_080A79A4: @ 0x080A79A4
     movs r0, #2
     movs r2, #0
     movs r3, #0
-    bl func_080A9DE8
+    bl BgAffinRotScaling
     movs r1, #0xa0
     lsls r1, r1, #2
     movs r2, #0x80
     lsls r2, r2, #1
     movs r0, #2
-    bl func_080A9E7C
+    bl BgAffinScaling
     movs r7, #0x34
     ldrsh r1, [r5, r7]
     movs r0, #0x38
@@ -3886,7 +3803,7 @@ func_080A79A4: @ 0x080A79A4
     str r0, [sp]
     movs r0, #2
     movs r3, #0x4c
-    bl func_080A9ECC
+    bl BgAffinAnchoring
     ldr r4, .L080A7A98 @ =0x02000001
     ldr r0, [r5, #0x48]
     str r0, [sp]
@@ -8591,8 +8508,8 @@ func_080A9DE4: @ 0x080A9DE4
     bx lr
     func_end func_080A9DE4
 
-    thumb_func_start func_080A9DE8
-func_080A9DE8: @ 0x080A9DE8
+    thumb_func_start BgAffinRotScaling
+BgAffinRotScaling: @ 0x080A9DE8
     push {r4, r5, r6, r7, lr}
     mov r7, r8
     push {r7}
@@ -8667,10 +8584,10 @@ func_080A9DE8: @ 0x080A9DE8
     bx r0
     .align 2, 0
 .L080A9E78: .4byte 0x030028C8
-    func_end func_080A9DE8
+    func_end BgAffinRotScaling
 
-    thumb_func_start func_080A9E7C
-func_080A9E7C: @ 0x080A9E7C
+    thumb_func_start BgAffinScaling
+BgAffinScaling: @ 0x080A9E7C
     push {r4, lr}
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
@@ -8712,10 +8629,10 @@ func_080A9E7C: @ 0x080A9E7C
     bx r0
     .align 2, 0
 .L080A9EC8: .4byte 0x030028B8
-    func_end func_080A9E7C
+    func_end BgAffinScaling
 
-    thumb_func_start func_080A9ECC
-func_080A9ECC: @ 0x080A9ECC
+    thumb_func_start BgAffinAnchoring
+BgAffinAnchoring: @ 0x080A9ECC
     push {r4, r5, r6, r7, lr}
     ldr r4, [sp, #0x14]
     lsls r0, r0, #0x18
@@ -8768,7 +8685,7 @@ func_080A9ECC: @ 0x080A9ECC
     bx r0
     .align 2, 0
 .L080A9F30: .4byte 0x030028B8
-    func_end func_080A9ECC
+    func_end BgAffinAnchoring
 
     thumb_func_start func_080A9F34
 func_080A9F34: @ 0x080A9F34
@@ -14433,7 +14350,7 @@ func_080AC940: @ 0x080AC940
     ands r0, r1
     strb r0, [r4, #1]
     adds r0, r5, #0
-    bl func_080A5CE0
+    bl StartSpinRotation
     str r0, [r5, #0x54]
     movs r0, #3
     ldrb r2, [r4, #0xc]

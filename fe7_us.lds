@@ -174,6 +174,7 @@ SECTIONS
         asm/savemenu.o(.text);
         src/savedraw.o(.text);
         asm/savedraw.o(.text);
+        src/savedrawfx.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -350,6 +351,8 @@ SECTIONS
         . = ALIGN(4); asm/data.o(.data_1_9);
         . = ALIGN(4); src/savemenu.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_10);
+        . = ALIGN(4); src/savedrawfx.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_11);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
         /* libc */
