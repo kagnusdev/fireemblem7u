@@ -124,7 +124,7 @@ void func_080A4E0C(ProcPtr);
 void sub_80A5B20(s32, s32);
 
 /* savedraw */
-void sub_80A5B44(void);
+void func_080A4E58(void);
 // ??? sub_80A5C60
 // ??? sub_80A5D24
 // ??? sub_80A5D6C

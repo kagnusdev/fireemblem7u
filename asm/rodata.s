@@ -962,7 +962,27 @@ Img_PrepScreenTitleSprites:
 
     .section ".rodata_1_8", "a"
 
-    .incbin "baserom.gba", 0x40F438, 0x418E44 - 0x40F438
+    .incbin "baserom.gba", 0x40F438, 0x40F9A0 - 0x40F438
+
+    .global Pal_SaveMenuBackground
+Pal_SaveMenuBackground:
+    .incbin "baserom.gba", 0x40F9A0, 0x40FA00 - 0x40F9A0
+
+    .global Tsa_SaveMenuBackground
+Tsa_SaveMenuBackground:
+    .incbin "baserom.gba", 0x40FA00, 0x40FEB4 - 0x40FA00
+
+    .global Img_SpinRotation
+Img_SpinRotation:
+    .incbin "baserom.gba", 0x40FEB4, 0x411F34 - 0x40FEB4
+
+    .global Tsa_SpinRotation
+Tsa_SpinRotation:
+    .incbin "baserom.gba", 0x411F34, 0x4138F0 - 0x411F34
+
+    .global Pal_SaveMenuWindow
+Pal_SaveMenuWindow:
+    .incbin "baserom.gba", 0x4138F0, 0x418E44 - 0x4138F0
 
     .global Img_MuralBackground
 Img_MuralBackground:
