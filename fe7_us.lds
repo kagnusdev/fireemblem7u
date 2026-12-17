@@ -176,6 +176,7 @@ SECTIONS
         asm/savedraw.o(.text);
         src/savedrawfx.o(.text);
         asm/savedrawfx.o(.text);
+        asm/savemenu_difficulty.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
