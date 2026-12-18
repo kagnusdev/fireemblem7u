@@ -6390,7 +6390,7 @@ func_08031090: @ 0x08031090
     movs r0, #0
     bl InitBgs
     adds r0, r4, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     pop {r4}
     pop {r0}
     bx r0

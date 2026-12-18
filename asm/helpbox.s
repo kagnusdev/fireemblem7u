@@ -681,7 +681,7 @@ func_08082A10: @ 0x08082A10
     lsls r0, r0, #2
     adds r0, r0, r1
     ldr r0, [r0]
-    bl func_080A6DD0
+    bl TactGetMsg_Affin
     bl DecodeMsg
     adds r3, r0, #0
     adds r0, r4, #0
@@ -693,7 +693,7 @@ func_08082A10: @ 0x08082A10
     ldrb r0, [r0]
     lsls r0, r0, #0x1f
     lsrs r0, r0, #0x1f
-    bl func_080A6DC0
+    bl TactGetMsg_Gender
     bl DecodeMsg
     adds r3, r0, #0
     adds r0, r4, #0
@@ -1639,15 +1639,15 @@ BoxTalkActive: @ 0x08083180
     bx r1
     func_end BoxTalkActive
 
-    thumb_func_start SetBoxTalkFlags
-SetBoxTalkFlags: @ 0x0808319C
+    thumb_func_start SetDialogueBoxConfig
+SetDialogueBoxConfig: @ 0x0808319C
     ldr r1, .L080831A4 @ =0x0203E6F4
     adds r1, #0x42
     strh r0, [r1]
     bx lr
     .align 2, 0
 .L080831A4: .4byte 0x0203E6F4
-    func_end SetBoxTalkFlags
+    func_end SetDialogueBoxConfig
 
     thumb_func_start GetBoxTalkFlags
 GetBoxTalkFlags: @ 0x080831A8
@@ -2237,7 +2237,7 @@ StartBoxTalk: @ 0x08083600
     adds r0, r4, #0
     bl Proc_EndEach
     movs r0, #0
-    bl SetBoxTalkFlags
+    bl SetDialogueBoxConfig
     cmp r5, #0
     bne .L08083630
     adds r0, r4, #0
@@ -2275,8 +2275,8 @@ StartBoxTalk: @ 0x08083600
 .L08083664: .4byte 0x08CC2B84
     func_end StartBoxTalk
 
-    thumb_func_start func_08083668
-func_08083668: @ 0x08083668
+    thumb_func_start StartBoxDialogueExt
+StartBoxDialogueExt: @ 0x08083668
     push {r4, r5, r6, r7, lr}
     mov r7, sb
     mov r6, r8
@@ -2290,7 +2290,7 @@ func_08083668: @ 0x08083668
     adds r0, r4, #0
     bl Proc_EndEach
     movs r0, #0
-    bl SetBoxTalkFlags
+    bl SetDialogueBoxConfig
     cmp r5, #0
     bne .L0808369C
     adds r0, r4, #0
@@ -2329,7 +2329,7 @@ func_08083668: @ 0x08083668
     bx r0
     .align 2, 0
 .L080836D4: .4byte 0x08CC2B84
-    func_end func_08083668
+    func_end StartBoxDialogueExt
 
     thumb_func_start func_080836D8
 func_080836D8: @ 0x080836D8

@@ -970,7 +970,7 @@ func_08094FE4: @ 0x08094FE4
     movs r2, #0
     bl PutDrawText
     adds r0, r7, #0
-    bl func_080A89B4
+    bl StartUiCursorHand
     adds r0, r7, #0
     bl ResetSysHandCursor
     movs r0, #0xc0
@@ -1168,7 +1168,7 @@ func_08095324: @ 0x08095324
     movs r0, #0
     movs r1, #0x10
     movs r3, #0
-    bl func_080A89C8
+    bl SetUiCursorHandConfig
     str r5, [r4, #0x3c]
     ldr r0, .L080953B4 @ =gPlaySt
     adds r0, #0x41

@@ -418,7 +418,7 @@ AtMenuSetUnitStateAndEndFlag: @ 0x0808EC90
 AtMenu_ResetScreenEffect: @ 0x0808ECC8
     push {r4, lr}
     adds r4, r0, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     bl EndMuralBackground_
     bl EndPrepSpecialCharEffect
     movs r0, #0
@@ -1771,7 +1771,7 @@ PrepPromoteDebugMaybe: @ 0x0808F71C
     orrs r0, r1
     strh r0, [r3, #0x3c]
     adds r0, r4, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     ldr r0, .L0808F7A4 @ =0x08CC3DEC
     adds r1, r4, #0
     bl Proc_StartBlocking

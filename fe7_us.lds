@@ -177,6 +177,7 @@ SECTIONS
         src/savedrawfx.o(.text);
         asm/savedrawfx.o(.text);
         asm/savemenu_difficulty.o(.text);
+        src/savemenu_tactician.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -271,6 +272,7 @@ SECTIONS
         . = ALIGN(4); asm/rodata.o(.rodata_1_7);
         . = ALIGN(4); src/save_core.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_8);
+        . = ALIGN(4); src/savemenu_tactician.o(.rodata);
         . = ALIGN(4); src/m4a.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_2);
         . = ALIGN(4); *libc.a:vfprintf.o(.rodata);
@@ -355,6 +357,8 @@ SECTIONS
         . = ALIGN(4); asm/data.o(.data_1_10);
         . = ALIGN(4); src/savedrawfx.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_11);
+        . = ALIGN(4); src/savemenu_tactician.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_12);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
         /* libc */
@@ -438,6 +442,7 @@ SECTIONS
 
     ewram_overlay_0 __ewram_start (NOLOAD) : ALIGN(4)
     {
+        . = 0x00006C; src/savemenu_tactician.o(ewram_overlay_0);
         . = 0x001F70;
         . = ALIGN(4); src/bmfx-chapterintrofx.o(ewram_overlay_0);
 

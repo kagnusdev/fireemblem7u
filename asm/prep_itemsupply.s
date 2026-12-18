@@ -996,7 +996,7 @@ func_08096370: @ 0x08096370
     ldrh r0, [r0]
     bl DecodeMsg
     adds r0, r7, #0
-    bl func_080A89B4
+    bl StartUiCursorHand
     adds r0, r7, #0
     bl ResetSysHandCursor
     movs r0, #0xc0
@@ -1293,7 +1293,7 @@ func_08096668: @ 0x08096668
     movs r0, #0
     movs r1, #0x44
     movs r3, #2
-    bl func_080A89C8
+    bl SetUiCursorHandConfig
     ldr r0, .L080966F8 @ =func_08096110
     bl func_080A9338
     bl Proc_End
@@ -1332,7 +1332,7 @@ func_08096668: @ 0x08096668
     movs r0, #0
     movs r1, #0x44
     movs r3, #2
-    bl func_080A89C8
+    bl SetUiCursorHandConfig
     ldr r0, .L08096758 @ =func_08096110
     bl func_080A9338
     bl Proc_End
@@ -3002,7 +3002,7 @@ func_08097430: @ 0x08097430
 .L0809744C:
     bl func_080A9D08
     adds r0, r4, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     bl EndMuralBackground_
     movs r0, #0
     bl SetOnHBlankA

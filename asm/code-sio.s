@@ -13487,8 +13487,8 @@ func_08042C38: @ 0x08042C38
 .L08042C54: .4byte 0x08B98E14
     func_end func_08042C38
 
-    thumb_func_start func_08042C58
-func_08042C58: @ 0x08042C58
+    thumb_func_start StartTacticianNameSelect
+StartTacticianNameSelect: @ 0x08042C58
     push {r4, lr}
     adds r4, r0, #0
     bl UnpackUiWindowFrameGraphics
@@ -13528,7 +13528,7 @@ func_08042C58: @ 0x08042C58
 .L08042CAC: .4byte 0x0203D90C
 .L08042CB0: .4byte gPlaySt
 .L08042CB4: .4byte 0x08B98E14
-    func_end func_08042C58
+    func_end StartTacticianNameSelect
 
     thumb_func_start func_08042CB8
 func_08042CB8: @ 0x08042CB8

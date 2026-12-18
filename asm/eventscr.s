@@ -4010,7 +4010,7 @@ EvtCmd_BoxTalk: @ 0x0800FBF0
     cmp r6, #0
     beq .L0800FC8E
     adds r0, r4, #0
-    bl SetBoxTalkFlags
+    bl SetDialogueBoxConfig
 .L0800FC8E:
     movs r0, #0
     pop {r4, r5, r6}

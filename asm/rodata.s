@@ -65,7 +65,11 @@ Pal_MiscUiGraphics:
 
     .global Pal_Text
 Pal_Text:
-    .incbin "baserom.gba", 0x194674, 0x194734 - 0x194674
+    .incbin "baserom.gba", 0x194674, 0x194714 - 0x194674
+
+    .global Pal_08194714
+Pal_08194714:
+    .incbin "baserom.gba", 0x194714, 0x194734 - 0x194714
 
     .global Pal_GreenTextColors
 Pal_GreenTextColors:
@@ -982,7 +986,19 @@ Tsa_SpinRotation:
 
     .global Pal_SaveMenuWindow
 Pal_SaveMenuWindow:
-    .incbin "baserom.gba", 0x4138F0, 0x418E44 - 0x4138F0
+    .incbin "baserom.gba", 0x4138F0, 0x41627C - 0x4138F0
+
+    .global Pal_TactInfoBg
+Pal_TactInfoBg:
+    .incbin "baserom.gba", 0x41627C, 0x41629C - 0x41627C
+
+    .global Img_TactInfoBg
+Img_TactInfoBg:
+    .incbin "baserom.gba", 0x41629C, 0x418818 - 0x41629C
+
+    .global Tsa_TactInfoBg
+Tsa_TactInfoBg:
+    .incbin "baserom.gba", 0x418818, 0x418E44 - 0x418818
 
     .global Img_MuralBackground
 Img_MuralBackground:

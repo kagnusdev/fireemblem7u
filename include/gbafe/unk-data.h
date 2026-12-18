@@ -47,7 +47,7 @@ extern u16 Pal_Text[];
 // ??? gUnk_08190208
 // ??? gUnk_08190228
 // ??? gUnk_08190248
-extern u16 Pal_08190268[];
+extern u16 Pal_08194714[];
 // ??? Pal_GreenTextColors
 extern u16 gUnk_08194754[];
 extern u16 gUnk_08194774[];

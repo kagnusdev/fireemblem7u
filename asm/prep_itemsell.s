@@ -510,7 +510,7 @@ func_08098908: @ 0x08098908
     movs r3, #0x4a
     bl StartBmFace
     mov r0, sb
-    bl func_080A89B4
+    bl StartUiCursorHand
     mov r0, sb
     bl ResetSysHandCursor
     movs r0, #0xc0
@@ -989,7 +989,7 @@ func_08098DCC: @ 0x08098DCC
     movs r0, #0
     movs r1, #0x10
     movs r3, #2
-    bl func_080A89C8
+    bl SetUiCursorHandConfig
     ldrb r5, [r5]
     lsls r0, r5, #5
     adds r0, #0xa4

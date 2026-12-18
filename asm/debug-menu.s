@@ -921,8 +921,8 @@ func_0801B8D4: @ 0x0801B8D4
     ands r1, r2
     strb r1, [r0, #0x14]
     bl CleanupUnitsBeforeChapter
-    bl func_080A05F4
-    bl func_080A0810
+    bl ReadLastGameSaveId
+    bl WriteGameSave
     movs r0, #0xff
     bl SoftReset
     pop {r1}
@@ -1272,7 +1272,7 @@ func_0801BB74: @ 0x0801BB74
     ldrb r0, [r0]
     strb r0, [r1, #0xe]
     movs r0, #0
-    bl func_080A0810
+    bl WriteGameSave
     bl CleanupUnitsBeforeChapter
     bl func_08012B88
     movs r0, #2

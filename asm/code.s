@@ -1,1029 +1,5 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_080A6664
-func_080A6664: @ 0x080A6664
-    push {r4, r5, lr}
-    adds r5, r0, #0
-    adds r4, r5, #0
-    adds r4, #0x30
-    movs r0, #0
-    ldrsb r0, [r4, r0]
-    cmp r0, #0
-    bne .L080A6680
-    ldr r0, .L080A66A4 @ =0x06016000
-    movs r1, #0xd
-    bl LoadHelpBoxGfx
-    movs r0, #1
-    strb r0, [r4]
-.L080A6680:
-    ldr r0, .L080A66A8 @ =0x08CE45C0
-    ldr r2, [r5, #0x2c]
-    lsls r1, r2, #3
-    adds r1, r1, r0
-    movs r3, #0
-    ldrsh r0, [r1, r3]
-    movs r3, #2
-    ldrsh r1, [r1, r3]
-    ldr r3, .L080A66AC @ =0x08CE45D8
-    lsls r2, r2, #2
-    adds r2, r2, r3
-    ldr r2, [r2]
-    bl StartHelpBox
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A66A4: .4byte 0x06016000
-.L080A66A8: .4byte 0x08CE45C0
-.L080A66AC: .4byte 0x08CE45D8
-    func_end func_080A6664
-
-    thumb_func_start func_080A66B0
-func_080A66B0: @ 0x080A66B0
-    push {r4, lr}
-    adds r4, r0, #0
-    bl CloseHelpBox
-    adds r4, #0x30
-    movs r0, #0
-    strb r0, [r4]
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_080A66B0
-
-    thumb_func_start func_080A66C4
-func_080A66C4: @ 0x080A66C4
-    push {lr}
-    bl IsSubtitleHelpActive
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    beq .L080A66D4
-    bl func_0803279C
-.L080A66D4:
-    pop {r0}
-    bx r0
-    func_end func_080A66C4
-
-    thumb_func_start func_080A66D8
-func_080A66D8: @ 0x080A66D8
-    push {r4, lr}
-    adds r4, r0, #0
-    bl IsSubtitleHelpActive
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    bne .L080A66F4
-    ldr r0, .L080A66FC @ =0x0000078F
-    bl DecodeMsg
-    adds r1, r0, #0
-    adds r0, r4, #0
-    bl func_080327C4
-.L080A66F4:
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A66FC: .4byte 0x0000078F
-    func_end func_080A66D8
-
-    thumb_func_start func_080A6700
-func_080A6700: @ 0x080A6700
-    push {r4, lr}
-    ldr r1, .L080A6724 @ =0x08CE45C0
-    lsls r0, r0, #3
-    adds r0, r0, r1
-    movs r1, #0
-    ldrsh r4, [r0, r1]
-    movs r2, #2
-    ldrsh r1, [r0, r2]
-    ldrb r2, [r0, #4]
-    movs r3, #0xc0
-    lsls r3, r3, #4
-    adds r0, r4, #0
-    bl ShowSysHandCursor
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6724: .4byte 0x08CE45C0
-    func_end func_080A6700
-
-    thumb_func_start func_080A6728
-func_080A6728: @ 0x080A6728
-    push {lr}
-    ldr r1, .L080A6744 @ =0x08CE45C0
-    lsls r0, r0, #3
-    adds r0, r0, r1
-    movs r2, #0
-    ldrsh r1, [r0, r2]
-    movs r3, #2
-    ldrsh r2, [r0, r3]
-    movs r0, #0
-    movs r3, #0
-    bl func_080A89C8
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6744: .4byte 0x08CE45C0
-    func_end func_080A6728
-
-    thumb_func_start func_080A6748
-func_080A6748: @ 0x080A6748
-    push {r4, r5, r6, r7, lr}
-    ldr r4, .L080A6810 @ =0x0200006C
-    ldr r1, .L080A6814 @ =0x06011000
-    adds r0, r4, #0
-    movs r2, #0xf
-    bl InitSpriteTextFont
-    adds r0, r4, #0
-    bl SetTextFont
-    movs r0, #1
-    bl SetTextFontGlyphs
-    adds r4, #0x18
-    movs r5, #2
-.L080A6766:
-    adds r0, r4, #0
-    bl InitSpriteText
-    adds r0, r4, #0
-    movs r1, #0
-    bl SpriteText_DrawBackgroundExt
-    adds r4, #8
-    subs r5, #1
-    cmp r5, #0
-    bge .L080A6766
-    ldr r0, .L080A6818 @ =0x08194714
-    movs r1, #0xf8
-    lsls r1, r1, #2
-    movs r2, #0x20
-    bl ApplyPaletteExt
-    ldr r5, .L080A681C @ =0x02000084
-    bl GetTacticianName
-    adds r3, r0, #0
-    adds r0, r5, #0
-    movs r1, #0
-    movs r2, #4
-    bl Text_InsertDrawString
-    ldr r4, .L080A6820 @ =gPlaySt
-    adds r7, r4, #0
-    adds r7, #0x2b
-    ldrb r1, [r7]
-    lsrs r0, r1, #4
-    bl func_080A6DB0
-    bl DecodeMsg
-    adds r6, r0, #0
-    movs r0, #0x40
-    adds r1, r6, #0
-    bl GetStringTextCenteredPos
-    adds r1, r0, #0
-    adds r1, #0x40
-    adds r0, r5, #0
-    movs r2, #4
-    adds r3, r6, #0
-    bl Text_InsertDrawString
-    adds r4, #0x2c
-    ldrb r4, [r4]
-    lsls r0, r4, #0x1f
-    lsrs r0, r0, #0x1f
-    bl func_080A6DC0
-    bl DecodeMsg
-    adds r6, r0, #0
-    movs r0, #0x40
-    adds r1, r6, #0
-    bl GetStringTextCenteredPos
-    adds r1, r0, #0
-    adds r1, #0x80
-    adds r0, r5, #0
-    movs r2, #4
-    adds r3, r6, #0
-    bl Text_InsertDrawString
-    ldr r0, .L080A6824 @ =0x02022DBC
-    ldr r2, .L080A6828 @ =0x081C3AC0
-    ldrb r7, [r7]
-    lsrs r1, r7, #4
-    lsls r1, r1, #2
-    adds r1, r1, r2
-    ldr r1, [r1]
-    adds r1, #0x79
-    movs r2, #0xa0
-    lsls r2, r2, #7
-    bl PutIcon
-    movs r0, #0
-    bl SetTextFont
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6810: .4byte 0x0200006C
-.L080A6814: .4byte 0x06011000
-.L080A6818: .4byte 0x08194714
-.L080A681C: .4byte 0x02000084
-.L080A6820: .4byte gPlaySt
-.L080A6824: .4byte 0x02022DBC
-.L080A6828: .4byte 0x081C3AC0
-    func_end func_080A6748
-
-    thumb_func_start func_080A682C
-func_080A682C: @ 0x080A682C
-    push {r4, r5, r6, lr}
-    sub sp, #4
-    ldr r6, .L080A6894 @ =0x0000F880
-    movs r5, #0x80
-    movs r4, #1
-.L080A6836:
-    str r6, [sp]
-    movs r0, #4
-    adds r1, r5, #0
-    movs r2, #0x28
-    ldr r3, .L080A6898 @ =0x08B905F8
-    bl PutSpriteExt
-    adds r6, #4
-    adds r5, #0x20
-    subs r4, #1
-    cmp r4, #0
-    bge .L080A6836
-    ldr r6, .L080A689C @ =0x0000F888
-    movs r5, #0x38
-    movs r4, #1
-.L080A6854:
-    str r6, [sp]
-    movs r0, #4
-    adds r1, r5, #0
-    movs r2, #0x48
-    ldr r3, .L080A6898 @ =0x08B905F8
-    bl PutSpriteExt
-    adds r6, #4
-    adds r5, #0x20
-    subs r4, #1
-    cmp r4, #0
-    bge .L080A6854
-    ldr r6, .L080A68A0 @ =0x0000F890
-    movs r5, #0x90
-    movs r4, #1
-.L080A6872:
-    str r6, [sp]
-    movs r0, #4
-    adds r1, r5, #0
-    movs r2, #0x48
-    ldr r3, .L080A6898 @ =0x08B905F8
-    bl PutSpriteExt
-    adds r6, #4
-    adds r5, #0x20
-    subs r4, #1
-    cmp r4, #0
-    bge .L080A6872
-    add sp, #4
-    pop {r4, r5, r6}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6894: .4byte 0x0000F880
-.L080A6898: .4byte 0x08B905F8
-.L080A689C: .4byte 0x0000F888
-.L080A68A0: .4byte 0x0000F890
-    func_end func_080A682C
-
-    thumb_func_start func_080A68A4
-func_080A68A4: @ 0x080A68A4
-    push {lr}
-    movs r1, #0
-    str r1, [r0, #0x2c]
-    adds r0, #0x30
-    strb r1, [r0]
-    movs r0, #0xf2
-    lsls r0, r0, #3
-    bl DecodeMsg
-    bl SetTacticianName
-    ldr r1, .L080A68D8 @ =gPlaySt
-    adds r2, r1, #0
-    adds r2, #0x2b
-    movs r0, #0xf
-    ldrb r3, [r2]
-    ands r0, r3
-    strb r0, [r2]
-    adds r1, #0x2c
-    movs r0, #2
-    rsbs r0, r0, #0
-    ldrb r2, [r1]
-    ands r0, r2
-    strb r0, [r1]
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A68D8: .4byte gPlaySt
-    func_end func_080A68A4
-
-    thumb_func_start func_080A68DC
-func_080A68DC: @ 0x080A68DC
-    push {r4, r5, r6, r7, lr}
-    mov r7, sl
-    mov r6, sb
-    mov r5, r8
-    push {r5, r6, r7}
-    mov sb, r0
-    movs r0, #0
-    bl InitBgs
-    bl ApplySystemObjectsGraphics
-    ldr r7, .L080A69B8 @ =gDispIo
-    adds r6, r7, #0
-    adds r6, #0x3c
-    movs r4, #0x3f
-    adds r0, r4, #0
-    ldrb r1, [r6]
-    ands r0, r1
-    strb r0, [r6]
-    movs r5, #0
-    movs r0, #0x10
-    ldr r2, .L080A69BC @ =0x030028B4
-    strb r0, [r2]
-    movs r1, #0x45
-    adds r1, r1, r7
-    mov r8, r1
-    strb r5, [r1]
-    movs r2, #0x46
-    adds r2, r2, r7
-    mov sl, r2
-    strb r5, [r2]
-    bl ResetText
-    bl UnpackUiWindowFrameGraphics
-    bl InitIcons
-    movs r0, #4
-    bl ApplyIconPalettes
-    movs r1, #4
-    rsbs r1, r1, #0
-    adds r0, r1, #0
-    ldrb r2, [r7, #0xc]
-    ands r0, r2
-    strb r0, [r7, #0xc]
-    ldrb r0, [r7, #0x10]
-    ands r1, r0
-    movs r0, #2
-    orrs r1, r0
-    strb r1, [r7, #0x10]
-    movs r0, #3
-    ldrb r1, [r7, #0x14]
-    orrs r1, r0
-    strb r1, [r7, #0x14]
-    ldrb r1, [r7, #0x18]
-    orrs r0, r1
-    strb r0, [r7, #0x18]
-    ldrb r2, [r6]
-    ands r4, r2
-    strb r4, [r6]
-    movs r1, #0x10
-    ldr r0, .L080A69BC @ =0x030028B4
-    strb r1, [r0]
-    mov r2, r8
-    strb r5, [r2]
-    mov r0, sl
-    strb r5, [r0]
-    ldr r0, .L080A69C0 @ =0x0841629C
-    ldr r1, .L080A69C4 @ =0x06001000
-    bl Decompress
-    ldr r0, .L080A69C8 @ =0x0841627C
-    movs r1, #0xf0
-    lsls r1, r1, #1
-    movs r2, #0x20
-    bl ApplyPaletteExt
-    ldr r0, .L080A69CC @ =gBg2Tm
-    ldr r1, .L080A69D0 @ =0x08418818
-    ldr r2, .L080A69D4 @ =0x0000F080
-    bl TmApplyTsa_thm
-    mov r0, sb
-    bl func_080A89B4
-    ldr r1, .L080A69D8 @ =0x06008000
-    movs r0, #0
-    movs r2, #0xa
-    movs r3, #1
-    bl StartMuralBackgroundExt
-    bl func_080A6748
-    ldr r0, .L080A69DC @ =func_080A682C
-    mov r1, sb
-    bl StartParallelWorker
-    movs r0, #0xb4
-    movs r1, #0x10
-    mov r2, sb
-    bl StartHelpPromptSprite
-    pop {r3, r4, r5}
-    mov r8, r3
-    mov sb, r4
-    mov sl, r5
-    pop {r4, r5, r6, r7}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A69B8: .4byte gDispIo
-.L080A69BC: .4byte 0x030028B4
-.L080A69C0: .4byte 0x0841629C
-.L080A69C4: .4byte 0x06001000
-.L080A69C8: .4byte 0x0841627C
-.L080A69CC: .4byte gBg2Tm
-.L080A69D0: .4byte 0x08418818
-.L080A69D4: .4byte 0x0000F080
-.L080A69D8: .4byte 0x06008000
-.L080A69DC: .4byte func_080A682C
-    func_end func_080A68DC
-
-    thumb_func_start func_080A69E0
-func_080A69E0: @ 0x080A69E0
-    push {r4, lr}
-    adds r4, r0, #0
-    bl func_080A9580
-    adds r0, r4, #0
-    bl ResetSysHandCursor
-    movs r0, #0xc0
-    lsls r0, r0, #3
-    movs r1, #1
-    bl DisplaySysHandCursorTextShadow
-    movs r0, #0
-    bl DisableUiCursorHand
-    adds r0, r4, #0
-    bl func_080A66D8
-    ldr r0, [r4, #0x2c]
-    adds r1, r4, #0
-    bl func_080A6700
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_080A69E0
-
-    thumb_func_start func_080A6A14
-func_080A6A14: @ 0x080A6A14
-    push {r4, lr}
-    sub sp, #8
-    adds r4, r0, #0
-    bl WasGameBeatenAtLeastOnce
-    lsls r0, r0, #0x18
-    cmp r0, #0
-    bne .L080A6A44
-    bl func_080A9580
-    bl func_080A66C4
-    ldr r2, .L080A6A4C @ =0x00000791
-    ldr r3, .L080A6A50 @ =0x06016000
-    movs r0, #0xd
-    str r0, [sp]
-    str r4, [sp, #4]
-    movs r0, #0x30
-    movs r1, #0x5a
-    bl func_08083668
-    movs r0, #0x70
-    bl SetBoxTalkFlags
-.L080A6A44:
-    add sp, #8
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6A4C: .4byte 0x00000791
-.L080A6A50: .4byte 0x06016000
-    func_end func_080A6A14
-
-    thumb_func_start func_080A6A54
-func_080A6A54: @ 0x080A6A54
-    push {r4, lr}
-    sub sp, #8
-    adds r4, r0, #0
-    bl func_080A9580
-    bl func_080A66C4
-    ldr r2, .L080A6A88 @ =0x00000792
-    ldr r3, .L080A6A8C @ =0x06016000
-    movs r0, #0xd
-    str r0, [sp]
-    str r4, [sp, #4]
-    movs r0, #0x70
-    movs r1, #0x5a
-    bl func_08083668
-    movs r0, #0x70
-    bl SetBoxTalkFlags
-    movs r0, #1
-    bl SetTalkChoiceResult
-    add sp, #8
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6A88: .4byte 0x00000792
-.L080A6A8C: .4byte 0x06016000
-    func_end func_080A6A54
-
-    thumb_func_start func_080A6A90
-func_080A6A90: @ 0x080A6A90
-    push {r4, lr}
-    adds r4, r0, #0
-    bl GetTalkChoiceResult
-    cmp r0, #1
-    bne .L080A6AA4
-    adds r0, r4, #0
-    movs r1, #2
-    bl Proc_Goto
-.L080A6AA4:
-    bl GetTalkChoiceResult
-    cmp r0, #2
-    beq .L080A6AB4
-    bl GetTalkChoiceResult
-    cmp r0, #0
-    bne .L080A6ABC
-.L080A6AB4:
-    adds r0, r4, #0
-    movs r1, #3
-    bl Proc_Goto
-.L080A6ABC:
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_080A6A90
-
-    thumb_func_start func_080A6AC4
-func_080A6AC4: @ 0x080A6AC4
-    push {r4, lr}
-    sub sp, #8
-    adds r4, r0, #0
-    bl func_080A9580
-    bl func_080A66C4
-    ldr r2, .L080A6AF8 @ =0x00000793
-    ldr r3, .L080A6AFC @ =0x06016000
-    movs r0, #0xd
-    str r0, [sp]
-    str r4, [sp, #4]
-    movs r0, #0x60
-    movs r1, #0x5a
-    bl func_08083668
-    movs r0, #0xf0
-    bl SetBoxTalkFlags
-    movs r0, #1
-    bl SetTalkChoiceResult
-    add sp, #8
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6AF8: .4byte 0x00000793
-.L080A6AFC: .4byte 0x06016000
-    func_end func_080A6AC4
-
-    thumb_func_start func_080A6B00
-func_080A6B00: @ 0x080A6B00
-    push {r4, lr}
-    adds r4, r0, #0
-    bl GetTalkChoiceResult
-    cmp r0, #2
-    beq .L080A6B14
-    bl GetTalkChoiceResult
-    cmp r0, #0
-    bne .L080A6B1C
-.L080A6B14:
-    adds r0, r4, #0
-    movs r1, #2
-    bl Proc_Goto
-.L080A6B1C:
-    bl GetTalkChoiceResult
-    cmp r0, #1
-    bne .L080A6B2C
-    adds r0, r4, #0
-    movs r1, #3
-    bl Proc_Goto
-.L080A6B2C:
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_080A6B00
-
-    thumb_func_start func_080A6B34
-func_080A6B34: @ 0x080A6B34
-    push {r4, lr}
-    adds r4, r0, #0
-    bl EndMuralBackground
-    bl EndMuralBackground_
-    adds r0, r4, #0
-    bl func_080A9DC0
-    pop {r4}
-    pop {r0}
-    bx r0
-    func_end func_080A6B34
-
-    thumb_func_start func_080A6B4C
-func_080A6B4C: @ 0x080A6B4C
-    push {r4, r5, lr}
-    adds r4, r0, #0
-    ldr r5, [r4, #0x2c]
-    adds r0, #0x30
-    ldrb r0, [r0]
-    lsls r0, r0, #0x18
-    asrs r0, r0, #0x18
-    cmp r0, #0
-    bne .L080A6C0A
-    ldr r0, .L080A6B90 @ =gpKeySt
-    ldr r0, [r0]
-    ldrh r1, [r0, #8]
-    movs r0, #1
-    ands r0, r1
-    cmp r0, #0
-    beq .L080A6BCA
-    ldr r0, .L080A6B94 @ =gPlaySt
-    adds r0, #0x41
-    ldrb r0, [r0]
-    lsls r0, r0, #0x1e
-    cmp r0, #0
-    blt .L080A6B7E
-    ldr r0, .L080A6B98 @ =0x0000038A
-    bl m4aSongNumStart
-.L080A6B7E:
-    ldr r0, [r4, #0x2c]
-    cmp r0, #1
-    beq .L080A6BAC
-    cmp r0, #1
-    bgt .L080A6B9C
-    cmp r0, #0
-    beq .L080A6BA2
-    b .L080A6CAE
-    .align 2, 0
-.L080A6B90: .4byte gpKeySt
-.L080A6B94: .4byte gPlaySt
-.L080A6B98: .4byte 0x0000038A
-.L080A6B9C:
-    cmp r0, #2
-    beq .L080A6BB4
-    b .L080A6CAE
-.L080A6BA2:
-    adds r0, r4, #0
-    movs r1, #4
-    bl Proc_Goto
-    b .L080A6CAE
-.L080A6BAC:
-    adds r0, r4, #0
-    bl func_080A7194
-    b .L080A6BBA
-.L080A6BB4:
-    adds r0, r4, #0
-    bl func_080A73E4
-.L080A6BBA:
-    ldr r0, [r4, #0x2c]
-    bl func_080A6728
-    adds r0, r4, #0
-    movs r1, #2
-    bl Proc_Goto
-    b .L080A6CAE
-.L080A6BCA:
-    movs r0, #0xa
-    ands r0, r1
-    cmp r0, #0
-    beq .L080A6BF8
-    adds r0, r4, #0
-    movs r1, #1
-    bl Proc_Goto
-    ldr r0, .L080A6BF0 @ =gPlaySt
-    adds r0, #0x41
-    ldrb r0, [r0]
-    lsls r0, r0, #0x1e
-    cmp r0, #0
-    blt .L080A6CAE
-    ldr r0, .L080A6BF4 @ =0x0000038A
-    bl m4aSongNumStart
-    b .L080A6CAE
-    .align 2, 0
-.L080A6BF0: .4byte gPlaySt
-.L080A6BF4: .4byte 0x0000038A
-.L080A6BF8:
-    movs r0, #0x80
-    lsls r0, r0, #1
-    ands r0, r1
-    cmp r0, #0
-    beq .L080A6C20
-    adds r0, r4, #0
-    bl func_080A6664
-    b .L080A6CAE
-.L080A6C0A:
-    ldr r0, .L080A6CB4 @ =gpKeySt
-    ldr r1, [r0]
-    movs r0, #0x81
-    lsls r0, r0, #1
-    ldrh r1, [r1, #8]
-    ands r0, r1
-    cmp r0, #0
-    beq .L080A6C20
-    adds r0, r4, #0
-    bl func_080A66B0
-.L080A6C20:
-    ldr r2, .L080A6CB4 @ =gpKeySt
-    ldr r1, [r2]
-    movs r0, #0x80
-    ldrh r1, [r1, #6]
-    ands r0, r1
-    cmp r0, #0
-    beq .L080A6C38
-    ldr r0, [r4, #0x2c]
-    cmp r0, #0
-    bne .L080A6C38
-    movs r0, #1
-    str r0, [r4, #0x2c]
-.L080A6C38:
-    ldr r1, [r2]
-    movs r0, #0x40
-    ldrh r1, [r1, #6]
-    ands r0, r1
-    cmp r0, #0
-    beq .L080A6C4E
-    ldr r0, [r4, #0x2c]
-    cmp r0, #0
-    ble .L080A6C4E
-    movs r0, #0
-    str r0, [r4, #0x2c]
-.L080A6C4E:
-    ldr r1, [r2]
-    movs r0, #0x20
-    ldrh r1, [r1, #6]
-    ands r0, r1
-    cmp r0, #0
-    beq .L080A6C64
-    ldr r0, [r4, #0x2c]
-    cmp r0, #1
-    ble .L080A6C64
-    subs r0, #1
-    str r0, [r4, #0x2c]
-.L080A6C64:
-    ldr r1, [r2]
-    movs r0, #0x10
-    ldrh r1, [r1, #6]
-    ands r0, r1
-    cmp r0, #0
-    beq .L080A6C7A
-    ldr r0, [r4, #0x2c]
-    cmp r0, #1
-    bne .L080A6C7A
-    movs r0, #2
-    str r0, [r4, #0x2c]
-.L080A6C7A:
-    ldr r0, [r4, #0x2c]
-    cmp r5, r0
-    beq .L080A6CAE
-    adds r0, r4, #0
-    adds r0, #0x30
-    ldrb r0, [r0]
-    lsls r0, r0, #0x18
-    asrs r0, r0, #0x18
-    cmp r0, #0
-    beq .L080A6C94
-    adds r0, r4, #0
-    bl func_080A6664
-.L080A6C94:
-    ldr r0, [r4, #0x2c]
-    adds r1, r4, #0
-    bl func_080A6700
-    ldr r0, .L080A6CB8 @ =gPlaySt
-    adds r0, #0x41
-    ldrb r0, [r0]
-    lsls r0, r0, #0x1e
-    cmp r0, #0
-    blt .L080A6CAE
-    ldr r0, .L080A6CBC @ =0x00000385
-    bl m4aSongNumStart
-.L080A6CAE:
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6CB4: .4byte gpKeySt
-.L080A6CB8: .4byte gPlaySt
-.L080A6CBC: .4byte 0x00000385
-    func_end func_080A6B4C
-
-    thumb_func_start func_080A6CC0
-func_080A6CC0: @ 0x080A6CC0
-    push {lr}
-    bl func_080A05F4
-    bl func_080A0810
-    pop {r0}
-    bx r0
-    func_end func_080A6CC0
-
-    thumb_func_start func_080A6CD0
-func_080A6CD0: @ 0x080A6CD0
-    push {r4, lr}
-    sub sp, #8
-    adds r4, r0, #0
-    ldr r0, .L080A6CE8 @ =gPlaySt
-    ldrb r0, [r0, #0x1b]
-    cmp r0, #1
-    bne .L080A6CEC
-    adds r0, r4, #0
-    movs r1, #0
-    bl Proc_Goto
-    b .L080A6D52
-    .align 2, 0
-.L080A6CE8: .4byte gPlaySt
-.L080A6CEC:
-    movs r0, #0
-    bl InitBgs
-    bl ApplySystemObjectsGraphics
-    ldr r0, .L080A6D5C @ =gDispIo
-    mov ip, r0
-    mov r1, ip
-    adds r1, #0x3c
-    movs r0, #0x3f
-    ldrb r2, [r1]
-    ands r0, r2
-    strb r0, [r1]
-    adds r1, #8
-    movs r2, #0
-    movs r3, #0x10
-    movs r0, #0x10
-    strb r0, [r1]
-    mov r0, ip
-    adds r0, #0x45
-    strb r2, [r0]
-    adds r0, #1
-    strb r2, [r0]
-    movs r0, #1
-    mov r1, ip
-    ldrb r1, [r1, #1]
-    orrs r0, r1
-    movs r1, #2
-    orrs r0, r1
-    movs r1, #4
-    orrs r0, r1
-    movs r1, #8
-    orrs r0, r1
-    orrs r0, r3
-    mov r2, ip
-    strb r0, [r2, #1]
-    ldr r2, .L080A6D60 @ =0x00000794
-    ldr r3, .L080A6D64 @ =0x06016000
-    movs r0, #0xd
-    str r0, [sp]
-    str r4, [sp, #4]
-    movs r0, #0x38
-    movs r1, #0x20
-    bl func_08083668
-    movs r0, #0xf0
-    bl SetBoxTalkFlags
-    movs r0, #2
-    bl SetTalkChoiceResult
-.L080A6D52:
-    add sp, #8
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6D5C: .4byte gDispIo
-.L080A6D60: .4byte 0x00000794
-.L080A6D64: .4byte 0x06016000
-    func_end func_080A6CD0
-
-    thumb_func_start func_080A6D68
-func_080A6D68: @ 0x080A6D68
-    push {r4, lr}
-    adds r4, r0, #0
-    bl GetTalkChoiceResult
-    cmp r0, #2
-    beq .L080A6D7C
-    bl GetTalkChoiceResult
-    cmp r0, #0
-    bne .L080A6D92
-.L080A6D7C:
-    ldr r1, .L080A6D98 @ =gPlaySt
-    adds r1, #0x2b
-    movs r0, #2
-    rsbs r0, r0, #0
-    ldrb r2, [r1]
-    ands r0, r2
-    strb r0, [r1]
-    adds r0, r4, #0
-    movs r1, #5
-    bl Proc_Goto
-.L080A6D92:
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6D98: .4byte gPlaySt
-    func_end func_080A6D68
-
-    thumb_func_start StartTacticianInfo
-StartTacticianInfo: @ 0x080A6D9C
-    push {lr}
-    adds r1, r0, #0
-    ldr r0, .L080A6DAC @ =0x08CE45E4
-    bl Proc_StartBlocking
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6DAC: .4byte 0x08CE45E4
-    func_end StartTacticianInfo
-
-    thumb_func_start func_080A6DB0
-func_080A6DB0: @ 0x080A6DB0
-    ldr r1, .L080A6DBC @ =0x08CE4724
-    lsls r0, r0, #2
-    adds r0, r0, r1
-    ldr r0, [r0]
-    bx lr
-    .align 2, 0
-.L080A6DBC: .4byte 0x08CE4724
-    func_end func_080A6DB0
-
-    thumb_func_start func_080A6DC0
-func_080A6DC0: @ 0x080A6DC0
-    ldr r1, .L080A6DCC @ =0x08CE4754
-    lsls r0, r0, #2
-    adds r0, r0, r1
-    ldr r0, [r0]
-    bx lr
-    .align 2, 0
-.L080A6DCC: .4byte 0x08CE4754
-    func_end func_080A6DC0
-
-    thumb_func_start func_080A6DD0
-func_080A6DD0: @ 0x080A6DD0
-    ldr r1, .L080A6DDC @ =0x08CE475C
-    lsls r0, r0, #2
-    adds r0, r0, r1
-    ldr r0, [r0]
-    bx lr
-    .align 2, 0
-.L080A6DDC: .4byte 0x08CE475C
-    func_end func_080A6DD0
-
-    thumb_func_start func_080A6DE0
-func_080A6DE0: @ 0x080A6DE0
-    push {r4, r5, r6, lr}
-    sub sp, #8
-    adds r5, r0, #0
-    adds r4, r2, #0
-    movs r6, #0
-    str r6, [sp]
-    lsls r1, r1, #5
-    adds r5, r5, r1
-    lsls r4, r4, #3
-    ldr r0, .L080A6E20 @ =0x001FFFFF
-    ands r4, r0
-    movs r0, #0x80
-    lsls r0, r0, #0x11
-    orrs r4, r0
-    mov r0, sp
-    adds r1, r5, #0
-    adds r2, r4, #0
-    bl CpuFastSet
-    str r6, [sp, #4]
-    add r0, sp, #4
-    movs r1, #0x80
-    lsls r1, r1, #3
-    adds r5, r5, r1
-    adds r1, r5, #0
-    adds r2, r4, #0
-    bl CpuFastSet
-    add sp, #8
-    pop {r4, r5, r6}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6E20: .4byte 0x001FFFFF
-    func_end func_080A6DE0
-
-    thumb_func_start func_080A6E24
-func_080A6E24: @ 0x080A6E24
-    bx lr
-    func_end func_080A6E24
-
-    thumb_func_start func_080A6E28
-func_080A6E28: @ 0x080A6E28
-    bx lr
-    func_end func_080A6E28
-
-    thumb_func_start func_080A6E2C
-func_080A6E2C: @ 0x080A6E2C
-    push {r4, lr}
-    ldr r0, .L080A6E5C @ =gBg1Tm
-    movs r1, #0
-    bl TmFill
-    ldr r4, .L080A6E60 @ =0x0200006C
-    adds r0, r4, #0
-    bl SetTextFont
-    adds r4, #0x20
-    adds r0, r4, #0
-    movs r1, #0
-    bl SpriteText_DrawBackgroundExt
-    movs r0, #0
-    bl SetTextFont
-    movs r0, #2
-    bl EnableBgSync
-    pop {r4}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6E5C: .4byte gBg1Tm
-.L080A6E60: .4byte 0x0200006C
-    func_end func_080A6E2C
-
-    thumb_func_start func_080A6E64
-func_080A6E64: @ 0x080A6E64
-    push {lr}
-    adds r1, r0, #0
-    ldr r0, .L080A6E74 @ =0x08CE477C
-    bl Proc_StartBlocking
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080A6E74: .4byte 0x08CE477C
-    func_end func_080A6E64
-
     thumb_func_start func_080A6E78
 func_080A6E78: @ 0x080A6E78
     push {r4, r5, r6, r7, lr}
@@ -1072,7 +48,7 @@ func_080A6E78: @ 0x080A6E78
     adds r6, #0x20
 .L080A6EDE:
     adds r0, r5, #0
-    bl func_080A6DB0
+    bl TactGetMsg_Birth
     bl DecodeMsg
     adds r3, r0, #0
     strb r7, [r3, #3]
@@ -1082,7 +58,7 @@ func_080A6E78: @ 0x080A6E78
     movs r2, #0
     bl Text_InsertDrawString
     adds r0, r5, #6
-    bl func_080A6DB0
+    bl TactGetMsg_Birth
     bl DecodeMsg
     adds r3, r0, #0
     strb r7, [r3, #3]
@@ -1177,10 +153,10 @@ func_080A6F34: @ 0x080A6F34
     ldr r0, .L080A701C @ =0x06011000
     movs r1, #8
     movs r2, #8
-    bl func_080A6DE0
+    bl Tact_ClearNrVrams
     ldrb r5, [r5]
     lsrs r0, r5, #4
-    bl func_080A6DB0
+    bl TactGetMsg_Birth
     bl DecodeMsg
     adds r5, r0, #0
     adds r4, #0x18
@@ -1395,8 +371,8 @@ func_080A715C: @ 0x080A715C
 .L080A7190: .4byte 0x0200006C
     func_end func_080A715C
 
-    thumb_func_start func_080A7194
-func_080A7194: @ 0x080A7194
+    thumb_func_start StartTactBirthSelect
+StartTactBirthSelect: @ 0x080A7194
     push {lr}
     adds r1, r0, #0
     ldr r0, .L080A71A4 @ =0x08CE47AC
@@ -1405,7 +381,7 @@ func_080A7194: @ 0x080A7194
     bx r0
     .align 2, 0
 .L080A71A4: .4byte 0x08CE47AC
-    func_end func_080A7194
+    func_end StartTactBirthSelect
 
     thumb_func_start func_080A71A8
 func_080A71A8: @ 0x080A71A8
@@ -1443,7 +419,7 @@ func_080A71A8: @ 0x080A71A8
     movs r5, #0
 .L080A71F2:
     adds r0, r4, #0
-    bl func_080A6DC0
+    bl TactGetMsg_Gender
     bl DecodeMsg
     adds r3, r0, #0
     ldr r0, .L080A7228 @ =0x0200008C
@@ -1526,11 +502,11 @@ func_080A722C: @ 0x080A722C
     ldr r0, .L080A72F8 @ =0x06011000
     movs r1, #0x10
     movs r2, #8
-    bl func_080A6DE0
+    bl Tact_ClearNrVrams
     ldrb r4, [r4]
     lsls r0, r4, #0x1f
     lsrs r0, r0, #0x1f
-    bl func_080A6DC0
+    bl TactGetMsg_Gender
     bl DecodeMsg
     adds r4, r0, #0
     adds r5, #0x18
@@ -1673,8 +649,8 @@ func_080A73AC: @ 0x080A73AC
 .L080A73E0: .4byte 0x0200006C
     func_end func_080A73AC
 
-    thumb_func_start func_080A73E4
-func_080A73E4: @ 0x080A73E4
+    thumb_func_start StartTactGenderSelect
+StartTactGenderSelect: @ 0x080A73E4
     push {lr}
     adds r1, r0, #0
     ldr r0, .L080A73F4 @ =0x08CE47DC
@@ -1683,7 +659,7 @@ func_080A73E4: @ 0x080A73E4
     bx r0
     .align 2, 0
 .L080A73F4: .4byte 0x08CE47DC
-    func_end func_080A73E4
+    func_end StartTactGenderSelect
 
     thumb_func_start func_080A73F8
 func_080A73F8: @ 0x080A73F8
@@ -4485,8 +3461,8 @@ func_080A8924: @ 0x080A8924
 .L080A89B0: .4byte 0x08CE49E8
     func_end func_080A8924
 
-    thumb_func_start func_080A89B4
-func_080A89B4: @ 0x080A89B4
+    thumb_func_start StartUiCursorHand
+StartUiCursorHand: @ 0x080A89B4
     push {lr}
     adds r1, r0, #0
     ldr r0, .L080A89C4 @ =0x08CE49F8
@@ -4495,10 +3471,10 @@ func_080A89B4: @ 0x080A89B4
     bx r1
     .align 2, 0
 .L080A89C4: .4byte 0x08CE49F8
-    func_end func_080A89B4
+    func_end StartUiCursorHand
 
-    thumb_func_start func_080A89C8
-func_080A89C8: @ 0x080A89C8
+    thumb_func_start SetUiCursorHandConfig
+SetUiCursorHandConfig: @ 0x080A89C8
     push {r4, r5, r6, r7, lr}
     mov r7, r8
     push {r7}
@@ -4553,7 +3529,7 @@ func_080A89C8: @ 0x080A89C8
 .L080A8A34: .4byte 0x060100C0
 .L080A8A38: .4byte 0x08194398
 .L080A8A3C: .4byte 0x060104C0
-    func_end func_080A89C8
+    func_end SetUiCursorHandConfig
 
     thumb_func_start func_080A8A40
 func_080A8A40: @ 0x080A8A40
@@ -6099,8 +5075,8 @@ func_080A9564: @ 0x080A9564
 .L080A957C: .4byte 0x08CE4AC8
     func_end func_080A9564
 
-    thumb_func_start func_080A9580
-func_080A9580: @ 0x080A9580
+    thumb_func_start EndSysHandCursor
+EndSysHandCursor: @ 0x080A9580
     push {lr}
     ldr r0, .L080A9590 @ =0x08CE4AC8
     bl Proc_Find
@@ -6109,7 +5085,7 @@ func_080A9580: @ 0x080A9580
     bx r0
     .align 2, 0
 .L080A9590: .4byte 0x08CE4AC8
-    func_end func_080A9580
+    func_end EndSysHandCursor
 
     thumb_func_start func_080A9594
 func_080A9594: @ 0x080A9594
@@ -7197,8 +6173,8 @@ func_080A9D1C: @ 0x080A9D1C
 .L080A9DBC: .4byte 0x08194674
     func_end func_080A9D1C
 
-    thumb_func_start func_080A9DC0
-func_080A9DC0: @ 0x080A9DC0
+    thumb_func_start EndAllProcChildren
+EndAllProcChildren: @ 0x080A9DC0
     push {r4, r5, lr}
     adds r5, r0, #0
     movs r4, #0
@@ -7216,7 +6192,7 @@ func_080A9DC0: @ 0x080A9DC0
     pop {r4, r5}
     pop {r0}
     bx r0
-    func_end func_080A9DC0
+    func_end EndAllProcChildren
 
     thumb_func_start func_080A9DE4
 func_080A9DE4: @ 0x080A9DE4
@@ -11524,7 +10500,7 @@ func_080ABD4C: @ 0x080ABD4C
     thumb_func_start func_080ABD7C
 func_080ABD7C: @ 0x080ABD7C
     push {lr}
-    bl func_080A9DC0
+    bl EndAllProcChildren
     ldr r0, .L080ABD8C @ =0x08CE54B4
     bl Proc_EndEach
     pop {r0}
@@ -13996,7 +12972,7 @@ func_080ACF5C: @ 0x080ACF5C
     movs r3, #5
     bl UpdateMenuScrollBarConfig
     adds r0, r6, #0
-    bl func_080A89B4
+    bl StartUiCursorHand
     adds r0, r6, #0
     bl func_080ACE60
     ldr r0, .L080AD1A8 @ =0x06013800
@@ -14481,7 +13457,7 @@ func_080AD49C: @ 0x080AD49C
     movs r0, #0
     movs r1, #0x40
     movs r3, #1
-    bl func_080A89C8
+    bl SetUiCursorHandConfig
     ldr r0, [sp, #4]
     adds r0, #0x2a
     ldrb r0, [r0]
@@ -14892,8 +13868,8 @@ func_080AD820: @ 0x080AD820
     bl EnableBgSync
     adds r0, r4, #0
     bl func_080AD484
-    bl func_080A05F4
-    bl func_080A0810
+    bl ReadLastGameSaveId
+    bl WriteGameSave
     movs r0, #0
     str r0, [r4, #0x30]
     bl DisableUiCursorHand
@@ -15163,7 +14139,7 @@ func_080ADADC: @ 0x080ADADC
     adds r4, r0, #0
     bl EndGreenText
     adds r0, r4, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     movs r0, #0
     bl SetOnHBlankA
     pop {r4}
@@ -17533,7 +16509,7 @@ func_080AED8C: @ 0x080AED8C
     bl Proc_Find
     bl Proc_End
     adds r0, r4, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     movs r0, #1
     bl FadeBgmOut
     ldr r2, .L080AEDEC @ =gDispIo
@@ -17691,7 +16667,7 @@ func_080AEEC0: @ 0x080AEEC0
     thumb_func_start func_080AEECC
 func_080AEECC: @ 0x080AEECC
     push {lr}
-    bl func_080A9DC0
+    bl EndAllProcChildren
     bl func_08054EA8
     movs r0, #0
     bl func_080126E4
@@ -18278,7 +17254,7 @@ func_080AF2CC: @ 0x080AF2CC
     thumb_func_start func_080AF334
 func_080AF334: @ 0x080AF334
     push {lr}
-    bl func_080A9DC0
+    bl EndAllProcChildren
     movs r0, #3
     bl func_080AEEA4
     pop {r0}
@@ -35515,7 +34491,7 @@ func_080B766C: @ 0x080B766C
 func_080B76B8: @ 0x080B76B8
     push {r4, lr}
     adds r4, r0, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     ldr r0, [r4, #0x34]
     ldm r0!, {r1}
     str r0, [r4, #0x34]
@@ -36098,7 +35074,7 @@ func_080B7B18: @ 0x080B7B18
     cmp r2, #0x10
     bne .L080B7B64
     adds r0, r4, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     ldr r0, .L080B7B70 @ =func_080B77DC
     adds r1, r4, #0
     bl StartParallelWorker
@@ -36212,7 +35188,7 @@ func_080B7BDC: @ 0x080B7BDC
     thumb_func_start func_080B7C28
 func_080B7C28: @ 0x080B7C28
     push {lr}
-    bl func_080A9DC0
+    bl EndAllProcChildren
     movs r0, #0
     bl SetOnHBlankA
     bl func_080AA45C
@@ -36376,7 +35352,7 @@ func_080B7D0C: @ 0x080B7D0C
     bl StartBoxTalk
     movs r0, #0xc8
     lsls r0, r0, #1
-    bl SetBoxTalkFlags
+    bl SetDialogueBoxConfig
     pop {r4, r5, r6}
     pop {r0}
     bx r0
@@ -36453,7 +35429,7 @@ func_080B7DAC: @ 0x080B7DAC
     bl StartBoxTalk
     movs r0, #0xc8
     lsls r0, r0, #1
-    bl SetBoxTalkFlags
+    bl SetDialogueBoxConfig
     pop {r4, r5, r6}
     pop {r0}
     bx r0
@@ -36526,7 +35502,7 @@ func_080B7E3C: @ 0x080B7E3C
     bl StartBoxTalk
     movs r0, #0x88
     lsls r0, r0, #1
-    bl SetBoxTalkFlags
+    bl SetDialogueBoxConfig
     pop {r4, r5, r6}
     pop {r0}
     bx r0
@@ -41939,7 +40915,7 @@ func_080BA9B0: @ 0x080BA9B0
 func_080BAA38: @ 0x080BAA38
     push {r4, r5, lr}
     adds r4, r0, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     adds r4, #0x30
     movs r5, #5
 .L080BAA44:

@@ -22,7 +22,7 @@ enum {
 enum tactinfo_index {
 	// ProcTactInfo::cur_index
 	TACTINFO_IDX_NAME = 0,
-	TACTINFO_IDX_BLOOD,
+	// TACTINFO_IDX_BLOOD,
 	TACTINFO_IDX_BIRTH,
 	TACTINFO_IDX_GENDER,
 };
@@ -36,23 +36,23 @@ struct ProcTactInfo {
 
 void TactInfo_StartHelpbox(struct ProcTactInfo *proc);
 void TactInfo_CloseHelpbox(struct ProcTactInfo *proc);
-void sub_80A7388(void);
-void sub_80A739C(ProcPtr proc);
+void func_080A66C4(void);
+void func_080A66D8(ProcPtr proc);
 void UpdateTactMainHandShadow(int index, ProcPtr proc);
 void UpdateTactMainHandPosition(int index);
-void sub_80A7424(void);
-void sub_80A7424(void);
+void func_080A6748(void);
+void func_080A6748(void);
 void TactInfoFx_Thread(struct ProcTactInfo *proc);
 void TactInfo_Init(struct ProcTactInfo *proc);
 void TactInfo_SetupGfx(struct ProcTactInfo *proc);
-void sub_80A76C8(struct ProcTactInfo *proc);
+void func_080A69E0(struct ProcTactInfo *proc);
 void TactInfo_IntroDialogue1(struct ProcTactInfo *proc);
 void TactInfo_IntroDialogue2(struct ProcTactInfo *proc);
 void TactInfo_HandleIntroDialoguePrompt(struct ProcTactInfo *proc);
-void sub_80A77AC(struct ProcTactInfo *proc);
-void sub_80A77E8(struct ProcTactInfo *proc);
+void func_080A6AC4(struct ProcTactInfo *proc);
+void func_080A6B00(struct ProcTactInfo *proc);
 void TactInfo_EndMuralBG(struct ProcTactInfo *proc);
-void sub_80A7834(struct ProcTactInfo *proc);
+void func_080A6B4C(struct ProcTactInfo *proc);
 void TactInfo_UpdateSaveData(struct ProcTactInfo *proc);
 void TactInfo_CheckParticipantDialogue(struct ProcTactInfo *proc);
 void TactInfo_HandleCheckParticipantPrompt(struct ProcTactInfo *proc);

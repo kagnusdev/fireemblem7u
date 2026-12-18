@@ -129,7 +129,7 @@ s32 sub_809F40C(void);
 // ??? GGM_IsAnyCharacterKnown
 // ??? nullsub_82
 // ??? nullsub_83
-bool IsGamePlayedThrough(void);
+bool WasGameBeatenAtLeastOnce(void);
 int CheckLinkedToFE6(void);
 // ??? ReadFe6LinkSaveInfo
 void WriteFe6LinkSaveInfo(void * buf);

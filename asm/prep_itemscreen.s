@@ -164,7 +164,7 @@ PrepItemScreen_SetupGfx: @ 0x080913FC
     mov r1, r8
     bl StartParallelWorker
     mov r0, r8
-    bl func_080A89B4
+    bl StartUiCursorHand
     movs r0, #0
     bl SetOnHBlankA
     movs r0, #0
@@ -379,7 +379,7 @@ PrepItemScreen_SetupGfx: @ 0x080913FC
     movs r0, #0
     adds r1, r4, #0
     movs r3, #2
-    bl func_080A89C8
+    bl SetUiCursorHandConfig
     mov r4, sb
     ldrb r0, [r4]
     bl GetUnitFromPrepList
@@ -540,7 +540,7 @@ PrepItemScreen_OnEnd: @ 0x08091824
     ldrb r0, [r0, #4]
     bl PrepSetLatestCharId
     bl EndAllParallelWorkers
-    bl func_080A9580
+    bl EndSysHandCursor
     bl func_080A8AF4
     movs r0, #0
     bl func_080929A4
@@ -1079,7 +1079,7 @@ func_08091C48: @ 0x08091C48
     movs r0, #0
     adds r1, r4, #0
     movs r3, #2
-    bl func_080A89C8
+    bl SetUiCursorHandConfig
 .L08091CC8:
     ldrh r4, [r6, #0x32]
     bl PrepGetUnitAmount
@@ -1136,7 +1136,7 @@ func_08091C48: @ 0x08091C48
     movs r0, #0
     adds r1, r4, #0
     movs r3, #2
-    bl func_080A89C8
+    bl SetUiCursorHandConfig
 .L08091D44:
     ldrh r4, [r6, #0x32]
     bl PrepGetUnitAmount
@@ -1271,7 +1271,7 @@ func_08091DBC: @ 0x08091DBC
     movs r0, #0
     adds r1, r4, #0
     movs r3, #2
-    bl func_080A89C8
+    bl SetUiCursorHandConfig
     adds r0, r6, #0
     movs r1, #2
     bl Proc_Goto
@@ -2267,7 +2267,7 @@ func_080925D0: @ 0x080925D0
     movs r0, #0
     adds r1, r4, #0
     movs r3, #2
-    bl func_080A89C8
+    bl SetUiCursorHandConfig
     ldr r0, .L080926F4 @ =func_08092578
     movs r1, #1
     adds r2, r6, #0

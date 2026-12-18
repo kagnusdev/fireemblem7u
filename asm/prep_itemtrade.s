@@ -694,7 +694,7 @@ func_08094350: @ 0x08094350
     movs r3, #0
     bl func_08094230
     mov r0, r8
-    bl func_080A89B4
+    bl StartUiCursorHand
     mov r0, r8
     bl ResetSysHandCursor
     movs r0, #0xc0
@@ -1051,7 +1051,7 @@ func_08094630: @ 0x08094630
     adds r2, #0x48
     movs r0, #0
     movs r3, #0
-    bl func_080A89C8
+    bl SetUiCursorHandConfig
     cmp r4, #4
     bgt .L08094854
     ldr r0, [r6, #0x34]

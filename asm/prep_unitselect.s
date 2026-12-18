@@ -1377,7 +1377,7 @@ func_08093A7C: @ 0x08093A7C
     bl EndMenuScrollBar
     bl EndAllParallelWorkers
     bl EndSysBlackBoxs
-    bl func_080A9580
+    bl EndSysHandCursor
     bl EndHelpPromptSprite
     bl func_080A8DD0
     bl EndMuralBackground_

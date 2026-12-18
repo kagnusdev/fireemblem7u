@@ -664,7 +664,7 @@ func_080998B4: @ 0x080998B4
     adds r4, r0, #0
     bl func_08087D44
     adds r0, r4, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     bl EndMuralBackground_
     movs r0, #0
     bl EndFaceById
@@ -3168,7 +3168,7 @@ func_0809ACFC: @ 0x0809ACFC
     adds r4, r0, #0
     bl func_08087D44
     adds r0, r4, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     bl EndMuralBackground_
     movs r0, #0
     bl EndFaceById

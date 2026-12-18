@@ -267,7 +267,7 @@ func_08099174: @ 0x08099174
     adds r4, r0, #0
     bl func_08087D44
     adds r0, r4, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     bl EndMuralBackground_
     movs r0, #0
     bl EndFaceById

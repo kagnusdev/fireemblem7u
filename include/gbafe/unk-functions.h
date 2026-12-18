@@ -270,9 +270,9 @@ struct ChapterEventGroup * GetChapterEventInfo(u32);
 // sub_8032B4C
 // sub_8032C40
 void func_08032770(ProcPtr proc);
-void sub_8032CCC(void);
-bool sub_8032CDC(void);
-void sub_8032CF4(ProcPtr proc, const char *str);
+void func_0803279C(void);
+bool IsSubtitleHelpActive(void);
+void func_080327C4(ProcPtr proc, const char *str);
 // ApplyHazardHealing
 // sub_8032D68
 // BeginUnitHealAnim

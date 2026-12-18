@@ -4008,8 +4008,8 @@ func_080A05D4: @ 0x080A05D4
     bx r0
     func_end func_080A05D4
 
-    thumb_func_start func_080A05F4
-func_080A05F4: @ 0x080A05F4
+    thumb_func_start ReadLastGameSaveId
+ReadLastGameSaveId: @ 0x080A05F4
     push {lr}
     sub sp, #0x64
     mov r0, sp
@@ -4030,7 +4030,7 @@ func_080A05F4: @ 0x080A05F4
     add sp, #0x64
     pop {r1}
     bx r1
-    func_end func_080A05F4
+    func_end ReadLastGameSaveId
 
     thumb_func_start func_080A061C
 func_080A061C: @ 0x080A061C
@@ -4260,8 +4260,8 @@ SaveNewGame: @ 0x080A06C4
 .L080A080C: .4byte 0x00011217
     func_end SaveNewGame
 
-    thumb_func_start func_080A0810
-func_080A0810: @ 0x080A0810
+    thumb_func_start WriteGameSave
+WriteGameSave: @ 0x080A0810
     push {r4, r5, r6, r7, lr}
     mov r7, sl
     mov r6, sb
@@ -4356,7 +4356,7 @@ func_080A0810: @ 0x080A0810
 .L080A08E0: .4byte gPlaySt
 .L080A08E4: .4byte gBlueUnits
 .L080A08E8: .4byte 0x00011217
-    func_end func_080A0810
+    func_end WriteGameSave
 
     thumb_func_start func_080A08EC
 func_080A08EC: @ 0x080A08EC

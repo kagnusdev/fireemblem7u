@@ -17,7 +17,7 @@ func_0807C8B4: @ 0x0807C8B4
     str r5, [sp, #4]
     movs r0, #0
     adds r3, r4, #0
-    bl func_08083668
+    bl StartBoxDialogueExt
     bl GetBoxTalkFlags
     movs r2, #0xd8
     lsls r2, r2, #1
@@ -25,7 +25,7 @@ func_0807C8B4: @ 0x0807C8B4
     orrs r0, r1
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
-    bl SetBoxTalkFlags
+    bl SetDialogueBoxConfig
     add sp, #8
     pop {r4, r5}
     pop {r0}
@@ -245,7 +245,7 @@ func_0807CA44: @ 0x0807CA44
     movs r0, #0
     movs r1, #0
     adds r3, r4, #0
-    bl func_08083668
+    bl StartBoxDialogueExt
     bl GetBoxTalkFlags
     movs r2, #0x88
     lsls r2, r2, #1
@@ -253,7 +253,7 @@ func_0807CA44: @ 0x0807CA44
     orrs r0, r1
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
-    bl SetBoxTalkFlags
+    bl SetDialogueBoxConfig
     add sp, #8
     pop {r4, r5}
     pop {r0}

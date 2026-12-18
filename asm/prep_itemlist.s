@@ -332,7 +332,7 @@ func_080976F0: @ 0x080976F0
     movs r0, #7
     bl EnableBgSync
     adds r0, r7, #0
-    bl func_080A89B4
+    bl StartUiCursorHand
     adds r0, r7, #0
     bl ResetSysHandCursor
     movs r0, #0xc0
@@ -620,7 +620,7 @@ func_08097A6C: @ 0x08097A6C
     adds r0, #0x31
     strb r1, [r0]
     adds r0, r4, #0
-    bl func_080A9DC0
+    bl EndAllProcChildren
     movs r0, #0
     bl EndFaceById
     bl EndMuralBackground_
@@ -1233,7 +1233,7 @@ func_08097E68: @ 0x08097E68
     movs r0, #0
     movs r1, #0x80
     movs r3, #2
-    bl func_080A89C8
+    bl SetUiCursorHandConfig
     adds r0, r4, #0
     movs r1, #7
     b .L08097F50

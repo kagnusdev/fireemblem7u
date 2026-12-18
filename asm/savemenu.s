@@ -609,7 +609,7 @@ func_080A3960: @ 0x080A3960
     movs r4, #0
     movs r0, #5
     strb r0, [r1]
-    bl func_080A05F4
+    bl ReadLastGameSaveId
     adds r1, r5, #0
     adds r1, #0x2c
     strb r0, [r1]
@@ -646,7 +646,7 @@ func_080A39A4: @ 0x080A39A4
     movs r4, #0
     movs r0, #5
     strb r0, [r1]
-    bl func_080A05F4
+    bl ReadLastGameSaveId
     adds r1, r5, #0
     adds r1, #0x2c
     strb r0, [r1]
@@ -861,7 +861,7 @@ func_080A39F8: @ 0x080A39F8
     strb r1, [r0]
     b .L080A3BFC
 .L080A3B94:
-    bl func_080A05F4
+    bl ReadLastGameSaveId
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     movs r1, #1
@@ -872,7 +872,7 @@ func_080A39F8: @ 0x080A39F8
     strb r0, [r1]
     b .L080A3BFC
 .L080A3BAC:
-    bl func_080A05F4
+    bl ReadLastGameSaveId
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     movs r1, #1
@@ -883,7 +883,7 @@ func_080A39F8: @ 0x080A39F8
     strb r0, [r1]
     b .L080A3BFC
 .L080A3BC4:
-    bl func_080A05F4
+    bl ReadLastGameSaveId
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     movs r1, #1
@@ -1196,7 +1196,7 @@ func_080A3CAC: @ 0x080A3CAC
     adds r0, r4, #0
     adds r0, #0x2c
     ldrb r0, [r0]
-    bl func_080A0810
+    bl WriteGameSave
 .L080A3E32:
     adds r0, r4, #0
     movs r1, #6
@@ -2275,7 +2275,7 @@ func_080A45A0: @ 0x080A45A0
     cmp r0, #0x40
     bne .L080A4702
 .L080A4698:
-    bl func_080A05F4
+    bl ReadLastGameSaveId
     lsls r0, r0, #0x18
     lsrs r0, r0, #0x18
     movs r1, #1
