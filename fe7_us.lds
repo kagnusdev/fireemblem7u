@@ -178,6 +178,7 @@ SECTIONS
         asm/savedrawfx.o(.text);
         asm/savemenu_difficulty.o(.text);
         src/savemenu_tactician.o(.text);
+        asm/savemenu_tactician.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
