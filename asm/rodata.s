@@ -948,7 +948,19 @@ TsaConfig_PrepMuralBackground:
 
     .global Pal_PrepMuralBackground
 Pal_PrepMuralBackground:
-    .incbin "baserom.gba", 0x40D130, 0x40DDA4 - 0x40D130
+    .incbin "baserom.gba", 0x40D130, 0x40D150 - 0x40D130
+
+    .global gUnk_0840D150
+gUnk_0840D150:
+    .incbin "baserom.gba", 0x40D150, 0x40D224 - 0x40D150
+
+    .global gUnk_0840D224
+gUnk_0840D224:
+    .incbin "baserom.gba", 0x40D224, 0x40DCE4 - 0x40D224
+
+    .global gUnk_0840DCE4
+gUnk_0840DCE4:
+    .incbin "baserom.gba", 0x40DCE4, 0x40DDA4 - 0x40DCE4
 
     .global Img_PrepAtMenuUpfx
 Img_PrepAtMenuUpfx:

@@ -1379,7 +1379,7 @@ func_08093A7C: @ 0x08093A7C
     bl EndSysBlackBoxs
     bl EndSysHandCursor
     bl EndHelpPromptSprite
-    bl func_080A8DD0
+    bl EndUiSpinningArrows
     bl EndMuralBackground_
     pop {r0}
     bx r0
