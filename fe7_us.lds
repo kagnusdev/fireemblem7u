@@ -180,6 +180,7 @@ SECTIONS
         src/savemenu_tactician.o(.text);
         asm/savemenu_tactician.o(.text);
         src/savemenu_modeselect.o(.text);
+        src/scrolling_util.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
