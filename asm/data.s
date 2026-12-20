@@ -423,7 +423,7 @@ gBgConfig_PrepScreen:
 
     .section ".data_1_13", "a"
 
-    .incbin "baserom.gba", 0xCE49E8, 0xCE7768 - 0xCE49E8
+    .incbin "baserom.gba", 0xCE4A28, 0xCE7768 - 0xCE4A28
 
     .global ProcScr_StartWorldMapEvent
 ProcScr_StartWorldMapEvent:

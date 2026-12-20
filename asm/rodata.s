@@ -61,7 +61,15 @@ Gfx_MiscUiGraphics:
 
     .global Pal_MiscUiGraphics
 Pal_MiscUiGraphics:
-    .incbin "baserom.gba", 0x19431C, 0x194674 - 0x19431C
+    .incbin "baserom.gba", 0x19431C, 0x19435C - 0x19431C
+
+    .global Img_UiCursorHandTop
+Img_UiCursorHandTop:
+    .incbin "baserom.gba", 0x19435C, 0x194398 - 0x19435C
+
+    .global Img_UiCursorHandBottom
+Img_UiCursorHandBottom:
+    .incbin "baserom.gba", 0x194398, 0x194674 - 0x194398
 
     .global Pal_Text
 Pal_Text:

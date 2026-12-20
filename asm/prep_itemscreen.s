@@ -349,7 +349,7 @@ PrepItemScreen_SetupGfx: @ 0x080913FC
     movs r1, #0
     movs r2, #0
     movs r3, #0xd0
-    bl func_080A8A40
+    bl UiCursorHand_SetPosition
     movs r0, #0xc0
     lsls r0, r0, #3
     movs r1, #1
@@ -541,7 +541,7 @@ PrepItemScreen_OnEnd: @ 0x08091824
     bl PrepSetLatestCharId
     bl EndAllParallelWorkers
     bl EndSysHandCursor
-    bl func_080A8AF4
+    bl EndUiCursorHand
     movs r0, #0
     bl func_080929A4
     movs r0, #1
@@ -812,8 +812,8 @@ PrepItemScreen_Reinit: @ 0x080919C8
     adds r0, r6, #0
     movs r1, #0
     bl func_08092ED4
-    bl func_080A8AD8
-    bl func_080A8A98
+    bl UnblockUiCursorHand
+    bl DisableAllUiCursorHand
     movs r0, #0xc9
     movs r1, #0x7b
     adds r2, r6, #0
@@ -1622,12 +1622,12 @@ func_0809210C: @ 0x0809210C
     lsls r0, r0, #0x18
     cmp r0, #0
     beq .L08092178
-    bl func_080A8ABC
+    bl BlockUiCursorHand
     b .L0809217C
     .align 2, 0
 .L08092174: .4byte 0x02022EBE
 .L08092178:
-    bl func_080A8AD8
+    bl UnblockUiCursorHand
 .L0809217C:
     bl func_08091914
     movs r0, #1
@@ -2272,7 +2272,7 @@ func_080925D0: @ 0x080925D0
     movs r1, #1
     adds r2, r6, #0
     bl func_080A8E14
-    bl func_080A8AD8
+    bl UnblockUiCursorHand
     bl EndHelpPromptSprite
     add sp, #4
     pop {r4, r5, r6, r7}
