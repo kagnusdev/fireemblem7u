@@ -986,7 +986,83 @@ Tsa_SpinRotation:
 
     .global Pal_SaveMenuWindow
 Pal_SaveMenuWindow:
-    .incbin "baserom.gba", 0x4138F0, 0x41627C - 0x4138F0
+    .incbin "baserom.gba", 0x4138F0, 0x414940 - 0x4138F0
+
+    .global Img_ModeSelect_Sprites
+Img_ModeSelect_Sprites:
+    .incbin "baserom.gba", 0x414940, 0x4150C0 - 0x414940
+
+    .global Pal_084150C0
+Pal_084150C0:
+    .incbin "baserom.gba", 0x4150C0, 0x4150E0 - 0x4150C0
+
+    .global Tsa_ModeSelect_Menu
+Tsa_ModeSelect_Menu:
+    .incbin "baserom.gba", 0x4150E0, 0x415594 - 0x4150E0
+
+    .global Img_ModeSelect_Menu
+Img_ModeSelect_Menu:
+    .incbin "baserom.gba", 0x415594, 0x415AA0 - 0x415594
+
+    .global Pal_ModeSelect_Menu
+Pal_ModeSelect_Menu:
+    .incbin "baserom.gba", 0x415AA0, 0x415AC0 - 0x415AA0
+
+    .global Tsa_08415AC0
+Tsa_08415AC0:
+    .incbin "baserom.gba", 0x415AC0, 0x415BE8 - 0x415AC0
+
+    .global Img_08415BE8
+Img_08415BE8:
+    .incbin "baserom.gba", 0x415BE8, 0x415CB0 - 0x415BE8
+
+    .global Img_08415CB0
+Img_08415CB0:
+    .incbin "baserom.gba", 0x415CB0, 0x415DC4 - 0x415CB0
+
+    .global Img_08415DC4
+Img_08415DC4:
+    .incbin "baserom.gba", 0x415DC4, 0x415E04 - 0x415DC4
+
+    .global Img_08415E04
+Img_08415E04:
+    .incbin "baserom.gba", 0x415E04, 0x415E54 - 0x415E04
+
+    .global Img_08415E54
+Img_08415E54:
+    .incbin "baserom.gba", 0x415E54, 0x415F14 - 0x415E54
+
+    .global Img_08415F14
+Img_08415F14:
+    .incbin "baserom.gba", 0x415F14, 0x415FF0 - 0x415F14
+
+    .global Img_08415FF0
+Img_08415FF0:
+    .incbin "baserom.gba", 0x415FF0, 0x41601C - 0x415FF0
+
+    .global Img_0841601C
+Img_0841601C:
+    .incbin "baserom.gba", 0x41601C, 0x416058 - 0x41601C
+
+    .global Img_08416058
+Img_08416058:
+    .incbin "baserom.gba", 0x416058, 0x416118 - 0x416058
+
+    .global Img_08416118
+Img_08416118:
+    .incbin "baserom.gba", 0x416118, 0x4161F4 - 0x416118
+
+    .global Img_084161F4
+Img_084161F4:
+    .incbin "baserom.gba", 0x4161F4, 0x416220 - 0x4161F4
+
+    .global Img_08416220
+Img_08416220:
+    .incbin "baserom.gba", 0x416220, 0x41625C - 0x416220
+
+    .global Pal_ModeSelect_Sprites
+Pal_ModeSelect_Sprites:
+    .incbin "baserom.gba", 0x41625C, 0x41627C - 0x41625C
 
     .global Pal_TactInfoBg
 Pal_TactInfoBg:
@@ -998,7 +1074,12 @@ Img_TactInfoBg:
 
     .global Tsa_TactInfoBg
 Tsa_TactInfoBg:
-    .incbin "baserom.gba", 0x418818, 0x418E44 - 0x418818
+    .incbin "baserom.gba", 0x418818, 0x418DA8 - 0x418818
+
+
+    .section ".rodata_1_9", "a"
+
+    .incbin "baserom.gba", 0x418DF8, 0x418E44 - 0x418DF8
 
     .global Img_MuralBackground
 Img_MuralBackground:

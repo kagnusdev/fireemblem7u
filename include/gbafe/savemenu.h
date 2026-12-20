@@ -121,7 +121,7 @@ void StartMainMenu(/* TODO */);
 // ??? sub_80A5AD8
 void func_080A4E0C(ProcPtr);
 // ??? sub_80A5B0C
-void sub_80A5B20(s32, s32);
+void func_080A4E34(s32, s32);
 
 /* savedraw */
 void func_080A4E58(void);

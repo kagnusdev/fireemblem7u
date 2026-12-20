@@ -179,6 +179,7 @@ SECTIONS
         asm/savemenu_difficulty.o(.text);
         src/savemenu_tactician.o(.text);
         asm/savemenu_tactician.o(.text);
+        src/savemenu_modeselect.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -274,6 +275,8 @@ SECTIONS
         . = ALIGN(4); src/save_core.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_8);
         . = ALIGN(4); src/savemenu_tactician.o(.rodata);
+        . = ALIGN(4); src/savemenu_modeselect.o(.rodata);
+        . = ALIGN(4); asm/rodata.o(.rodata_1_9);
         . = ALIGN(4); src/m4a.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_2);
         . = ALIGN(4); *libc.a:vfprintf.o(.rodata);
@@ -360,6 +363,8 @@ SECTIONS
         . = ALIGN(4); asm/data.o(.data_1_11);
         . = ALIGN(4); src/savemenu_tactician.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_12);
+        . = ALIGN(4); src/savemenu_modeselect.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_13);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
         /* libc */
@@ -439,6 +444,22 @@ SECTIONS
     ewram_overlay_savemenu __ewram_start (NOLOAD) : ALIGN(4)
     {
         . = ALIGN(4); src/savemenu.o(ewram_overlay_savemenu);
+        . = 0x0000A4; gUnk_020000A4 = .;
+        . = 0x0000F4; gUnk_020000F4 = .;
+        . = 0x0020F4; gUnk_020020F4 = .;
+        . = 0x0040F4; gUnk_020040F4 = .;
+        . = 0x0060F4; gUnk_020060F4 = .;
+        . = 0x00B8F4; gUnk_0200B8F4 = .;
+        . = 0x0110F4; gUnk_020110F4 = .;
+        . = 0x0168F4; gUnk_020168F4 = .;
+        . = 0x016994; gUnk_02016994 = .;
+        . = 0x016A34; gUnk_02016A34 = .;
+        . = 0x016AD4; gUnk_02016AD4 = .;
+        . = 0x0194D4; gUnk_020194D4 = .;
+        . = 0x01BED4; gUnk_0201BED4 = .;
+        . = 0x01E8D4; gUnk_0201E8D4 = .;
+        . = 0x01E97C; gUnk_0201E97C = .;
+        . = 0x01E9F4; gUnk_0201E9F4 = .;
     }
 
     ewram_overlay_0 __ewram_start (NOLOAD) : ALIGN(4)

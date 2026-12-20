@@ -693,18 +693,18 @@ struct AnimBuffer {
 
 extern struct BanimUnkStructComm EkrMainMiniConf_0201FAD0;
 
-void sub_8055474(struct AnimBuffer *);
+void func_08054C8C(struct AnimBuffer *);
 // ??? sub_80555E8
-void sub_80555F8(struct AnimBuffer *, s16, s16);
+void func_08054E10(struct AnimBuffer *, s16, s16);
 // ??? sub_8055614
 // ??? sub_8055624
-void sub_8055644(struct AnimBuffer *);
+void func_08054E5C(struct AnimBuffer *);
 // ??? sub_8055658
 void NewEfxAnimeDrvProc(void);
 void EndEfxAnimeDrvProc(void);
 // ??? sub_80556A4
 void NewEkrUnitMainMini(struct AnimBuffer *);
-void sub_80556D8(struct AnimBuffer *);
+void func_08054EF0(struct AnimBuffer *);
 // ??? sub_80556FC
 void func_08054F30(struct BanimUnkStructComm * conf); // FE8U: void sub_805AA68(struct BanimUnkStructComm * buf)
 // ??? sub_8055AC4
@@ -1363,7 +1363,7 @@ void NewEfxDrsmmoyaScrollCOL(struct Anim * anim, struct ProcEfxDrsmmoyaScroll * 
 void EfxDrsmmoyaScrollCOL_Loop1(struct ProcEfxDrsmmoyaScrollCOL * proc);
 void EfxDrsmmoyaScrollCOL_Delay(struct ProcEfxDrsmmoyaScrollCOL * proc);
 void EfxDrsmmoyaScrollCOL_Loop3(struct ProcEfxDrsmmoyaScrollCOL * proc);
-void sub_80647C8(void);
+void func_08063FE0(void);
 // ??? sub_80647DC
 void sub_80647F8(void);
 // ??? sub_8064814

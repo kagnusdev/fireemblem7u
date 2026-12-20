@@ -1167,19 +1167,19 @@ func_08096370: @ 0x08096370
     bl func_08094230
     bl func_08096054
     adds r0, r7, #0
-    bl func_080A8CD4
+    bl StartUiSpinningArrows
     movs r1, #0xa0
     lsls r1, r1, #2
     movs r0, #0
     movs r2, #2
-    bl func_080A8CE8
+    bl LoadUiSpinningArrowGfx
     movs r0, #0x78
     movs r1, #0x18
     movs r2, #0xea
     movs r3, #0x18
-    bl func_080A8D70
+    bl SetUiSpinningArrowPositions
     movs r0, #3
-    bl func_080A8D54
+    bl SetUiSpinningArrowConfig
     ldr r0, .L08096600 @ =func_080961D0
     adds r1, r7, #0
     bl StartParallelWorker
@@ -2309,7 +2309,7 @@ func_08096DC0: @ 0x08096DC0
     cmp r5, #0
     beq .L08096F0C
     movs r0, #0
-    bl func_080A8D98
+    bl SetUiSpinningArrowFastMaybe
     ldr r0, .L08096F04 @ =gPlaySt
     adds r0, #0x41
     ldrb r0, [r0]
@@ -2338,7 +2338,7 @@ func_08096DC0: @ 0x08096DC0
     cmp r0, #0
     beq .L08096F4C
     movs r0, #1
-    bl func_080A8D98
+    bl SetUiSpinningArrowFastMaybe
     ldr r0, .L08096F44 @ =gPlaySt
     adds r0, #0x41
     ldrb r0, [r0]

@@ -1502,19 +1502,19 @@ func_08099FA0: @ 0x08099FA0
     movs r1, #1
     bl DisplaySysHandCursorTextShadow
     adds r0, r4, #0
-    bl func_080A8CD4
+    bl StartUiSpinningArrows
     movs r1, #0xa0
     lsls r1, r1, #2
     movs r0, #0
     movs r2, #2
-    bl func_080A8CE8
+    bl LoadUiSpinningArrowGfx
     movs r0, #3
-    bl func_080A8D54
+    bl SetUiSpinningArrowConfig
     movs r0, #0
     movs r1, #0x40
     movs r2, #0xe8
     movs r3, #0x40
-    bl func_080A8D70
+    bl SetUiSpinningArrowPositions
     ldr r3, .L0809A020 @ =gDispIo
     adds r2, r3, #0
     adds r2, #0x34
@@ -2345,7 +2345,7 @@ func_0809A650: @ 0x0809A650
     cmp r0, #0
     ble .L0809A688
     movs r0, #1
-    bl func_080A8D98
+    bl SetUiSpinningArrowFastMaybe
     adds r2, r4, #0
     adds r2, #0x3c
     ldrb r0, [r2]
@@ -2371,7 +2371,7 @@ func_0809A650: @ 0x0809A650
     cmp r0, #0
     bge .L0809A6BA
     movs r0, #0
-    bl func_080A8D98
+    bl SetUiSpinningArrowFastMaybe
     adds r2, r4, #0
     adds r2, #0x3c
     ldrb r0, [r2]

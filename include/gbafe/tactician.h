@@ -82,7 +82,7 @@ void StartTactBirthSelect(struct ProcTactInfo *proc);
 // ??? sub_80A8140
 // ??? sub_80A82B8
 void StartTactGenderSelect(struct ProcTactInfo *proc);
-void sub_80A8304(s32);
+void func_080A73F8(s32);
 // ??? InitModeSelectAnims
 // ??? EndModeSelectAnims
 // ??? PutModeSelectLabelText
@@ -90,29 +90,29 @@ void sub_80A8304(s32);
 // ??? PutModeSelectDifficultyText
 // ??? StartModeSelectFace
 // ??? LoadModeSelectChapterGfx
-// ??? sub_80A8774
-// ??? sub_80A87A4
-// ??? sub_80A8850
+// ??? func_080A7860
+// ??? func_080A7890
+// ??? func_080A793C
 // ??? ModeSelectSpriteDraw_Init
 // ??? ModeSelectSpriteDraw_Loop
-// ??? sub_80A8A90
-// ??? sub_80A8AAC
-// ??? sub_80A8AC8
-// ??? sub_80A8AF0
-// ??? sub_80A8B1C
-// ??? sub_80A8B38
-// ??? sub_80A8B60
-// ??? sub_80A8B74
+// ??? func_080A7B7C
+// ??? func_080A7B98
+// ??? func_080A7BB4
+// ??? func_080A7BDC
+// ??? func_080A7C08
+// ??? func_080A7C24
+// ??? func_080A7C4C
+// ??? func_080A7C60
 // ??? ModeSelect_InitGfxMaybe
 // ??? ModeSelect_Init
 // ??? ModeSelect_TransitionSplitOpen
 // ??? ModeSelect_TransitionSplitClose
-// ??? sub_80A9034
-// ??? sub_80A9064
+// ??? func_080A8120
+// ??? func_080A8150
 // ??? ModeSelect_Loop_KeyHandler
 // ??? ModeSelect_RotateRight
 // ??? ModeSelect_RotateLeft
 // ??? ModeSelect_Loop_RotateCarousel
 // ??? ModeSelect_End
-// ??? sub_80A9578
+// ??? func_080A8664
 void StartModeSelect(ProcPtr proc);

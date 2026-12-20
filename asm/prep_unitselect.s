@@ -1116,7 +1116,7 @@ func_08093814: @ 0x08093814
     orrs r5, r0
 .L08093834:
     adds r0, r5, #0
-    bl func_080A8D54
+    bl SetUiSpinningArrowConfig
     pop {r4, r5}
     pop {r0}
     bx r0

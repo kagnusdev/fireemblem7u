@@ -1791,8 +1791,8 @@ func_08054E70: @ 0x08054E70
     bx lr
     func_end func_08054E70
 
-    thumb_func_start func_08054E88
-func_08054E88: @ 0x08054E88
+    thumb_func_start NewEfxAnimeDrvProc
+NewEfxAnimeDrvProc: @ 0x08054E88
     push {r4, lr}
     ldr r4, .L08054EA0 @ =0x0201FB0C
     ldr r0, .L08054EA4 @ =0x08B9B2DC
@@ -1806,10 +1806,10 @@ func_08054E88: @ 0x08054E88
     .align 2, 0
 .L08054EA0: .4byte 0x0201FB0C
 .L08054EA4: .4byte 0x08B9B2DC
-    func_end func_08054E88
+    func_end NewEfxAnimeDrvProc
 
-    thumb_func_start func_08054EA8
-func_08054EA8: @ 0x08054EA8
+    thumb_func_start EndEfxAnimeDrvProc
+EndEfxAnimeDrvProc: @ 0x08054EA8
     push {lr}
     ldr r0, .L08054EB8 @ =0x0201FB0C
     ldr r0, [r0]
@@ -1818,7 +1818,7 @@ func_08054EA8: @ 0x08054EA8
     bx r0
     .align 2, 0
 .L08054EB8: .4byte 0x0201FB0C
-    func_end func_08054EA8
+    func_end EndEfxAnimeDrvProc
 
     thumb_func_start func_08054EBC
 func_08054EBC: @ 0x08054EBC
@@ -1828,8 +1828,8 @@ func_08054EBC: @ 0x08054EBC
     bx r0
     func_end func_08054EBC
 
-    thumb_func_start func_08054EC8
-func_08054EC8: @ 0x08054EC8
+    thumb_func_start NewEkrUnitMainMini
+NewEkrUnitMainMini: @ 0x08054EC8
     push {r4, r5, lr}
     adds r4, r0, #0
     ldr r0, .L08054EEC @ =0x08B9B2F4
@@ -1847,7 +1847,7 @@ func_08054EC8: @ 0x08054EC8
     bx r0
     .align 2, 0
 .L08054EEC: .4byte 0x08B9B2F4
-    func_end func_08054EC8
+    func_end NewEkrUnitMainMini
 
     thumb_func_start func_08054EF0
 func_08054EF0: @ 0x08054EF0
