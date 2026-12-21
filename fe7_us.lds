@@ -184,6 +184,7 @@ SECTIONS
         src/cursor-hand.o(.text);
         src/spinning_arrow.o(.text);
         src/sysutil.o(.text);
+        asm/code_080AAAA8.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
