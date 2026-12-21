@@ -155,8 +155,8 @@ void BgAffinAnchoring(u8, s16, s16, s16, s16);
 void BgAffinRotScalingHighPrecision(u8 layer, int angle, int a, int b, int c, int d);
 void BgAffinScalingHighPrecision(u8 layer, int a, int b);
 void BgAffinAnchoringHighPrecision(u8 layer, int a, int b, int c, int d);
-void sub_80AAEF8(int a, u16 * buf, int c, int d, int e, int f, int g, int h);
-void sub_80AAFA4(int a, int b, int c, int d, int e, u16 f) ;
+void func_080AA030(int a, u16 * buf, int c, int d, int e, int f, int g, int h);
+void func_080AA0DC(int a, int b, int c, int d, int e, u16 f) ;
 
 void SetBlankBgColor(int, int, int);
 
@@ -178,9 +178,9 @@ void FadeOut_Loop(struct ProcFadeInOut * proc);
 void FadeInOut_DisableGfx(struct ProcFadeInOut * proc);
 bool FadeInExists(void);
 bool FadeOutExists(void);
-void StartPaletteFadeOutOfBlack(int, ProcPtr);
+void NewFadeIn(int, ProcPtr);
 void NewFadeOut(int, ProcPtr);
-void StartPaletteFadeOutOfBlack(int speed, ProcPtr parent);
+void NewFadeIn(int speed, ProcPtr parent);
 void NewFadeOut(int speed, ProcPtr parent);
 void NewBlockedFadeIn(int speed, ProcPtr parent);
 void NewBlockedFadeOut(int speed, ProcPtr parent);

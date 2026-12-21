@@ -1587,7 +1587,7 @@ extern u8  gUnk_0840D224[];
 // ??? gUnk_08427BFC
 // ??? gUnk_08428114
 extern u16 gUnk_0840DCE4[];
-extern u16 Pal_08428A80[];
+extern u16 Pal_0840DD24[];
 extern u8  Img_PrepAtMenuUpfx[];
 extern u16 Pal_PrepAtMenuUpfx[];
 extern u16 Pal_PrepScreenTitleSprites[];

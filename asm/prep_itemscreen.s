@@ -53,7 +53,7 @@ PrepItemScreen_DrawFunds: @ 0x0809138C
     movs r1, #0x88
     movs r2, #0x8b
     movs r3, #2
-    bl func_080A9BF4
+    bl EnableSysBrownBox
     movs r0, #1
     bl EnableBgSync
     pop {r4, r5}
@@ -73,7 +73,7 @@ PrepItemScreen_HideFunds: @ 0x080913D8
     movs r3, #0
     bl TmFillRect_thm
     movs r0, #0
-    bl func_080A9C3C
+    bl DisableSysBrownBox
     movs r0, #1
     bl EnableBgSync
     pop {r0}
@@ -456,10 +456,10 @@ PrepItemScreen_SetupGfx: @ 0x080913FC
     str r2, [sp, #4]
     movs r0, #6
     movs r2, #8
-    bl func_080A9B74
+    bl StartSysBrownBox
     movs r0, #0
     movs r1, #1
-    bl func_080A9C60
+    bl SetSysBrownBoxWidth
     ldr r0, .L080917E8 @ =0x02012A90
     movs r1, #3
     bl Text_SetColor
@@ -549,7 +549,7 @@ PrepItemScreen_OnEnd: @ 0x08091824
     bl EndMuralBackground_
     bl EndHelpPromptSprite
     bl EndMenuScrollBar
-    bl func_080A9C88
+    bl EndSysBrownBox
     movs r0, #0
     bl SetOnHBlankA
     pop {r0}
@@ -649,13 +649,13 @@ func_080918F4: @ 0x080918F4
 func_08091914: @ 0x08091914
     push {lr}
     ldr r0, .L08091938 @ =func_080918B4
-    bl func_080A9338
+    bl GetParallelWorker
     bl Proc_End
     ldr r0, .L0809193C @ =func_080918D4
-    bl func_080A9338
+    bl GetParallelWorker
     bl Proc_End
     ldr r0, .L08091940 @ =func_080918F4
-    bl func_080A9338
+    bl GetParallelWorker
     bl Proc_End
     pop {r0}
     bx r0
@@ -2271,7 +2271,7 @@ func_080925D0: @ 0x080925D0
     ldr r0, .L080926F4 @ =func_08092578
     movs r1, #1
     adds r2, r6, #0
-    bl func_080A8E14
+    bl StartParallelFiniteLoop
     bl UnblockUiCursorHand
     bl EndHelpPromptSprite
     add sp, #4

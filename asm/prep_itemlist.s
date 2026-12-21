@@ -526,19 +526,19 @@ func_080976F0: @ 0x080976F0
     str r7, [sp, #4]
     movs r0, #0xd
     movs r2, #0xf
-    bl func_080A9B74
+    bl StartSysBrownBox
     movs r1, #0x28
     rsbs r1, r1, #0
     movs r2, #1
     rsbs r2, r2, #0
     movs r0, #0
     movs r3, #1
-    bl func_080A9BF4
+    bl EnableSysBrownBox
     movs r0, #1
     movs r1, #0x98
     movs r2, #6
     movs r3, #2
-    bl func_080A9BF4
+    bl EnableSysBrownBox
     ldr r3, .L08097A30 @ =gDispIo
     adds r2, r3, #0
     adds r2, #0x3c
@@ -679,7 +679,7 @@ func_08097A9C: @ 0x08097A9C
     ldr r0, .L08097B48 @ =func_0809759C
     movs r1, #2
     adds r2, r4, #0
-    bl func_080A8E14
+    bl StartParallelFiniteLoop
     ldrh r0, [r4, #0x36]
     cmp r0, #0
     beq .L08097B5C
@@ -1831,7 +1831,7 @@ func_0809835C: @ 0x0809835C
     ldr r0, .L0809840C @ =func_0809759C
     movs r1, #1
     adds r2, r6, #0
-    bl func_080A8E14
+    bl StartParallelFiniteLoop
     movs r0, #4
     bl EnableBgSync
     ldr r0, .L08098410 @ =gPlaySt

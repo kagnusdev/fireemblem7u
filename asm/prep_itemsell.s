@@ -49,7 +49,7 @@ func_080985D4: @ 0x080985D4
     str r5, [sp]
     movs r1, #0xd
     movs r3, #1
-    bl func_080A9D1C
+    bl NewSysboxText
     add sp, #4
     pop {r4, r5}
     pop {r0}
@@ -646,15 +646,15 @@ func_08098908: @ 0x08098908
     str r6, [sp, #4]
     movs r0, #0xd
     movs r2, #0xf
-    bl func_080A9B74
+    bl StartSysBrownBox
     movs r0, #0
     movs r1, #1
-    bl func_080A9C60
+    bl SetSysBrownBoxWidth
     movs r0, #0
     movs r1, #0x88
     movs r2, #0x36
     movs r3, #2
-    bl func_080A9BF4
+    bl EnableSysBrownBox
     add sp, #8
     pop {r3, r4, r5}
     mov r8, r3
@@ -782,7 +782,7 @@ func_08098C18: @ 0x08098C18
     movs r0, #0
     bl DisableUiCursorHand
     ldr r0, .L08098C74 @ =func_0809871C
-    bl func_080A9338
+    bl GetParallelWorker
     bl Proc_End
     ldrb r5, [r5]
     lsls r1, r5, #4

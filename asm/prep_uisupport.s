@@ -3579,7 +3579,7 @@ func_0809CC30: @ 0x0809CC30
     movs r1, #1
     bl DisplaySysHandCursorTextShadow
     movs r0, #1
-    bl func_080A9594
+    bl ConfigSysHandCursorShadowEnabled
     adds r1, r5, #0
     adds r1, #0x3a
     movs r0, #0xff
@@ -4059,7 +4059,7 @@ func_0809D0BC: @ 0x0809D0BC
     adds r0, #0x3a
     movs r4, #0
     strb r4, [r0]
-    bl func_080A9564
+    bl HideSysHandCursor
     ldr r3, .L0809D14C @ =gDispIo
     movs r1, #4
     rsbs r1, r1, #0

@@ -943,14 +943,14 @@ func_08094FE4: @ 0x08094FE4
     str r7, [sp, #4]
     movs r0, #0xd
     movs r2, #0xf
-    bl func_080A9B74
+    bl StartSysBrownBox
     movs r1, #0x28
     rsbs r1, r1, #0
     movs r2, #1
     rsbs r2, r2, #0
     movs r0, #0
     movs r3, #1
-    bl func_080A9BF4
+    bl EnableSysBrownBox
     ldr r0, [r7, #0x2c]
     ldr r0, [r0]
     ldrh r0, [r0]
@@ -1418,7 +1418,7 @@ func_08095528: @ 0x08095528
     ldr r0, [r4, #0x3c]
     cmp r0, #0
     bne .L080955CC
-    bl func_080A9564
+    bl HideSysHandCursor
     ldr r0, .L080955C4 @ =gPlaySt
     adds r0, #0x41
     ldrb r0, [r0]

@@ -496,7 +496,11 @@ gUnk_081D7B80:
 
     .global gUnk_081D7DD4
 gUnk_081D7DD4:
-    .incbin "baserom.gba", 0x1D7DD4, 0x1D856C - 0x1D7DD4
+    .incbin "baserom.gba", 0x1D7DD4, 0x1D7E54 - 0x1D7DD4
+
+    .global Img_SysGrayBox
+Img_SysGrayBox:
+    .incbin "baserom.gba", 0x1D7E54, 0x1D856C - 0x1D7E54
 
 
     .section ".rodata_1_3", "a"
@@ -861,7 +865,11 @@ Pal_08402230:
 
     .global gUnk_0840260C
 gUnk_0840260C:
-    .incbin "baserom.gba", 0x40260C, 0x4049A0 - 0x40260C
+    .incbin "baserom.gba", 0x40260C, 0x403A48 - 0x40260C
+
+    .global Img_SysBlackBox
+Img_SysBlackBox:
+    .incbin "baserom.gba", 0x403A48, 0x4049A0 - 0x403A48
 
     .global gStatScreenPersonalInfoLabelsInfo
 gStatScreenPersonalInfoLabelsInfo:
@@ -960,7 +968,11 @@ gUnk_0840D224:
 
     .global gUnk_0840DCE4
 gUnk_0840DCE4:
-    .incbin "baserom.gba", 0x40DCE4, 0x40DDA4 - 0x40DCE4
+    .incbin "baserom.gba", 0x40DCE4, 0x40DD24 - 0x40DCE4
+
+    .global Pal_0840DD24
+Pal_0840DD24:
+    .incbin "baserom.gba", 0x40DD24, 0x40DDA4 - 0x40DD24
 
     .global Img_PrepAtMenuUpfx
 Img_PrepAtMenuUpfx:
@@ -972,11 +984,19 @@ Pal_PrepAtMenuUpfx:
 
     .global Pal_PrepScreenTitleSprites
 Pal_PrepScreenTitleSprites:
-    .incbin "baserom.gba", 0x40E078, 0x40E0C0 - 0x40E078
+    .incbin "baserom.gba", 0x40E078, 0x40E098 - 0x40E078
+
+    .global Img_PrepTextShadow
+Img_PrepTextShadow:
+    .incbin "baserom.gba", 0x40E098, 0x40E0C0 - 0x40E098
 
     .global Img_PrepScreenTitleSprites
 Img_PrepScreenTitleSprites:
-    .incbin "baserom.gba", 0x40E0C0, 0x40F374 - 0x40E0C0
+    .incbin "baserom.gba", 0x40E0C0, 0x40F238 - 0x40E0C0
+
+    .global Img_SysBrownBox
+Img_SysBrownBox:
+    .incbin "baserom.gba", 0x40F238, 0x40F374 - 0x40F238
 
 
     .section ".rodata_1_7", "a"
@@ -1099,7 +1119,7 @@ Tsa_TactInfoBg:
 
     .section ".rodata_1_9", "a"
 
-    .incbin "baserom.gba", 0x418DF8, 0x418E44 - 0x418DF8
+    .incbin "baserom.gba", 0x418E18, 0x418E44 - 0x418E18
 
     .global Img_MuralBackground
 Img_MuralBackground:

@@ -49,7 +49,7 @@ func_08095C28: @ 0x08095C28
     str r5, [sp]
     movs r1, #0xd
     movs r3, #1
-    bl func_080A9D1C
+    bl NewSysboxText
     add sp, #4
     pop {r4, r5}
     pop {r0}
@@ -985,12 +985,12 @@ func_08096370: @ 0x08096370
     str r7, [sp, #4]
     movs r0, #0xd
     movs r2, #0xf
-    bl func_080A9B74
+    bl StartSysBrownBox
     movs r0, #0
     movs r1, #0x98
     movs r2, #6
     movs r3, #2
-    bl func_080A9BF4
+    bl EnableSysBrownBox
     ldr r0, [r7, #0x2c]
     ldr r0, [r0]
     ldrh r0, [r0]
@@ -1228,10 +1228,10 @@ func_08096604: @ 0x08096604
     movs r2, #4
     bl ShowSysHandCursor
     ldr r0, .L0809665C @ =func_08096160
-    bl func_080A9338
+    bl GetParallelWorker
     bl Proc_End
     ldr r0, .L08096660 @ =func_08096198
-    bl func_080A9338
+    bl GetParallelWorker
     bl Proc_End
     ldr r0, .L08096664 @ =func_08096110
     adds r1, r4, #0
@@ -1295,7 +1295,7 @@ func_08096668: @ 0x08096668
     movs r3, #2
     bl SetUiCursorHandConfig
     ldr r0, .L080966F8 @ =func_08096110
-    bl func_080A9338
+    bl GetParallelWorker
     bl Proc_End
     ldr r0, .L080966FC @ =func_08096160
     adds r1, r5, #0
@@ -1334,7 +1334,7 @@ func_08096668: @ 0x08096668
     movs r3, #2
     bl SetUiCursorHandConfig
     ldr r0, .L08096758 @ =func_08096110
-    bl func_080A9338
+    bl GetParallelWorker
     bl Proc_End
     ldr r0, .L0809675C @ =func_08096198
     adds r1, r5, #0
@@ -2103,7 +2103,7 @@ func_08096C60: @ 0x08096C60
     ldr r0, .L08096D8C @ =func_08096C54
     movs r1, #1
     adds r2, r7, #0
-    bl func_080A8E14
+    bl StartParallelFiniteLoop
     mov r1, r8
     ldrb r1, [r1]
     lsls r0, r1, #1
@@ -2784,7 +2784,7 @@ func_08097204: @ 0x08097204
     ldr r0, .L080972D8 @ =func_08096C54
     movs r1, #1
     adds r2, r5, #0
-    bl func_080A8E14
+    bl StartParallelFiniteLoop
     movs r0, #4
     bl EnableBgSync
     ldr r0, [r5, #0x2c]

@@ -183,6 +183,7 @@ SECTIONS
         src/scrolling_util.o(.text);
         src/cursor-hand.o(.text);
         src/spinning_arrow.o(.text);
+        src/sysutil.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -279,6 +280,7 @@ SECTIONS
         . = ALIGN(4); asm/rodata.o(.rodata_1_8);
         . = ALIGN(4); src/savemenu_tactician.o(.rodata);
         . = ALIGN(4); src/savemenu_modeselect.o(.rodata);
+        . = ALIGN(4); src/sysutil.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_9);
         . = ALIGN(4); src/m4a.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_2);
@@ -369,6 +371,7 @@ SECTIONS
         . = ALIGN(4); src/savemenu_modeselect.o(.data);
         . = ALIGN(4); src/cursor-hand.o(.data);
         . = ALIGN(4); src/spinning_arrow.o(.data);
+        . = ALIGN(4); src/sysutil.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_13);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 

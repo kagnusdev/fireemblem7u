@@ -2851,12 +2851,12 @@ func_0809A9A8: @ 0x0809A9A8
     str r5, [sp, #4]
     movs r0, #0xd
     movs r2, #0xf
-    bl func_080A9B74
+    bl StartSysBrownBox
     movs r0, #0
     movs r1, #0x90
     movs r2, #0x10
     movs r3, #0
-    bl func_080A9BF4
+    bl EnableSysBrownBox
     movs r0, #0xe0
     lsls r0, r0, #7
     movs r1, #1

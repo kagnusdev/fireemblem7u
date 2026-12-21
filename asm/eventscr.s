@@ -4659,19 +4659,19 @@ EvtCmd_PaletteFadeFromBlack: @ 0x080100E0
     b .L08010130
 .L08010112:
     movs r0, #0x10
-    bl StartLockingPaletteFadeFromBlack
+    bl NewBlockedFadeIn
     b .L08010130
 .L0801011A:
     movs r0, #8
-    bl StartLockingPaletteFadeFromBlack
+    bl NewBlockedFadeIn
     b .L08010130
 .L08010122:
     movs r0, #4
-    bl StartLockingPaletteFadeFromBlack
+    bl NewBlockedFadeIn
     b .L08010130
 .L0801012A:
     movs r0, #2
-    bl StartLockingPaletteFadeFromBlack
+    bl NewBlockedFadeIn
 .L08010130:
     movs r0, #2
 .L08010132:
@@ -4710,19 +4710,19 @@ EvtCmd_PaletteFadeToBlack: @ 0x08010138
     b .L08010188
 .L0801016A:
     movs r0, #0x10
-    bl StartLockingPaletteFadeToBlack
+    bl NewBlockedFadeOut
     b .L08010188
 .L08010172:
     movs r0, #8
-    bl StartLockingPaletteFadeToBlack
+    bl NewBlockedFadeOut
     b .L08010188
 .L0801017A:
     movs r0, #4
-    bl StartLockingPaletteFadeToBlack
+    bl NewBlockedFadeOut
     b .L08010188
 .L08010182:
     movs r0, #2
-    bl StartLockingPaletteFadeToBlack
+    bl NewBlockedFadeOut
 .L08010188:
     movs r0, #2
 .L0801018A:

@@ -732,7 +732,7 @@ func_08094350: @ 0x08094350
     str r4, [sp, #4]
     movs r0, #0xd
     movs r2, #0xf
-    bl func_080A9B74
+    bl StartSysBrownBox
     movs r1, #0x28
     rsbs r1, r1, #0
     movs r4, #1
@@ -740,12 +740,12 @@ func_08094350: @ 0x08094350
     movs r0, #0
     adds r2, r4, #0
     movs r3, #1
-    bl func_080A9BF4
+    bl EnableSysBrownBox
     movs r0, #1
     movs r1, #0xb8
     adds r2, r4, #0
     movs r3, #0
-    bl func_080A9BF4
+    bl EnableSysBrownBox
     ldr r3, .L08094624 @ =gDispIo
     adds r2, r3, #0
     adds r2, #0x3c

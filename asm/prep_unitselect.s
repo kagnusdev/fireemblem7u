@@ -1591,7 +1591,7 @@ ProcPrepUnit_Idle: @ 0x08093AA0
     ldr r0, .L08093C98 @ =func_080933B4
     movs r1, #1
     adds r2, r5, #0
-    bl func_080A8E14
+    bl StartParallelFiniteLoop
     ldr r0, .L08093C9C @ =gPlaySt
     adds r0, #0x41
     ldrb r0, [r0]
