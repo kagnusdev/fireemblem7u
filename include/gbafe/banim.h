@@ -1365,7 +1365,7 @@ void EfxDrsmmoyaScrollCOL_Delay(struct ProcEfxDrsmmoyaScrollCOL * proc);
 void EfxDrsmmoyaScrollCOL_Loop3(struct ProcEfxDrsmmoyaScrollCOL * proc);
 void func_08063FE0(void);
 // ??? sub_80647DC
-void sub_80647F8(void);
+void func_08064010(void);
 // ??? sub_8064814
 // ??? sub_8064820
 // ??? sub_806482C

@@ -6809,7 +6809,7 @@ void func_0809F924(void);
 // ... func_080AED8C(...)
 // ... func_080AEDF0(...)
 // ... func_080AEE74(...)
-// ... func_080AEEA4(...)
+// ... SetLordSelectState(...)
 // ... func_080AEEC0(...)
 // ... func_080AEECC(...)
 // ... StartLordSelect(...)

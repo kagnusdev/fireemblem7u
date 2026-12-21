@@ -830,7 +830,7 @@ int GetSupportScreenPartnerCount(int charId);
 // sub_80B00A0
 // sub_80B0100
 // sub_80B0160
-void sub_80B0170(ProcPtr parent, int);
+void func_080AF344(ProcPtr parent, int);
 // sub_80B018C
 // sub_80B01BC
 // sub_80B0300
@@ -853,12 +853,12 @@ void sub_80B0170(ProcPtr parent, int);
 // sub_80B0D64
 // sub_80B0DF8
 // sub_80B0E7C
-void sub_80B0EBC(ProcPtr parent, int);
+void func_080B0088(ProcPtr parent, int);
 // sub_80B0EDC
 // sub_80B0F5C
 // sub_80B10B8
 // sub_80B10CC
-int sub_80B10D4(int, int);
+int func_080B02B0(int, int);
 // sub_80B1110
 // sub_80B1148
 // sub_80B1174

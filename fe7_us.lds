@@ -185,6 +185,7 @@ SECTIONS
         src/spinning_arrow.o(.text);
         src/sysutil.o(.text);
         asm/code_080AAAA8.o(.text);
+        src/lord-select.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -374,6 +375,8 @@ SECTIONS
         . = ALIGN(4); src/spinning_arrow.o(.data);
         . = ALIGN(4); src/sysutil.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_13);
+        . = ALIGN(4); src/lord-select.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_14);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
         /* libc */

@@ -37,13 +37,13 @@ struct ProcLordSelect {
     /* 4C */ int unk_4C;
 };
 
-void sub_80AFC3C(struct ProcLordSelect * proc);
-// sub_80AFCC4
-void sub_80AFD28(struct ProcLordSelect * proc);
-// sub_80AFDAC
+void func_080AED04(struct ProcLordSelect * proc);
+// func_080AED8C
+void func_080AEDF0(struct ProcLordSelect * proc);
+// func_080AEE74
 // SetLordSelectState
-void sub_80AFDF8(struct ProcLordSelect * proc);
-void sub_80AFE04(struct ProcLordSelect * proc);
+void func_080AEEC0(struct ProcLordSelect * proc);
+void func_080AEECC(struct ProcLordSelect * proc);
 void StartLordSelect(u8, ProcPtr);
 
 extern struct ProcCmd CONST_DATA ProcScr_LordSelect[];
