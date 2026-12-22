@@ -186,6 +186,7 @@ SECTIONS
         src/sysutil.o(.text);
         asm/code_080AAAA8.o(.text);
         src/lord-select.o(.text);
+        asm/code_080AEF00.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
