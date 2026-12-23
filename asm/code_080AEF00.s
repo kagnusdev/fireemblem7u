@@ -9505,10 +9505,10 @@ func_080B37C4: @ 0x080B37C4
     adds r4, r1, #0
     cmp r0, #0
     beq .L080B3804
-    ldr r1, .L080B3840 @ =0x0203E668
+    ldr r1, .L080B3840 @ =gManimActiveScanlineBuf
     cmp r3, #0
     bne .L080B37F8
-    ldr r0, .L080B3844 @ =0x0203E660
+    ldr r0, .L080B3844 @ =gManimScanlineBufs
     ldr r0, [r0]
     str r0, [r1]
 .L080B37F8:
@@ -9548,8 +9548,8 @@ func_080B37C4: @ 0x080B37C4
     .align 2, 0
 .L080B3838: .4byte 0x04000006
 .L080B383C: .4byte 0x02000814
-.L080B3840: .4byte 0x0203E668
-.L080B3844: .4byte 0x0203E660
+.L080B3840: .4byte gManimActiveScanlineBuf
+.L080B3844: .4byte gManimScanlineBufs
 .L080B3848: .4byte 0x04000040
 .L080B384C: .4byte 0x02000815
 .L080B3850: .4byte 0x02022AE0
@@ -14799,10 +14799,10 @@ func_080B5FE0: @ 0x080B5FE0
     ands r0, r1
     cmp r0, #0
     beq .L080B601C
-    ldr r1, .L080B6028 @ =0x0203E668
+    ldr r1, .L080B6028 @ =gManimActiveScanlineBuf
     cmp r3, #0
     bne .L080B6010
-    ldr r0, .L080B602C @ =0x0203E660
+    ldr r0, .L080B602C @ =gManimScanlineBufs
     ldr r0, [r0]
     str r0, [r1]
 .L080B6010:
@@ -14817,8 +14817,8 @@ func_080B5FE0: @ 0x080B5FE0
     .align 2, 0
 .L080B6020: .4byte 0x04000006
 .L080B6024: .4byte 0x02000814
-.L080B6028: .4byte 0x0203E668
-.L080B602C: .4byte 0x0203E660
+.L080B6028: .4byte gManimActiveScanlineBuf
+.L080B602C: .4byte gManimScanlineBufs
 .L080B6030: .4byte 0x04000040
     func_end func_080B5FE0
 

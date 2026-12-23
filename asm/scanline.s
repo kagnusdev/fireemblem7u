@@ -4,30 +4,30 @@
 InitScanlineEffect: @ 0x0807685C
     push {r7, lr}
     mov r7, sp
-    ldr r1, .L0807688C @ =0x0203E160
+    ldr r1, .L0807688C @ =gManimScanlineBufA
     adds r0, r1, #0
     bl func_080770F0
-    ldr r1, .L08076890 @ =0x0203E3E0
+    ldr r1, .L08076890 @ =gManimScanlineBufB
     adds r0, r1, #0
     bl func_080770F0
-    ldr r0, .L08076894 @ =0x0203E660
-    ldr r1, .L0807688C @ =0x0203E160
+    ldr r0, .L08076894 @ =gManimScanlineBufs
+    ldr r1, .L0807688C @ =gManimScanlineBufA
     str r1, [r0]
-    ldr r0, .L08076894 @ =0x0203E660
-    ldr r1, .L08076890 @ =0x0203E3E0
+    ldr r0, .L08076894 @ =gManimScanlineBufs
+    ldr r1, .L08076890 @ =gManimScanlineBufB
     str r1, [r0, #4]
-    ldr r0, .L08076898 @ =0x0203E668
-    ldr r1, .L08076894 @ =0x0203E660
+    ldr r0, .L08076898 @ =gManimActiveScanlineBuf
+    ldr r1, .L08076894 @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     pop {r7}
     pop {r0}
     bx r0
     .align 2, 0
-.L0807688C: .4byte 0x0203E160
-.L08076890: .4byte 0x0203E3E0
-.L08076894: .4byte 0x0203E660
-.L08076898: .4byte 0x0203E668
+.L0807688C: .4byte gManimScanlineBufA
+.L08076890: .4byte gManimScanlineBufB
+.L08076894: .4byte gManimScanlineBufs
+.L08076898: .4byte gManimActiveScanlineBuf
     func_end InitScanlineEffect
 
     thumb_func_start func_0807689C
@@ -191,11 +191,11 @@ func_080769CC: @ 0x080769CC
     str r0, [r7]
     str r1, [r7, #4]
     str r2, [r7, #8]
-    ldr r0, .L080769FC @ =0x0203E660
+    ldr r0, .L080769FC @ =gManimScanlineBufs
     ldr r1, [r0, #4]
     adds r0, r1, #0
     bl func_080770F0
-    ldr r1, .L080769FC @ =0x0203E660
+    ldr r1, .L080769FC @ =gManimScanlineBufs
     ldr r0, [r1, #4]
     ldr r2, [r7, #4]
     ldr r3, [r7, #8]
@@ -207,11 +207,11 @@ func_080769CC: @ 0x080769CC
     pop {r0}
     bx r0
     .align 2, 0
-.L080769FC: .4byte 0x0203E660
+.L080769FC: .4byte gManimScanlineBufs
     func_end func_080769CC
 
-    thumb_func_start func_08076A00
-func_08076A00: @ 0x08076A00
+    thumb_func_start ResetScanLineHBlank
+ResetScanLineHBlank: @ 0x08076A00
     push {r7, lr}
     mov r7, sp
     movs r0, #0
@@ -219,7 +219,7 @@ func_08076A00: @ 0x08076A00
     pop {r7}
     pop {r0}
     bx r0
-    func_end func_08076A00
+    func_end ResetScanLineHBlank
 
     thumb_func_start func_08076A10
 func_08076A10: @ 0x08076A10
@@ -234,8 +234,8 @@ func_08076A10: @ 0x08076A10
     ldrh r1, [r0]
     cmp r1, #0x9f
     bls .L08076A44
-    ldr r0, .L08076A3C @ =0x0203E668
-    ldr r1, .L08076A40 @ =0x0203E660
+    ldr r0, .L08076A3C @ =gManimActiveScanlineBuf
+    ldr r1, .L08076A40 @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -244,8 +244,8 @@ func_08076A10: @ 0x08076A10
     b .L08076A52
     .align 2, 0
 .L08076A38: .4byte 0x04000006
-.L08076A3C: .4byte 0x0203E668
-.L08076A40: .4byte 0x0203E660
+.L08076A3C: .4byte gManimActiveScanlineBuf
+.L08076A40: .4byte gManimScanlineBufs
 .L08076A44:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -260,7 +260,7 @@ func_08076A10: @ 0x08076A10
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08076A74 @ =0x0203E668
+    ldr r3, .L08076A74 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -271,7 +271,7 @@ func_08076A10: @ 0x08076A10
     bx r0
     .align 2, 0
 .L08076A70: .4byte 0x04000040
-.L08076A74: .4byte 0x0203E668
+.L08076A74: .4byte gManimActiveScanlineBuf
     func_end func_08076A10
 
     thumb_func_start func_08076A78
@@ -287,8 +287,8 @@ func_08076A78: @ 0x08076A78
     ldrh r1, [r0]
     cmp r1, #0x9f
     bls .L08076AAC
-    ldr r0, .L08076AA4 @ =0x0203E668
-    ldr r1, .L08076AA8 @ =0x0203E660
+    ldr r0, .L08076AA4 @ =gManimActiveScanlineBuf
+    ldr r1, .L08076AA8 @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -297,8 +297,8 @@ func_08076A78: @ 0x08076A78
     b .L08076ABA
     .align 2, 0
 .L08076AA0: .4byte 0x04000006
-.L08076AA4: .4byte 0x0203E668
-.L08076AA8: .4byte 0x0203E660
+.L08076AA4: .4byte gManimActiveScanlineBuf
+.L08076AA8: .4byte gManimScanlineBufs
 .L08076AAC:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -313,7 +313,7 @@ func_08076A78: @ 0x08076A78
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08076AF4 @ =0x0203E668
+    ldr r3, .L08076AF4 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -323,7 +323,7 @@ func_08076A78: @ 0x08076A78
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08076AF4 @ =0x0203E668
+    ldr r3, .L08076AF4 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     movs r3, #0xa0
@@ -337,7 +337,7 @@ func_08076A78: @ 0x08076A78
     bx r0
     .align 2, 0
 .L08076AF0: .4byte 0x04000040
-.L08076AF4: .4byte 0x0203E668
+.L08076AF4: .4byte gManimActiveScanlineBuf
 .L08076AF8: .4byte 0x04000018
     func_end func_08076A78
 
@@ -354,8 +354,8 @@ func_08076AFC: @ 0x08076AFC
     ldrh r1, [r0]
     cmp r1, #0x9f
     bls .L08076B30
-    ldr r0, .L08076B28 @ =0x0203E668
-    ldr r1, .L08076B2C @ =0x0203E660
+    ldr r0, .L08076B28 @ =gManimActiveScanlineBuf
+    ldr r1, .L08076B2C @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -364,8 +364,8 @@ func_08076AFC: @ 0x08076AFC
     b .L08076B3E
     .align 2, 0
 .L08076B24: .4byte 0x04000006
-.L08076B28: .4byte 0x0203E668
-.L08076B2C: .4byte 0x0203E660
+.L08076B28: .4byte gManimActiveScanlineBuf
+.L08076B2C: .4byte gManimScanlineBufs
 .L08076B30:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -380,7 +380,7 @@ func_08076AFC: @ 0x08076AFC
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08076B78 @ =0x0203E668
+    ldr r3, .L08076B78 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -390,7 +390,7 @@ func_08076AFC: @ 0x08076AFC
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08076B78 @ =0x0203E668
+    ldr r3, .L08076B78 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     movs r3, #0xa0
@@ -404,7 +404,7 @@ func_08076AFC: @ 0x08076AFC
     bx r0
     .align 2, 0
 .L08076B74: .4byte 0x05000022
-.L08076B78: .4byte 0x0203E668
+.L08076B78: .4byte gManimActiveScanlineBuf
 .L08076B7C: .4byte 0x05000042
     func_end func_08076AFC
 
@@ -421,8 +421,8 @@ func_08076B80: @ 0x08076B80
     ldrh r1, [r0]
     cmp r1, #0x9f
     bls .L08076BB4
-    ldr r0, .L08076BAC @ =0x0203E668
-    ldr r1, .L08076BB0 @ =0x0203E660
+    ldr r0, .L08076BAC @ =gManimActiveScanlineBuf
+    ldr r1, .L08076BB0 @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -431,8 +431,8 @@ func_08076B80: @ 0x08076B80
     b .L08076BC2
     .align 2, 0
 .L08076BA8: .4byte 0x04000006
-.L08076BAC: .4byte 0x0203E668
-.L08076BB0: .4byte 0x0203E660
+.L08076BAC: .4byte gManimActiveScanlineBuf
+.L08076BB0: .4byte gManimScanlineBufs
 .L08076BB4:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -447,7 +447,7 @@ func_08076B80: @ 0x08076B80
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08076BE4 @ =0x0203E668
+    ldr r3, .L08076BE4 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -458,7 +458,7 @@ func_08076B80: @ 0x08076B80
     bx r0
     .align 2, 0
 .L08076BE0: .4byte 0x04000052
-.L08076BE4: .4byte 0x0203E668
+.L08076BE4: .4byte gManimActiveScanlineBuf
     func_end func_08076B80
 
     thumb_func_start func_08076BE8
@@ -474,8 +474,8 @@ func_08076BE8: @ 0x08076BE8
     ldrh r1, [r0]
     cmp r1, #0x9f
     bls .L08076C1C
-    ldr r0, .L08076C14 @ =0x0203E668
-    ldr r1, .L08076C18 @ =0x0203E660
+    ldr r0, .L08076C14 @ =gManimActiveScanlineBuf
+    ldr r1, .L08076C18 @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -484,8 +484,8 @@ func_08076BE8: @ 0x08076BE8
     b .L08076C2A
     .align 2, 0
 .L08076C10: .4byte 0x04000006
-.L08076C14: .4byte 0x0203E668
-.L08076C18: .4byte 0x0203E660
+.L08076C14: .4byte gManimActiveScanlineBuf
+.L08076C18: .4byte gManimScanlineBufs
 .L08076C1C:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -500,7 +500,7 @@ func_08076BE8: @ 0x08076BE8
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08076C4C @ =0x0203E668
+    ldr r3, .L08076C4C @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -511,7 +511,7 @@ func_08076BE8: @ 0x08076BE8
     bx r0
     .align 2, 0
 .L08076C48: .4byte 0x04000054
-.L08076C4C: .4byte 0x0203E668
+.L08076C4C: .4byte gManimActiveScanlineBuf
     func_end func_08076BE8
 
     thumb_func_start func_08076C50
@@ -535,7 +535,7 @@ func_08076C50: @ 0x08076C50
     strh r1, [r2]
     adds r1, r7, #6
     strh r0, [r1]
-    ldr r1, .L08076D84 @ =0x0203E660
+    ldr r1, .L08076D84 @ =gManimScanlineBufs
     ldr r0, [r1, #4]
     adds r2, r7, #0
     ldrh r1, [r2]
@@ -594,7 +594,7 @@ func_08076C50: @ 0x08076C50
     lsrs r4, r5, #0x10
     str r4, [sp]
     bl func_080772A0
-    ldr r0, .L08076D84 @ =0x0203E660
+    ldr r0, .L08076D84 @ =gManimScanlineBufs
     ldr r1, [r0, #4]
     movs r2, #0xa0
     lsls r2, r2, #1
@@ -667,7 +667,7 @@ func_08076C50: @ 0x08076C50
     pop {r0}
     bx r0
     .align 2, 0
-.L08076D84: .4byte 0x0203E660
+.L08076D84: .4byte gManimScanlineBufs
 .L08076D88: .4byte func_08076AFC
     func_end func_08076C50
 
@@ -680,7 +680,7 @@ func_08076D8C: @ 0x08076D8C
     str r1, [r7, #4]
     str r2, [r7, #8]
     str r3, [r7, #0xc]
-    ldr r0, .L08076DB4 @ =0x0203E660
+    ldr r0, .L08076DB4 @ =gManimScanlineBufs
     ldr r1, [r0, #4]
     adds r0, r1, #0
     bl func_080770F0
@@ -694,7 +694,7 @@ func_08076D8C: @ 0x08076D8C
     bge .L08076DBA
     b .L08076DB8
     .align 2, 0
-.L08076DB4: .4byte 0x0203E660
+.L08076DB4: .4byte gManimScanlineBufs
 .L08076DB8:
     b .L08076E08
 .L08076DBA:
@@ -712,7 +712,7 @@ func_08076D8C: @ 0x08076D8C
     ldr r0, [r7, #0x10]
     cmp r0, #0
     ble .L08076DFA
-    ldr r1, .L08076E04 @ =0x0203E660
+    ldr r1, .L08076E04 @ =gManimScanlineBufs
     ldr r0, [r1, #4]
     ldr r1, [r7]
     ldr r3, [r7, #0x10]
@@ -720,7 +720,7 @@ func_08076D8C: @ 0x08076D8C
     subs r1, r2, #1
     ldr r2, [r7, #4]
     bl func_08077174
-    ldr r1, .L08076E04 @ =0x0203E660
+    ldr r1, .L08076E04 @ =gManimScanlineBufs
     ldr r0, [r1, #4]
     ldr r1, [r7]
     ldr r2, [r7, #0x10]
@@ -733,7 +733,7 @@ func_08076D8C: @ 0x08076D8C
     str r1, [r7, #4]
     b .L08076DA4
     .align 2, 0
-.L08076E04: .4byte 0x0203E660
+.L08076E04: .4byte gManimScanlineBufs
 .L08076E08:
     ldr r0, [r7, #0x10]
     cmp r0, #0
@@ -744,7 +744,7 @@ func_08076D8C: @ 0x08076D8C
     bge .L08076E16
     b .L08076E44
 .L08076E16:
-    ldr r1, .L08076E40 @ =0x0203E660
+    ldr r1, .L08076E40 @ =gManimScanlineBufs
     ldr r0, [r1, #4]
     ldr r1, [r7]
     ldr r3, [r7, #0x10]
@@ -752,7 +752,7 @@ func_08076D8C: @ 0x08076D8C
     subs r1, r2, #1
     ldr r2, [r7, #4]
     bl func_08077174
-    ldr r1, .L08076E40 @ =0x0203E660
+    ldr r1, .L08076E40 @ =gManimScanlineBufs
     ldr r0, [r1, #4]
     ldr r1, [r7]
     ldr r2, [r7, #0x10]
@@ -764,7 +764,7 @@ func_08076D8C: @ 0x08076D8C
     str r1, [r7, #4]
     b .L08076E0E
     .align 2, 0
-.L08076E40: .4byte 0x0203E660
+.L08076E40: .4byte gManimScanlineBufs
 .L08076E44:
     add sp, #0x14
     pop {r7}
@@ -1129,14 +1129,14 @@ SwapScanlineBufs: @ 0x080770C8
     push {r7, lr}
     sub sp, #4
     mov r7, sp
-    ldr r0, .L080770EC @ =0x0203E660
+    ldr r0, .L080770EC @ =gManimScanlineBufs
     ldr r1, [r0]
     str r1, [r7]
-    ldr r0, .L080770EC @ =0x0203E660
-    ldr r1, .L080770EC @ =0x0203E660
+    ldr r0, .L080770EC @ =gManimScanlineBufs
+    ldr r1, .L080770EC @ =gManimScanlineBufs
     ldr r2, [r1, #4]
     str r2, [r0]
-    ldr r0, .L080770EC @ =0x0203E660
+    ldr r0, .L080770EC @ =gManimScanlineBufs
     ldr r1, [r7]
     str r1, [r0, #4]
     add sp, #4
@@ -1144,7 +1144,7 @@ SwapScanlineBufs: @ 0x080770C8
     pop {r0}
     bx r0
     .align 2, 0
-.L080770EC: .4byte 0x0203E660
+.L080770EC: .4byte gManimScanlineBufs
     func_end SwapScanlineBufs
 
     thumb_func_start func_080770F0
@@ -1588,7 +1588,7 @@ func_08077410: @ 0x08077410
     sub sp, #4
     mov r7, sp
     str r0, [r7]
-    ldr r0, .L08077448 @ =0x0203E660
+    ldr r0, .L08077448 @ =gManimScanlineBufs
     ldr r1, [r0, #4]
     movs r2, #0xa0
     lsls r2, r2, #1
@@ -1611,7 +1611,7 @@ func_08077410: @ 0x08077410
     pop {r0}
     bx r0
     .align 2, 0
-.L08077448: .4byte 0x0203E660
+.L08077448: .4byte gManimScanlineBufs
     func_end func_08077410
 
     thumb_func_start func_0807744C
@@ -1627,7 +1627,7 @@ func_0807744C: @ 0x0807744C
     ble .L0807745E
     b .L08077480
 .L0807745E:
-    ldr r0, .L0807747C @ =0x0203E660
+    ldr r0, .L0807747C @ =gManimScanlineBufs
     ldr r1, [r7]
     adds r2, r1, #0
     lsls r1, r2, #1
@@ -1642,7 +1642,7 @@ func_0807744C: @ 0x0807744C
     str r1, [r7]
     b .L08077456
     .align 2, 0
-.L0807747C: .4byte 0x0203E660
+.L0807747C: .4byte gManimScanlineBufs
 .L08077480:
     movs r0, #8
     str r0, [r7]
@@ -1652,7 +1652,7 @@ func_0807744C: @ 0x0807744C
     ble .L0807748C
     b .L080774A8
 .L0807748C:
-    ldr r0, .L080774A4 @ =0x0203E660
+    ldr r0, .L080774A4 @ =gManimScanlineBufs
     ldr r1, [r7]
     adds r2, r1, #0
     lsls r1, r2, #1
@@ -1665,7 +1665,7 @@ func_0807744C: @ 0x0807744C
     str r1, [r7]
     b .L08077484
     .align 2, 0
-.L080774A4: .4byte 0x0203E660
+.L080774A4: .4byte gManimScanlineBufs
 .L080774A8:
     movs r0, #0
     str r0, [r7]
@@ -1675,7 +1675,7 @@ func_0807744C: @ 0x0807744C
     ble .L080774B4
     b .L08077514
 .L080774B4:
-    ldr r0, .L0807750C @ =0x0203E660
+    ldr r0, .L0807750C @ =gManimScanlineBufs
     ldr r1, [r7]
     adds r2, r1, #0
     lsls r1, r2, #1
@@ -1695,7 +1695,7 @@ func_0807744C: @ 0x0807744C
     orrs r1, r2
     adds r2, r1, #0
     strh r2, [r0]
-    ldr r0, .L0807750C @ =0x0203E660
+    ldr r0, .L0807750C @ =gManimScanlineBufs
     ldr r1, [r7]
     adds r2, r1, #0
     lsls r1, r2, #1
@@ -1720,7 +1720,7 @@ func_0807744C: @ 0x0807744C
     str r1, [r7]
     b .L080774AC
     .align 2, 0
-.L0807750C: .4byte 0x0203E660
+.L0807750C: .4byte gManimScanlineBufs
 .L08077510: .4byte 0xFFFFFED0
 .L08077514:
     add sp, #4
@@ -1736,7 +1736,7 @@ GetScanlineBuf: @ 0x0807751C
     mov r7, sp
     str r0, [r7]
     str r1, [r7, #4]
-    ldr r0, .L08077540 @ =0x0203E660
+    ldr r0, .L08077540 @ =gManimScanlineBufs
     ldr r1, [r7]
     adds r2, r1, #0
     lsls r1, r2, #2
@@ -1749,7 +1749,7 @@ GetScanlineBuf: @ 0x0807751C
     adds r0, r1, #0
     b .L08077544
     .align 2, 0
-.L08077540: .4byte 0x0203E660
+.L08077540: .4byte gManimScanlineBufs
 .L08077544:
     add sp, #8
     pop {r7}
@@ -1895,11 +1895,11 @@ func_0807764C: @ 0x0807764C
     str r0, [r7]
     str r1, [r7, #4]
     str r2, [r7, #8]
-    ldr r0, .L0807767C @ =0x0203E660
+    ldr r0, .L0807767C @ =gManimScanlineBufs
     ldr r1, [r0, #4]
     adds r0, r1, #0
     bl func_080770F0
-    ldr r1, .L0807767C @ =0x0203E660
+    ldr r1, .L0807767C @ =gManimScanlineBufs
     ldr r0, [r1, #4]
     ldr r2, [r7, #4]
     ldr r3, [r7, #8]
@@ -1911,7 +1911,7 @@ func_0807764C: @ 0x0807764C
     pop {r0}
     bx r0
     .align 2, 0
-.L0807767C: .4byte 0x0203E660
+.L0807767C: .4byte gManimScanlineBufs
     func_end func_0807764C
 
     thumb_func_start func_08077680
@@ -1943,7 +1943,7 @@ func_08077680: @ 0x08077680
     blt .L080776B0
     b .L080776D0
 .L080776B0:
-    ldr r0, .L080776CC @ =0x0203E660
+    ldr r0, .L080776CC @ =gManimScanlineBufs
     ldr r1, [r7, #4]
     adds r2, r1, #0
     lsls r1, r2, #1
@@ -1958,7 +1958,7 @@ func_08077680: @ 0x08077680
     str r1, [r7, #4]
     b .L080776A6
     .align 2, 0
-.L080776CC: .4byte 0x0203E660
+.L080776CC: .4byte gManimScanlineBufs
 .L080776D0:
     ldr r0, [r7, #0xc]
     str r0, [r7, #4]
@@ -1968,7 +1968,7 @@ func_08077680: @ 0x08077680
     ble .L080776DC
     b .L080776FC
 .L080776DC:
-    ldr r0, .L080776F8 @ =0x0203E660
+    ldr r0, .L080776F8 @ =gManimScanlineBufs
     ldr r1, [r7, #4]
     adds r2, r1, #0
     lsls r1, r2, #1
@@ -1983,7 +1983,7 @@ func_08077680: @ 0x08077680
     str r1, [r7, #4]
     b .L080776D4
     .align 2, 0
-.L080776F8: .4byte 0x0203E660
+.L080776F8: .4byte gManimScanlineBufs
 .L080776FC:
     ldr r0, [r7, #8]
     str r0, [r7, #4]
@@ -2006,7 +2006,7 @@ func_08077680: @ 0x08077680
     subs r0, r0, r1
     asrs r1, r0, #1
     str r1, [r7, #0x10]
-    ldr r0, .L0807774C @ =0x0203E660
+    ldr r0, .L0807774C @ =gManimScanlineBufs
     ldr r1, [r7, #4]
     adds r2, r1, #0
     lsls r1, r2, #1
@@ -2028,7 +2028,7 @@ func_08077680: @ 0x08077680
     str r1, [r7, #4]
     b .L08077700
     .align 2, 0
-.L0807774C: .4byte 0x0203E660
+.L0807774C: .4byte gManimScanlineBufs
 .L08077750:
     ldr r0, [r7, #0xc]
     subs r1, r0, #1
@@ -2052,7 +2052,7 @@ func_08077680: @ 0x08077680
     subs r0, r0, r1
     asrs r1, r0, #1
     str r1, [r7, #0x10]
-    ldr r0, .L080777A0 @ =0x0203E660
+    ldr r0, .L080777A0 @ =gManimScanlineBufs
     ldr r1, [r7, #4]
     adds r2, r1, #0
     lsls r1, r2, #1
@@ -2074,7 +2074,7 @@ func_08077680: @ 0x08077680
     str r1, [r7, #4]
     b .L08077756
     .align 2, 0
-.L080777A0: .4byte 0x0203E660
+.L080777A0: .4byte gManimScanlineBufs
 .L080777A4:
     ldr r0, [r7, #8]
     adds r1, r0, #0
@@ -2089,7 +2089,7 @@ func_08077680: @ 0x08077680
     blt .L080777BA
     b .L080777D8
 .L080777BA:
-    ldr r0, .L080777D4 @ =0x0203E660
+    ldr r0, .L080777D4 @ =gManimScanlineBufs
     ldr r1, [r7, #4]
     adds r2, r1, #0
     lsls r1, r2, #1
@@ -2102,7 +2102,7 @@ func_08077680: @ 0x08077680
     str r1, [r7, #4]
     b .L080777AC
     .align 2, 0
-.L080777D4: .4byte 0x0203E660
+.L080777D4: .4byte gManimScanlineBufs
 .L080777D8:
     bl SwapScanlineBufs
     add sp, #0x14
@@ -2124,8 +2124,8 @@ func_080777E4: @ 0x080777E4
     ldrh r1, [r0]
     cmp r1, #0x9e
     bls .L08077818
-    ldr r0, .L08077810 @ =0x0203E668
-    ldr r1, .L08077814 @ =0x0203E660
+    ldr r0, .L08077810 @ =gManimActiveScanlineBuf
+    ldr r1, .L08077814 @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -2134,8 +2134,8 @@ func_080777E4: @ 0x080777E4
     b .L08077826
     .align 2, 0
 .L0807780C: .4byte 0x04000006
-.L08077810: .4byte 0x0203E668
-.L08077814: .4byte 0x0203E660
+.L08077810: .4byte gManimActiveScanlineBuf
+.L08077814: .4byte gManimScanlineBufs
 .L08077818:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -2160,7 +2160,7 @@ func_080777E4: @ 0x080777E4
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L0807785C @ =0x0203E668
+    ldr r3, .L0807785C @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -2172,7 +2172,7 @@ func_080777E4: @ 0x080777E4
     bx r0
     .align 2, 0
 .L08077858: .4byte 0x04000040
-.L0807785C: .4byte 0x0203E668
+.L0807785C: .4byte gManimActiveScanlineBuf
     func_end func_080777E4
 
     thumb_func_start func_08077860
@@ -2188,8 +2188,8 @@ func_08077860: @ 0x08077860
     ldrh r1, [r0]
     cmp r1, #0x9e
     bls .L08077894
-    ldr r0, .L0807788C @ =0x0203E668
-    ldr r1, .L08077890 @ =0x0203E660
+    ldr r0, .L0807788C @ =gManimActiveScanlineBuf
+    ldr r1, .L08077890 @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -2198,8 +2198,8 @@ func_08077860: @ 0x08077860
     b .L080778A2
     .align 2, 0
 .L08077888: .4byte 0x04000006
-.L0807788C: .4byte 0x0203E668
-.L08077890: .4byte 0x0203E660
+.L0807788C: .4byte gManimActiveScanlineBuf
+.L08077890: .4byte gManimScanlineBufs
 .L08077894:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -2214,7 +2214,7 @@ func_08077860: @ 0x08077860
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L080778C4 @ =0x0203E668
+    ldr r3, .L080778C4 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -2225,7 +2225,7 @@ func_08077860: @ 0x08077860
     bx r0
     .align 2, 0
 .L080778C0: .4byte 0x04000052
-.L080778C4: .4byte 0x0203E668
+.L080778C4: .4byte gManimActiveScanlineBuf
     func_end func_08077860
 
     thumb_func_start HBlank_Scanline_080778C8
@@ -2252,7 +2252,7 @@ HBlank_Scanline_080778C8: @ 0x080778C8
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L0807790C @ =0x0203E668
+    ldr r3, .L0807790C @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -2264,7 +2264,7 @@ HBlank_Scanline_080778C8: @ 0x080778C8
     .align 2, 0
 .L08077904: .4byte 0x04000006
 .L08077908: .4byte 0x0400001A
-.L0807790C: .4byte 0x0203E668
+.L0807790C: .4byte gManimActiveScanlineBuf
     func_end HBlank_Scanline_080778C8
 
     thumb_func_start func_08077910
@@ -2285,7 +2285,7 @@ func_08077910: @ 0x08077910
     ldr r0, [r7, #8]
     adds r1, r0, #0
     lsls r0, r1, #1
-    ldr r2, .L08077950 @ =0x0203E668
+    ldr r2, .L08077950 @ =gManimActiveScanlineBuf
     ldr r1, [r2]
     adds r0, r0, r1
     ldr r2, [r7, #8]
@@ -2304,7 +2304,7 @@ func_08077910: @ 0x08077910
     str r1, [r7, #8]
     b .L0807791E
     .align 2, 0
-.L08077950: .4byte 0x0203E668
+.L08077950: .4byte gManimActiveScanlineBuf
 .L08077954:
     bl SwapScanlineBufs
     add sp, #0xc
@@ -2326,8 +2326,8 @@ CandleFlameFx_OnHBlank: @ 0x08077960
     ldrh r1, [r0]
     cmp r1, #0x9f
     bls .L08077994
-    ldr r0, .L0807798C @ =0x0203E668
-    ldr r1, .L08077990 @ =0x0203E660
+    ldr r0, .L0807798C @ =gManimActiveScanlineBuf
+    ldr r1, .L08077990 @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -2336,8 +2336,8 @@ CandleFlameFx_OnHBlank: @ 0x08077960
     b .L080779A2
     .align 2, 0
 .L08077988: .4byte 0x04000006
-.L0807798C: .4byte 0x0203E668
-.L08077990: .4byte 0x0203E660
+.L0807798C: .4byte gManimActiveScanlineBuf
+.L08077990: .4byte gManimScanlineBufs
 .L08077994:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -2362,7 +2362,7 @@ CandleFlameFx_OnHBlank: @ 0x08077960
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L080779F0 @ =0x0203E668
+    ldr r3, .L080779F0 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     movs r3, #0xa0
@@ -2375,7 +2375,7 @@ CandleFlameFx_OnHBlank: @ 0x08077960
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L080779F0 @ =0x0203E668
+    ldr r3, .L080779F0 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -2387,7 +2387,7 @@ CandleFlameFx_OnHBlank: @ 0x08077960
     bx r0
     .align 2, 0
 .L080779EC: .4byte 0x04000014
-.L080779F0: .4byte 0x0203E668
+.L080779F0: .4byte gManimActiveScanlineBuf
 .L080779F4: .4byte 0x04000016
     func_end CandleFlameFx_OnHBlank
 
@@ -2526,8 +2526,8 @@ HBlank_Scanline_08077ADC: @ 0x08077ADC
     ldrh r1, [r0]
     cmp r1, #0x9f
     bls .L08077B10
-    ldr r0, .L08077B08 @ =0x0203E668
-    ldr r1, .L08077B0C @ =0x0203E660
+    ldr r0, .L08077B08 @ =gManimActiveScanlineBuf
+    ldr r1, .L08077B0C @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -2536,8 +2536,8 @@ HBlank_Scanline_08077ADC: @ 0x08077ADC
     b .L08077B1E
     .align 2, 0
 .L08077B04: .4byte 0x04000006
-.L08077B08: .4byte 0x0203E668
-.L08077B0C: .4byte 0x0203E660
+.L08077B08: .4byte gManimActiveScanlineBuf
+.L08077B0C: .4byte gManimScanlineBufs
 .L08077B10:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -2562,7 +2562,7 @@ HBlank_Scanline_08077ADC: @ 0x08077ADC
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077B6C @ =0x0203E668
+    ldr r3, .L08077B6C @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     movs r3, #0xa0
@@ -2575,7 +2575,7 @@ HBlank_Scanline_08077ADC: @ 0x08077ADC
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077B6C @ =0x0203E668
+    ldr r3, .L08077B6C @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -2587,7 +2587,7 @@ HBlank_Scanline_08077ADC: @ 0x08077ADC
     bx r0
     .align 2, 0
 .L08077B68: .4byte 0x04000010
-.L08077B6C: .4byte 0x0203E668
+.L08077B6C: .4byte gManimActiveScanlineBuf
 .L08077B70: .4byte 0x04000012
     func_end HBlank_Scanline_08077ADC
 
@@ -2604,8 +2604,8 @@ func_08077B74: @ 0x08077B74
     ldrh r1, [r0]
     cmp r1, #0x9f
     bls .L08077BA8
-    ldr r0, .L08077BA0 @ =0x0203E668
-    ldr r1, .L08077BA4 @ =0x0203E660
+    ldr r0, .L08077BA0 @ =gManimActiveScanlineBuf
+    ldr r1, .L08077BA4 @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -2614,8 +2614,8 @@ func_08077B74: @ 0x08077B74
     b .L08077BB6
     .align 2, 0
 .L08077B9C: .4byte 0x04000006
-.L08077BA0: .4byte 0x0203E668
-.L08077BA4: .4byte 0x0203E660
+.L08077BA0: .4byte gManimActiveScanlineBuf
+.L08077BA4: .4byte gManimScanlineBufs
 .L08077BA8:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -2640,7 +2640,7 @@ func_08077B74: @ 0x08077B74
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077C04 @ =0x0203E668
+    ldr r3, .L08077C04 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     movs r3, #0xa0
@@ -2653,7 +2653,7 @@ func_08077B74: @ 0x08077B74
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077C04 @ =0x0203E668
+    ldr r3, .L08077C04 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -2665,7 +2665,7 @@ func_08077B74: @ 0x08077B74
     bx r0
     .align 2, 0
 .L08077C00: .4byte 0x04000014
-.L08077C04: .4byte 0x0203E668
+.L08077C04: .4byte gManimActiveScanlineBuf
 .L08077C08: .4byte 0x04000016
     func_end func_08077B74
 
@@ -2682,8 +2682,8 @@ DragonGatefx_LightHBlank: @ 0x08077C0C
     ldrh r1, [r0]
     cmp r1, #0x9f
     bls .L08077C40
-    ldr r0, .L08077C38 @ =0x0203E668
-    ldr r1, .L08077C3C @ =0x0203E660
+    ldr r0, .L08077C38 @ =gManimActiveScanlineBuf
+    ldr r1, .L08077C3C @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -2692,8 +2692,8 @@ DragonGatefx_LightHBlank: @ 0x08077C0C
     b .L08077C4E
     .align 2, 0
 .L08077C34: .4byte 0x04000006
-.L08077C38: .4byte 0x0203E668
-.L08077C3C: .4byte 0x0203E660
+.L08077C38: .4byte gManimActiveScanlineBuf
+.L08077C3C: .4byte gManimScanlineBufs
 .L08077C40:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -2718,7 +2718,7 @@ DragonGatefx_LightHBlank: @ 0x08077C0C
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077C9C @ =0x0203E668
+    ldr r3, .L08077C9C @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     movs r3, #0xa0
@@ -2731,7 +2731,7 @@ DragonGatefx_LightHBlank: @ 0x08077C0C
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077C9C @ =0x0203E668
+    ldr r3, .L08077C9C @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -2743,7 +2743,7 @@ DragonGatefx_LightHBlank: @ 0x08077C0C
     bx r0
     .align 2, 0
 .L08077C98: .4byte 0x04000018
-.L08077C9C: .4byte 0x0203E668
+.L08077C9C: .4byte gManimActiveScanlineBuf
 .L08077CA0: .4byte 0x0400001A
     func_end DragonGatefx_LightHBlank
 
@@ -2760,8 +2760,8 @@ func_08077CA4: @ 0x08077CA4
     ldrh r1, [r0]
     cmp r1, #0x9f
     bls .L08077CD8
-    ldr r0, .L08077CD0 @ =0x0203E668
-    ldr r1, .L08077CD4 @ =0x0203E660
+    ldr r0, .L08077CD0 @ =gManimActiveScanlineBuf
+    ldr r1, .L08077CD4 @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -2770,8 +2770,8 @@ func_08077CA4: @ 0x08077CA4
     b .L08077CE6
     .align 2, 0
 .L08077CCC: .4byte 0x04000006
-.L08077CD0: .4byte 0x0203E668
-.L08077CD4: .4byte 0x0203E660
+.L08077CD0: .4byte gManimActiveScanlineBuf
+.L08077CD4: .4byte gManimScanlineBufs
 .L08077CD8:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -2796,7 +2796,7 @@ func_08077CA4: @ 0x08077CA4
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077D34 @ =0x0203E668
+    ldr r3, .L08077D34 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     movs r3, #0xa0
@@ -2809,7 +2809,7 @@ func_08077CA4: @ 0x08077CA4
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077D34 @ =0x0203E668
+    ldr r3, .L08077D34 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -2821,7 +2821,7 @@ func_08077CA4: @ 0x08077CA4
     bx r0
     .align 2, 0
 .L08077D30: .4byte 0x0400001C
-.L08077D34: .4byte 0x0203E668
+.L08077D34: .4byte gManimActiveScanlineBuf
 .L08077D38: .4byte 0x0400001E
     func_end func_08077CA4
 
@@ -2838,8 +2838,8 @@ QuintessenceFx_OnHBlank: @ 0x08077D3C
     ldrh r1, [r0]
     cmp r1, #0x9f
     bls .L08077D70
-    ldr r0, .L08077D68 @ =0x0203E668
-    ldr r1, .L08077D6C @ =0x0203E660
+    ldr r0, .L08077D68 @ =gManimActiveScanlineBuf
+    ldr r1, .L08077D6C @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -2848,8 +2848,8 @@ QuintessenceFx_OnHBlank: @ 0x08077D3C
     b .L08077D7E
     .align 2, 0
 .L08077D64: .4byte 0x04000006
-.L08077D68: .4byte 0x0203E668
-.L08077D6C: .4byte 0x0203E660
+.L08077D68: .4byte gManimActiveScanlineBuf
+.L08077D6C: .4byte gManimScanlineBufs
 .L08077D70:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -2874,7 +2874,7 @@ QuintessenceFx_OnHBlank: @ 0x08077D3C
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077DDC @ =0x0203E668
+    ldr r3, .L08077DDC @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     movs r3, #0xa0
@@ -2891,7 +2891,7 @@ QuintessenceFx_OnHBlank: @ 0x08077D3C
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077DDC @ =0x0203E668
+    ldr r3, .L08077DDC @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldr r2, .L08077DE0 @ =gDispIo
@@ -2907,7 +2907,7 @@ QuintessenceFx_OnHBlank: @ 0x08077D3C
     bx r0
     .align 2, 0
 .L08077DD8: .4byte 0x04000018
-.L08077DDC: .4byte 0x0203E668
+.L08077DDC: .4byte gManimActiveScanlineBuf
 .L08077DE0: .4byte gDispIo
 .L08077DE4: .4byte 0x0400001A
     func_end QuintessenceFx_OnHBlank
@@ -2925,8 +2925,8 @@ DragonGatefx_DragonHBlank: @ 0x08077DE8
     ldrh r1, [r0]
     cmp r1, #0x9f
     bls .L08077E1C
-    ldr r0, .L08077E14 @ =0x0203E668
-    ldr r1, .L08077E18 @ =0x0203E660
+    ldr r0, .L08077E14 @ =gManimActiveScanlineBuf
+    ldr r1, .L08077E18 @ =gManimScanlineBufs
     ldr r2, [r1]
     str r2, [r0]
     adds r0, r7, #0
@@ -2935,8 +2935,8 @@ DragonGatefx_DragonHBlank: @ 0x08077DE8
     b .L08077E2A
     .align 2, 0
 .L08077E10: .4byte 0x04000006
-.L08077E14: .4byte 0x0203E668
-.L08077E18: .4byte 0x0203E660
+.L08077E14: .4byte gManimActiveScanlineBuf
+.L08077E18: .4byte gManimScanlineBufs
 .L08077E1C:
     adds r1, r7, #0
     adds r0, r7, #0
@@ -2961,7 +2961,7 @@ DragonGatefx_DragonHBlank: @ 0x08077DE8
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077EA8 @ =0x0203E668
+    ldr r3, .L08077EA8 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     movs r3, #0xa0
@@ -2974,7 +2974,7 @@ DragonGatefx_DragonHBlank: @ 0x08077DE8
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077EA8 @ =0x0203E668
+    ldr r3, .L08077EA8 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -2984,7 +2984,7 @@ DragonGatefx_DragonHBlank: @ 0x08077DE8
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077EA8 @ =0x0203E668
+    ldr r3, .L08077EA8 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     movs r3, #0xa0
@@ -2997,7 +2997,7 @@ DragonGatefx_DragonHBlank: @ 0x08077DE8
     ldrh r2, [r1]
     adds r3, r2, #0
     lsls r1, r3, #1
-    ldr r3, .L08077EA8 @ =0x0203E668
+    ldr r3, .L08077EA8 @ =gManimActiveScanlineBuf
     ldr r2, [r3]
     adds r1, r1, r2
     ldrh r2, [r1]
@@ -3009,7 +3009,7 @@ DragonGatefx_DragonHBlank: @ 0x08077DE8
     bx r0
     .align 2, 0
 .L08077EA4: .4byte 0x04000014
-.L08077EA8: .4byte 0x0203E668
+.L08077EA8: .4byte gManimActiveScanlineBuf
 .L08077EAC: .4byte 0x04000016
 .L08077EB0: .4byte 0x04000018
 .L08077EB4: .4byte 0x0400001A
@@ -3279,11 +3279,11 @@ func_080780C4: @ 0x080780C4
     str r1, [r7, #4]
     str r2, [r7, #8]
     str r3, [r7, #0xc]
-    ldr r0, .L080780FC @ =0x0203E660
+    ldr r0, .L080780FC @ =gManimScanlineBufs
     ldr r1, [r0, #4]
     adds r0, r1, #0
     bl func_080770F0
-    ldr r1, .L080780FC @ =0x0203E660
+    ldr r1, .L080780FC @ =gManimScanlineBufs
     ldr r0, [r1, #4]
     ldr r2, [r7, #4]
     ldr r3, [r7, #8]
@@ -3297,5 +3297,5 @@ func_080780C4: @ 0x080780C4
     pop {r0}
     bx r0
     .align 2, 0
-.L080780FC: .4byte 0x0203E660
+.L080780FC: .4byte gManimScanlineBufs
     func_end func_080780C4

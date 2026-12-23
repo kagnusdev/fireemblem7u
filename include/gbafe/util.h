@@ -115,13 +115,13 @@ void StartMidLockingFadeFromBlack(ProcPtr parent);
 // ??? sub_8014648
 // ??? sub_8014660
 // ??? sub_8014678
-void sub_8014690(ProcPtr proc);
+void func_08014170(ProcPtr proc);
 // ??? sub_80146A8
 // ??? sub_80146C0
 // ??? sub_80146D4
 // ??? sub_80146E8
 // ??? sub_8014700
-void sub_8014714(ProcPtr proc);
+void func_080141E0(ProcPtr proc);
 // ??? sub_8014728
 // ??? sub_801473C
 // ??? sub_8014750

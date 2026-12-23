@@ -444,11 +444,20 @@ ProcScr_Unk_08CEE084:
 
     .global ProcScr_Unk_08CEE0C4
 ProcScr_Unk_08CEE0C4:
-    .incbin "baserom.gba", 0xCEE0C4, 0xCEF10C - 0xCEE0C4
+    .incbin "baserom.gba", 0xCEE0C4, 0xCEEF6C - 0xCEE0C4
+
+
+    .section ".data_1_15", "a"
+
+    .incbin "baserom.gba", 0xCEF074, 0xCEF10C - 0xCEF074
 
     .global ProcScr_OpeningSequence
 ProcScr_OpeningSequence:
-    .incbin "baserom.gba", 0xCEF10C, 0xCF0214 - 0xCEF10C
+    .incbin "baserom.gba", 0xCEF10C, 0xCEFA40 - 0xCEF10C
+
+    .global BmBgfxConf_GameTitle
+BmBgfxConf_GameTitle:
+    .incbin "baserom.gba", 0xCEFA40, 0xCF0214 - 0xCEFA40
 
     .global BmBgfxConf_DeadDragonFlame
 BmBgfxConf_DeadDragonFlame:

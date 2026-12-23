@@ -1155,7 +1155,76 @@ Pal_CandleFlameMix_085499B4:
 
     .global Pal_ZephielEpilogue_0854F180
 Pal_ZephielEpilogue_0854F180:
-    .incbin "baserom.gba", 0x54F180, 0x677370 - 0x54F180
+    .incbin "baserom.gba", 0x54F180, 0x5E9B2C - 0x54F180
+
+    .global Pal_TitleFlameIdle
+Pal_TitleFlameIdle:
+    .incbin "baserom.gba", 0x5E9B2C, 0x66AB28 - 0x5E9B2C
+
+    .global Pal_TitleTextShadow
+Pal_TitleTextShadow:
+    .incbin "baserom.gba", 0x66AB28, 0x66AB48 - 0x66AB28
+
+    .global Img_TitleTextShadow
+Img_TitleTextShadow:
+    .incbin "baserom.gba", 0x66AB48, 0x66ADEC - 0x66AB48
+
+    .global Tsa_TitleTextShadow
+Tsa_TitleTextShadow:
+    .incbin "baserom.gba", 0x66ADEC, 0x66AF6C - 0x66ADEC
+
+    .global Pal_TitleBg
+Pal_TitleBg:
+    .incbin "baserom.gba", 0x66AF6C, 0x66AF8C - 0x66AF6C
+
+    .global Img_TitleBg
+Img_TitleBg:
+    .incbin "baserom.gba", 0x66AF8C, 0x66EDC0 - 0x66AF8C
+
+    .global Tsa_TitleBg
+Tsa_TitleBg:
+    .incbin "baserom.gba", 0x66EDC0, 0x66F274 - 0x66EDC0
+
+    .global Pal_TitleAxe
+Pal_TitleAxe:
+    .incbin "baserom.gba", 0x66F274, 0x66F294 - 0x66F274
+
+    .global Img_TitleAxe
+Img_TitleAxe:
+    .incbin "baserom.gba", 0x66F294, 0x66FB1C - 0x66F294
+
+    .global Tsa_TitleAxe
+Tsa_TitleAxe:
+    .incbin "baserom.gba", 0x66FB1C, 0x66FCE0 - 0x66FB1C
+
+    .global Pal_TitleSprites
+Pal_TitleSprites:
+    .incbin "baserom.gba", 0x66FCE0, 0x66FD80 - 0x66FCE0
+
+    .global Img_TitleSprites
+Img_TitleSprites:
+    .incbin "baserom.gba", 0x66FD80, 0x672570 - 0x66FD80
+
+    .global SpriteAnim_TitleText
+SpriteAnim_TitleText:
+    .incbin "baserom.gba", 0x672570, 0x676E04 - 0x672570
+
+    .global Pal_TitleTextFlame
+Pal_TitleTextFlame:
+    .incbin "baserom.gba", 0x676E04, 0x676E24 - 0x676E04
+
+    .global Img_TitleTextFlame
+Img_TitleTextFlame:
+    .incbin "baserom.gba", 0x676E24, 0x6771DC - 0x676E24
+
+    .global Tsa_TitleTextFlame
+Tsa_TitleTextFlame:
+    .incbin "baserom.gba", 0x6771DC, 0x6772EC - 0x6771DC
+
+
+    .section ".rodata_1_10", "a"
+
+    .incbin "baserom.gba", 0x677304, 0x677370 - 0x677304
 
 
     .section ".rodata_2", "a"

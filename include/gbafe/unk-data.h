@@ -597,7 +597,7 @@ extern u8 Img_TitleAxe[];
 extern u8 Tsa_TitleAxe[];
 extern u16 Pal_TitleSprites[];
 extern u8 Img_TitleSprites[];
-extern u16 SpirteAnim_TitleText[];
+extern u16 SpriteAnim_TitleText[];
 // ??? Pal_OpAnimCloud
 // ??? Img_OpAnimCloud
 // ??? Tsa_OpAnimCloud

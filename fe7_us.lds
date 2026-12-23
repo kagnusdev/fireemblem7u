@@ -187,6 +187,7 @@ SECTIONS
         asm/code_080AAAA8.o(.text);
         src/lord-select.o(.text);
         asm/code_080AEF00.o(.text);
+        src/titlescreen.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -285,6 +286,8 @@ SECTIONS
         . = ALIGN(4); src/savemenu_modeselect.o(.rodata);
         . = ALIGN(4); src/sysutil.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_1_9);
+        . = ALIGN(4); src/titlescreen.o(.rodata);
+        . = ALIGN(4); asm/rodata.o(.rodata_1_10);
         . = ALIGN(4); src/m4a.o(.rodata);
         . = ALIGN(4); asm/rodata.o(.rodata_2);
         . = ALIGN(4); *libc.a:vfprintf.o(.rodata);
@@ -378,6 +381,8 @@ SECTIONS
         . = ALIGN(4); asm/data.o(.data_1_13);
         . = ALIGN(4); src/lord-select.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_14);
+        . = ALIGN(4); src/titlescreen.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_15);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
         /* libc */
@@ -454,6 +459,31 @@ SECTIONS
         . = ALIGN(4); errno = .; . = . + 4;
     }
 
+    ewram_overlay_0 __ewram_start (NOLOAD) : ALIGN(4)
+    {
+        . = 0x00006C; src/savemenu_tactician.o(ewram_overlay_0);
+        . = 0x001F70;
+        . = ALIGN(4); src/bmfx-chapterintrofx.o(ewram_overlay_0);
+
+        . = 0x00310C; gStatScreenSt = .;
+        . = 0x00323C; gUiTmScratchA = .;
+        . = 0x00373C; gUiTmScratchB = .;
+        . = 0x003C3C; gUiTmScratchC = .;
+
+        . = 0x01068C; src/prepscreen.o(ewram_overlay_0);
+        . = 0x012468; gUnk_02012468 = .;
+        . = 0x012968; gUnk_02012968 = .;
+        . = 0x0129A8; gPrepItemTexts = .;
+        . = 0x012AA0; gPrepUnitTexts = .;
+        . = 0x012BF8; sSupportScreenUnitCount = .;
+    }
+
+    ewram_overlay_gamestart __ewram_start (NOLOAD) : ALIGN(4)
+    {
+        . = 0x000000;
+        . = ALIGN(4); src/titlescreen.o(ewram_overlay_gamestart);
+    }
+
     ewram_overlay_savemenu __ewram_start (NOLOAD) : ALIGN(4)
     {
         . = ALIGN(4); src/savemenu.o(ewram_overlay_savemenu);
@@ -473,25 +503,6 @@ SECTIONS
         . = 0x01E8D4; gUnk_0201E8D4 = .;
         . = 0x01E97C; gUnk_0201E97C = .;
         . = 0x01E9F4; gUnk_0201E9F4 = .;
-    }
-
-    ewram_overlay_0 __ewram_start (NOLOAD) : ALIGN(4)
-    {
-        . = 0x00006C; src/savemenu_tactician.o(ewram_overlay_0);
-        . = 0x001F70;
-        . = ALIGN(4); src/bmfx-chapterintrofx.o(ewram_overlay_0);
-
-        . = 0x00310C; gStatScreenSt = .;
-        . = 0x00323C; gUiTmScratchA = .;
-        . = 0x00373C; gUiTmScratchB = .;
-        . = 0x003C3C; gUiTmScratchC = .;
-
-        . = 0x01068C; src/prepscreen.o(ewram_overlay_0);
-        . = 0x012468; gUnk_02012468 = .;
-        . = 0x012968; gUnk_02012968 = .;
-        . = 0x0129A8; gPrepItemTexts = .;
-        . = 0x012AA0; gPrepUnitTexts = .;
-        . = 0x012BF8; sSupportScreenUnitCount = .;
     }
 
     ewram_overlay_banim __ewram_start (NOLOAD) : ALIGN(4)
@@ -580,6 +591,8 @@ SECTIONS
         . = 0x03E0B0; gBanimForceUnitChgDebug = .;
 
         . = 0x03E0E8; gBanimUniquePaletteDisabled = .;
+
+        . = 0x03E160; src/scanline.o(ewram_data);
 
         . = 0x03E670;
         . = ALIGN(4); src/statscreen.o(ewram_data);
