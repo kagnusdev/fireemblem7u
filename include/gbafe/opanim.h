@@ -3,10 +3,10 @@
 #include "global.h"
 #include "proc.h"
 
-void sub_80BBAEC(void);
+void func_080BB070(void);
 void InitOpScanlineBuf(void);
 void SwapOpScanlineBufs(void);
-void sub_80BBB5C(void);
+void func_080BB0E0(void);
 // sub_80BBD28
 // sub_80BBD98
 // sub_80BBDA8
@@ -113,14 +113,14 @@ extern struct OpScanlineSt OpScanlineSt;
 extern u8 OpScanlineBuf[];
 extern u8 * gpOpScanlineBufs[2];
 
-struct Struct_02007508 {
+struct Struct_0200750C {
     /* 00 */ int unk_00;
     /* 04 */ int unk_04;
     /* 08 */ int unk_08;
     /* 0C */ int unk_0C;
 };
 
-extern struct Struct_02007508 gUnkOpAnim_02007508;
+extern struct Struct_0200750C gUnkOpAnim_0200750C;
 
 // ??? gUnk_08DB8FC0
 // ??? gUnk_08DB8FC4

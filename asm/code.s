@@ -1,68 +1,5 @@
     .include "asm_prelude.inc"
 
-    thumb_func_start func_080BB070
-func_080BB070: @ 0x080BB070
-    ldr r0, .L080BB07C @ =0x0200750C
-    movs r1, #0xf8
-    str r1, [r0]
-    movs r1, #4
-    str r1, [r0, #4]
-    bx lr
-    .align 2, 0
-.L080BB07C: .4byte 0x0200750C
-    func_end func_080BB070
-
-    thumb_func_start func_080BB080
-func_080BB080: @ 0x080BB080
-    push {r4, r5, lr}
-    sub sp, #4
-    movs r5, #0
-    str r5, [sp]
-    ldr r4, .L080BB0C0 @ =0x02007034
-    ldr r2, .L080BB0C4 @ =0x010000A0
-    mov r0, sp
-    adds r1, r4, #0
-    bl CpuFastSet
-    ldr r0, .L080BB0C8 @ =0x020072B4
-    str r4, [r0]
-    movs r1, #0xa0
-    lsls r1, r1, #1
-    adds r4, r4, r1
-    str r4, [r0, #4]
-    ldr r0, .L080BB0CC @ =0x02007018
-    str r5, [r0]
-    movs r2, #0xc0
-    lsls r2, r2, #2
-    str r2, [r0, #4]
-    adds r1, #0xc0
-    str r1, [r0, #8]
-    str r1, [r0, #0xc]
-    str r2, [r0, #0x10]
-    str r5, [r0, #0x18]
-    str r5, [r0, #0x14]
-    add sp, #4
-    pop {r4, r5}
-    pop {r0}
-    bx r0
-    .align 2, 0
-.L080BB0C0: .4byte 0x02007034
-.L080BB0C4: .4byte 0x010000A0
-.L080BB0C8: .4byte 0x020072B4
-.L080BB0CC: .4byte 0x02007018
-    func_end func_080BB080
-
-    thumb_func_start func_080BB0D0
-func_080BB0D0: @ 0x080BB0D0
-    ldr r0, .L080BB0DC @ =0x020072B4
-    ldr r2, [r0]
-    ldr r1, [r0, #4]
-    str r1, [r0]
-    str r2, [r0, #4]
-    bx lr
-    .align 2, 0
-.L080BB0DC: .4byte 0x020072B4
-    func_end func_080BB0D0
-
     thumb_func_start func_080BB0E0
 func_080BB0E0: @ 0x080BB0E0
     push {r4, r5, r6, r7, lr}
@@ -264,7 +201,7 @@ func_080BB0E0: @ 0x080BB0E0
     cmp r1, #0x7f
     ble .L080BB1B6
 .L080BB27E:
-    bl func_080BB0D0
+    bl SwapOpScanlineBufs
     ldr r0, .L080BB29C @ =0x02007018
     ldr r1, [r0]
     ldr r2, [r0, #8]
@@ -305,7 +242,7 @@ func_080BB2AC: @ 0x080BB2AC
     ldr r0, .L080BB30C @ =0x02007508
     movs r4, #0
     str r4, [r0]
-    bl func_080BB080
+    bl InitOpScanlineBuf
     ldr r0, .L080BB310 @ =0x0200751C
     movs r1, #0xa0
     str r1, [r0]
@@ -581,7 +518,7 @@ func_080BB4E8: @ 0x080BB4E8
     ldr r0, .L080BB51C @ =0x020072BC
     str r4, [r0]
     bl func_080BB2AC
-    bl func_080BB080
+    bl InitOpScanlineBuf
     bl func_080BB070
     movs r0, #0
     bl SetOnHBlankA
@@ -1299,7 +1236,7 @@ func_080BBAC4: @ 0x080BBAC4
     strb r0, [r2, #0xd]
     movs r0, #1
     bl EnableBgSync
-    bl func_080BB080
+    bl InitOpScanlineBuf
     ldr r2, .L080BBB2C @ =0x03001620
     ldr r0, [r2]
     movs r1, #1
@@ -3000,7 +2937,7 @@ func_080BC7E4: @ 0x080BC7E4
     ldr r0, [r5, #0x14]
     movs r1, #0
     bl Proc_Goto
-    bl func_080BB080
+    bl InitOpScanlineBuf
     ldr r1, .L080BC8BC @ =0x02007018
     movs r0, #0xc0
     lsls r0, r0, #2

@@ -188,6 +188,7 @@ SECTIONS
         src/lord-select.o(.text);
         asm/code_080AEF00.o(.text);
         src/titlescreen.o(.text);
+        src/opanim_scanline.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -482,6 +483,10 @@ SECTIONS
     {
         . = 0x000000;
         . = ALIGN(4); src/titlescreen.o(ewram_overlay_gamestart);
+
+        . = 0x007018;
+        . = ALIGN(4); src/opanim_scanline.o(ewram_overlay_gamestart);
+        . = 0x00750C; gUnkOpAnim_0200750C = .;
     }
 
     ewram_overlay_savemenu __ewram_start (NOLOAD) : ALIGN(4)
