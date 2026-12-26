@@ -189,6 +189,7 @@ SECTIONS
         asm/code_080AEF00.o(.text);
         src/titlescreen.o(.text);
         src/opanim_scanline.o(.text);
+        asm/opanim_scanline.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
