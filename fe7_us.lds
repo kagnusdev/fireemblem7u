@@ -191,7 +191,7 @@ SECTIONS
         src/opanim_scanline.o(.text);
         asm/opanim_scanline.o(.text);
         src/opanim.o(.text);
-        asm/code.o(.text);
+        asm/opanim.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
         src/gbasvc.o(.text);
