@@ -537,7 +537,7 @@ func_080BB81C: @ 0x080BB81C
     ldr r1, .L080BB984 @ =0x08CEF080
     ldr r1, [r1]
     bl Decompress
-    ldr r0, .L080BB988 @ =0x08CEF0E4
+    ldr r0, .L080BB988 @ =ProcScr_08CEF0E4
     adds r1, r6, #0
     bl Proc_Start
     movs r0, #3
@@ -558,7 +558,7 @@ func_080BB81C: @ 0x080BB81C
 .L080BB97C: .4byte 0x08CEF07C
 .L080BB980: .4byte 0x0867453C
 .L080BB984: .4byte 0x08CEF080
-.L080BB988: .4byte 0x08CEF0E4
+.L080BB988: .4byte ProcScr_08CEF0E4
     func_end func_080BB81C
 
     thumb_func_start func_080BB98C
@@ -702,8 +702,8 @@ func_080BBA3C: @ 0x080BBA3C
 .L080BBAC0: .4byte gBg3Tm
     func_end func_080BBA3C
 
-    thumb_func_start func_080BBAC4
-func_080BBAC4: @ 0x080BBAC4
+    thumb_func_start OpAnim_DrawWater
+OpAnim_DrawWater: @ 0x080BBAC4
     push {r4, lr}
     adds r4, r0, #0
     ldr r0, .L080BBB14 @ =0x08600544
@@ -747,7 +747,7 @@ func_080BBAC4: @ 0x080BBAC4
 .L080BBB24: .4byte 0x0860029C
 .L080BBB28: .4byte gDispIo
 .L080BBB2C: .4byte 0x03001620
-    func_end func_080BBAC4
+    func_end OpAnim_DrawWater
 
     thumb_func_start func_080BBB30
 func_080BBB30: @ 0x080BBB30
@@ -1753,8 +1753,8 @@ func_080BC2D8: @ 0x080BC2D8
 .L080BC308: .4byte 0x08659C9C
     func_end func_080BC2D8
 
-    thumb_func_start func_080BC30C
-func_080BC30C: @ 0x080BC30C
+    thumb_func_start OpAnim_DrawCloud
+OpAnim_DrawCloud: @ 0x080BC30C
     push {r4, r5, r6, r7, lr}
     mov r7, r8
     push {r7}
@@ -1907,7 +1907,7 @@ func_080BC30C: @ 0x080BC30C
 .L080BC468: .4byte 0x06010000
 .L080BC46C: .4byte 0x0000FFE0
 .L080BC470: .4byte 0x0000E0FF
-    func_end func_080BC30C
+    func_end OpAnim_DrawCloud
 
     thumb_func_start func_080BC474
 func_080BC474: @ 0x080BC474

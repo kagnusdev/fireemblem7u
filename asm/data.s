@@ -449,11 +449,12 @@ ProcScr_Unk_08CEE0C4:
 
     .section ".data_1_15", "a"
 
-    .incbin "baserom.gba", 0xCEF074, 0xCEF10C - 0xCEF074
+    .incbin "baserom.gba", 0xCEF074, 0xCEF0E4 - 0xCEF074
 
-    .global ProcScr_OpeningSequence
-ProcScr_OpeningSequence:
-    .incbin "baserom.gba", 0xCEF10C, 0xCEFA40 - 0xCEF10C
+
+    .section ".data_1_16", "a"
+
+    .incbin "baserom.gba", 0xCEF264, 0xCEFA40 - 0xCEF264
 
     .global BmBgfxConf_GameTitle
 BmBgfxConf_GameTitle:

@@ -190,6 +190,7 @@ SECTIONS
         src/titlescreen.o(.text);
         src/opanim_scanline.o(.text);
         asm/opanim_scanline.o(.text);
+        src/opanim.o(.text);
         asm/code.o(.text);
         src/m4a_1.o(.text);
         src/m4a.o(.text);
@@ -385,6 +386,8 @@ SECTIONS
         . = ALIGN(4); asm/data.o(.data_1_14);
         . = ALIGN(4); src/titlescreen.o(.data);
         . = ALIGN(4); asm/data.o(.data_1_15);
+        . = ALIGN(4); src/opanim.o(.data);
+        . = ALIGN(4); asm/data.o(.data_1_16);
         . = ALIGN(4); src/sio_link_loader.o(.data);
 
         /* libc */

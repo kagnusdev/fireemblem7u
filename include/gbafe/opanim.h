@@ -11,17 +11,17 @@ void func_080BB0E0(void);
 // sub_80BBD98
 // sub_80BBDA8
 void HBlank_80BBDD0(void);
-void sub_80BBF64(struct Proc * proc);
-void sub_80BBFA0(struct Proc * proc);
-void sub_80BBFAC(struct Proc * proc);
+void func_080BB4E8(struct Proc * proc);
+void func_080BB524(struct Proc * proc);
+void func_080BB530(struct Proc * proc);
 // sub_80BC1E8
-void sub_80BC240(struct Proc * proc);
-void sub_80BC398(struct Proc * proc);
-void sub_80BC448(struct Proc * proc);
+void func_080BB81C(struct Proc * proc);
+void func_080BB98C(struct Proc * proc);
+void func_080BBA3C(struct Proc * proc);
 void OpAnim_DrawWater(struct Proc * proc);
-void sub_80BC53C(struct Proc * proc);
-void sub_80BC5B0(struct Proc * proc);
-void sub_80BC5C4(struct Proc * proc);
+void func_080BBB30(struct Proc * proc);
+void func_080BBBA4(struct Proc * proc);
+void func_080BBBB8(struct Proc * proc);
 // sub_80BC664
 // sub_80BC688
 // sub_80BC730
@@ -29,19 +29,19 @@ void sub_80BC5C4(struct Proc * proc);
 // sub_80BC848
 // sub_80BC858
 // sub_80BC884
-void sub_80BC8B8(struct Proc * proc);
-void sub_80BCAAC(struct Proc * proc);
-void sub_80BCACC(struct Proc * proc);
+void func_080BBEB0(struct Proc * proc);
+void func_080BC0A4(struct Proc * proc);
+void func_080BC0C4(struct Proc * proc);
 // sub_80BCB00
-void sub_80BCB0C(struct Proc * proc);
-void sub_80BCB6C(struct Proc * proc);
-void sub_80BCC0C(struct Proc * proc);
-void sub_80BCC9C(struct Proc * proc);
+void func_080BC104(struct Proc * proc);
+void func_080BC164(struct Proc * proc);
+void func_080BC21C(struct Proc * proc);
+void func_080BC280(struct Proc * proc);
 // nullsub_92
 // sub_80BCD00
 void OpAnim_DrawCloud(struct Proc * proc);
-void sub_80BCE9C(struct Proc * proc);
-void sub_80BCEBC(struct Proc * proc);
+void func_080BC474(struct Proc * proc);
+void func_080BC494(struct Proc * proc);
 // sub_80BCF98
 // sub_80BCFC4
 // sub_80BCFD8
@@ -53,7 +53,7 @@ void sub_80BCEBC(struct Proc * proc);
 // sub_80BD2CC
 // sub_80BD304
 // sub_80BD358
-void sub_80BD36C(struct Proc * proc);
+void func_080BC960(struct Proc * proc);
 // sub_80BD3A0
 // sub_80BD3B0
 // sub_80BD464
